@@ -105,7 +105,7 @@ The Count-Min sketch uses a fixed hash, Fowler-Noll-Vo (FNV-1a), and multipliers
 
 Figure 1 is the path from a Loghub file to a line number, and the path the benchmarks use to decide whether that was worth it.
 
-<p class="center"><img class="figure" src="figures/architecture.png" alt="LogSieve architecture diagram"></p>
+<p class="center"><img class="figure" style="width: 4.4in" src="figures/architecture.png" alt="LogSieve architecture diagram"></p>
 <p class="caption">Figure 1. LogSieve architecture. Green boxes are ideas reused from my Week 11 string code and my Week 13 wavelet tree, rewritten in this repository.</p>
 
 The data layer is Loghub. Ingest normalizes lines, appends the sentinel, and builds the line offset table. The index layer is prefix doubling, then the BWT and the wavelet tree, with the sampled suffix array taken from the same suffix array before it is discarded. Those pieces are the FM-index. The query layer starts at an analyst string. The facade either runs backward search and then the line table, or it runs a baseline, or it updates the Count-Min sketch. The evaluation layer drives both sides with a seeded workload, writes the CSV files and `environment.json`, and the notebook draws the charts. The tests sit on that layer too: every engine is checked against the naive scan before a timing is kept.
@@ -127,6 +127,9 @@ Table 3. FM-index build, five trials. Times are seconds. The suffix array phase 
 | 50,000 | 5,561,038 | 7.948 | 0.205 | 7.855 | 0.329 | 7.106 |
 
 On the largest prefix the BWT median is 0.0339 seconds, the wavelet median is 0.251 seconds, and the sample construction median is 0.453 seconds. The fitted slope of log median total build time against log text bytes, across these three sizes, is 1.179. That is a bit above linear, which fits a doubling sort that pays an extra log factor, and three points do not prove the asymptotics. The raw fit is in `environment.json`.
+
+<p class="center"><img class="figure" style="width: 4.6in" src="../results/e1_build_time.png" alt="Build time by phase on a log scale"></p>
+<p class="caption">Figure 2. Median build time by phase against text bytes, both axes on a log scale, from <code>results/early_benchmarks_summary.csv</code>. The suffix array line sits just under the total at every size.</p>
 
 Table 4. Space on the 50,000 line OpenSSH prefix, sample rate 16. Bytes are measured allocations, not a formula.
 
@@ -159,6 +162,9 @@ That order is the median across the 13 workload patterns: suffix array, then FM-
 Break even against `str.find`, using the median build and the same median of medians, is blank at 2,000 lines because the FM-index count (0.112 milliseconds) is slower than `str.find` (0.0683 milliseconds). At 10,000 lines the build pays for itself after 3,741 count queries. At 50,000 lines the figure is 4,237 queries. Both quotients are in `results/breakeven.csv`.
 
 Locate, for the pattern "error" with 47 hits on the 2,000 line prefix, rises with the sample rate and the sample shrinks. At k = 4 the median locate is 2.38 milliseconds and the samples are 892,896 bytes. At k = 64 the median locate is 14.4 milliseconds and the samples are 55,824 bytes. The steps in between are in `results/sample_rate_memory.csv`. This curve is the Week 14 answer to question 3. It is not yet the curve on the 50,000 line prefix.
+
+<p class="center"><img class="figure" style="width: 4.6in" src="../results/e4_sample_tradeoff.png" alt="Locate time and sample bytes against the sample rate"></p>
+<p class="caption">Figure 3. Median locate time for "error" and suffix array sample bytes against the sample rate k, on the 2,000 line prefix. Locate gets slower as the samples get smaller.</p>
 
 For many patterns on the 2,000 line prefix, repeated FM-index counts are the fastest query and Aho-Corasick is the fastest way to answer once. At 100 patterns the Aho-Corasick median is 0.0335 seconds and the repeated FM-index counts are 0.00731 seconds, but the build median is 0.178 seconds. One batch is cheaper with the automaton. Dividing that build by the gap between the two query medians gives about 6.8 batches, so the index is ahead from the 7th batch of 100 patterns. Repeated KMP at 100 patterns takes a median of 1.043 seconds, which is the pure Python loop again.
 
