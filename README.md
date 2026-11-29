@@ -8,14 +8,7 @@ The Week 14 launch is the proposal, this prototype, the tests, and a first bench
 
 ## Install
 
-You need Python 3.11 or newer. The benchmark in `results/` is the run I made on Python 3.14.7. From the repository root on macOS or Linux:
-
-```bash
-python -m pip install -r requirements.txt
-python -m pip install -e .
-```
-
-On Windows, in PowerShell, I make a virtual environment and call that interpreter by path. That avoids the execution policy check that `Activate.ps1` runs into.
+I ran this on my Windows 11 PC with Python 3.14.7. You need Python 3.11 or newer. From the repository root in PowerShell, I make a virtual environment and call that interpreter by path. That avoids the execution policy check that `Activate.ps1` runs into.
 
 ```powershell
 python -m venv .venv
@@ -24,6 +17,13 @@ python -m venv .venv
 ```
 
 The same `.\.venv\Scripts\python.exe -m` prefix works for pytest, the command line, and the notebook.
+
+On macOS or Linux, from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+```
 
 The runtime dependencies are numpy, matplotlib, and pandas. pytest runs the tests. jupyter, nbformat, nbclient, and nbconvert run the notebook. Rebuilding the proposal PDF also needs the Python packages `markdown` and `weasyprint`, which are not required to run the index.
 
@@ -82,3 +82,7 @@ python scripts/download_data.py
 ## Layout
 
 `src/logsieve/` is the package. `docs/proposal.md` is the source of the proposal PDF. `docs/references.bib` is the bibliography. `docs/figures/architecture.dot` is the source of the architecture figure. `analysis/week14_report.md` is the five section technical report required with a code submission.
+
+## AI disclosure
+
+I used AI to help me format this documentation.
