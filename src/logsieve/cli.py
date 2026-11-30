@@ -36,6 +36,13 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("path", help="log file to index")
     build.add_argument("--sample-rate", type=int, default=16, dest="sample_rate")
     build.add_argument(
+        "--sa-algorithm",
+        default="doubling",
+        choices=("doubling", "radix", "dc3"),
+        dest="sa_algorithm",
+        help="suffix array builder: doubling (default), radix, or dc3",
+    )
+    build.add_argument(
         "--max-lines",
         type=int,
         default=None,
@@ -68,6 +75,32 @@ def main(argv: list[str] | None = None) -> int:
         help="smaller sizes, for a smoke test of the harness",
     )
 
+    experiment = sub.add_parser(
+        "experiment",
+        help="run the Week 15 benchmark and rebuild the report and slides",
+    )
+    experiment.add_argument(
+        "--config",
+        default="analysis/config.yaml",
+        help="YAML file with dataset paths, parameters, trials, and hardware",
+    )
+    experiment.add_argument(
+        "--scale",
+        choices=("full", "smoke"),
+        default=None,
+        help="full is the measurement run; smoke is a short check of the same code",
+    )
+    experiment.add_argument(
+        "--output-root",
+        default=None,
+        help="write results, charts, the summary, the PDF, and the slides under this directory",
+    )
+    experiment.add_argument(
+        "--skip-docs",
+        action="store_true",
+        help="write the measurements but do not rebuild the PDF or the slides",
+    )
+
     args = parser.parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
@@ -80,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         return _search(args)
     if args.command == "bench":
         return _bench(args)
+    if args.command == "experiment":
+        return _experiment(args)
     parser.error("unknown command")
     return 2
 
@@ -89,6 +124,7 @@ def _build(args: argparse.Namespace) -> int:
         args.path,
         sample_rate=args.sample_rate,
         max_lines=args.max_lines,
+        sa_algorithm=args.sa_algorithm,
     )
     engine.save(args.index)
     print(
@@ -124,6 +160,27 @@ def _search(args: argparse.Namespace) -> int:
             break
     if len(seen) > shown:
         print("(%d more distinct lines not shown)" % (len(seen) - shown))
+    return 0
+
+
+def _experiment(args: argparse.Namespace) -> int:
+    from logsieve.experiment import run_week15
+
+    summary = run_week15(
+        config_path=args.config,
+        scale=args.scale,
+        output_root=args.output_root,
+        build_docs=not args.skip_docs,
+    )
+    print("scale: %s" % summary["scale"])
+    print("dataset: %s" % summary["dataset"])
+    print("wrote %s" % summary["metrics_json"])
+    if summary.get("summary_md"):
+        print("wrote %s" % summary["summary_md"])
+    if summary.get("report_pdf"):
+        print("wrote %s" % summary["report_pdf"])
+    if summary.get("slides"):
+        print("wrote %s" % summary["slides"])
     return 0
 
 
