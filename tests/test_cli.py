@@ -15,7 +15,9 @@ def _fingerprint(directory: Path) -> dict[str, str]:
         return found
     for path in sorted(directory.rglob("*")):
         if path.is_file():
-            found[str(path.relative_to(directory))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            found[str(path.relative_to(directory))] = hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
     return found
 
 
@@ -34,9 +36,7 @@ def test_build_and_search(tmp_path: Path, capsys, monkeypatch):
     )
     assert code == 0
     assert index.exists()
-    code = main(
-        ["--index", str(index), "search", "disk quota", "--limit", "2"]
-    )
+    code = main(["--index", str(index), "search", "disk quota", "--limit", "2"])
     assert code == 0
     out = capsys.readouterr().out
     assert "count: 2" in out
