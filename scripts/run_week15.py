@@ -7,6 +7,11 @@ From the repository root, after the virtual environment is installed:
 That reads analysis/config.yaml, writes the raw rows, the tables, the charts,
 results/summary.md, docs/final_report_draft.pdf, and slides/draft_presentation.pptx.
 
+    .\\.venv\\Scripts\\python.exe scripts\\run_week15.py --publish-only
+
+fills the summary, the PDF, and the slides from results/raw/metrics.json and
+analysis/charts. It does not time anything again.
+
     .\\.venv\\Scripts\\python.exe scripts\\run_week15.py --scale smoke
 
 is the same code on a tiny prefix. It is a check that the pipeline runs, not the

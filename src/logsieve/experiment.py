@@ -1267,6 +1267,38 @@ def _synthetic_space(prefixes, measured, run, seed, dataset):
     return rows
 
 
+def publish_saved(output_root: str | Path | None = None) -> dict:
+    """Fill the summary, the PDF, and the slides from ``metrics.json``.
+
+    This does not time anything. The saved metrics and the chart PNGs are
+    read from ``output_root``. The report source is read from the repository.
+
+    Raises:
+        FileNotFoundError: If ``results/raw/metrics.json`` is not there yet.
+        ValueError: If that file is not a JSON object.
+    """
+
+    root = repo_root()
+    out = Path(output_root) if output_root else root
+    if not out.is_absolute():
+        out = root / out
+    metrics_path = out / "results" / "raw" / "metrics.json"
+    if not metrics_path.is_file():
+        raise FileNotFoundError(
+            "no saved metrics at %s. Run the measurement before --publish-only."
+            % metrics_path
+        )
+    loaded = json.loads(metrics_path.read_text(encoding="utf-8"))
+    if not isinstance(loaded, dict):
+        raise ValueError("metrics.json must be a JSON object")
+    metrics = {
+        str(key): "" if value is None else str(value) for key, value in loaded.items()
+    }
+    from logsieve.publish import publish
+
+    return publish(root, out, metrics, out / "analysis" / "charts")
+
+
 def main(argv: list[str] | None = None) -> int:
     """Command line for ``scripts/run_week15.py``."""
 
@@ -1275,9 +1307,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--scale", choices=("full", "smoke"), default=None)
     parser.add_argument("--output-root", default=None)
     parser.add_argument("--skip-docs", action="store_true")
+    parser.add_argument(
+        "--publish-only",
+        action="store_true",
+        help="fill the summary, PDF, and slides from results/raw/metrics.json without timing",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args(argv)
     configure_logging(verbose=args.verbose)
+    if args.publish_only:
+        try:
+            published = publish_saved(output_root=args.output_root)
+        except (FileNotFoundError, ValueError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print("wrote %s" % published["summary_md"])
+        print("wrote %s" % published["report_pdf"])
+        print("wrote %s" % published["slides"])
+        return 0
     summary = run_week15(
         config_path=args.config,
         scale=args.scale,

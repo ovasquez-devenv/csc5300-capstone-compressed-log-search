@@ -16,7 +16,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-The same `.\.venv\Scripts\python.exe -m` prefix works for pytest, the command line, and the notebook. Rebuilding the report PDF needs WeasyPrint, which is in `requirements.txt`, the same way the proposal PDF is rebuilt.
+The same `.\.venv\Scripts\python.exe -m` prefix works for pytest, the command line, and the notebook. The Week 15 report PDF uses matplotlib. The slides are written as a zip of Office XML. Neither step needs python-pptx.
 
 On macOS or Linux, from the repository root:
 
@@ -80,6 +80,8 @@ The Week 14 numbers in this repository are from my Windows 11 PC, hostname ODIS_
 
 One command regenerates the raw rows, the processed tables, the charts, `results\summary.md`, the report PDF, and the slides. The report source `docs\final_report_draft.md` keeps the `{{RESULT:...}}` tokens so the PDF can be rebuilt. The command fills those tokens from the run. It does not invent a number for a size it did not measure.
 
+The PDF is drawn with matplotlib. The slides are a zip of Office XML written by the standard library. Publishing does not import python-pptx.
+
 Download the OpenSSH log first if you want the 1 MB to 20 MB prefixes. The checksums are in `data\README.md`.
 
 ```powershell
@@ -97,7 +99,13 @@ A short check of the same code, on a few kilobytes instead of 20 MB:
 
 Do not treat the smoke numbers as the measurement. The full command is the one that fills the 20 MB cells.
 
-I have not timed the full command on a finished Week 15 tree yet. The estimate below uses the Week 14 build on this PC and the extra work the new command adds. At 5,561,038 bytes the Week 14 FM-index build median is 7.855 seconds, and the suffix array is 7.106 seconds of that. The full command times doubling, radix, and DC3 at five sizes, five trials plus one warmup, then the FM-index phases, the count queries, the sample rate curve, the watch list, the sketch, and the block index. Most of the time is the suffix array comparison at 10 MB and 20 MB. I expect about 40 to 70 minutes on this PC when `data\raw\SSH.log` is present. If that file is missing, the command uses the 2,000 line sample, finishes much faster, and the size labels record the real byte count instead of pretending the prefix was 20 MB.
+If `results\raw\metrics.json` and `analysis\charts` are already written, this command only fills the summary, the PDF, and the slides. It does not time anything again.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_week15.py --publish-only
+```
+
+The full measurement times doubling, radix, and DC3 at five sizes, five trials plus one warmup, then the FM-index phases, the count queries, the sample rate curve, the watch list, the sketch, and the block index. At 5,561,038 bytes the Week 14 FM-index build median is 7.855 seconds, and the suffix array is 7.106 seconds of that. Most of a fresh full run is the suffix array comparison at 10 MB and 20 MB. I expect about 40 to 70 minutes on this PC when `data\raw\SSH.log` is present. If that file is missing, the command uses the 2,000 line sample, finishes much faster, and the size labels record the real byte count instead of pretending the prefix was 20 MB. The run writes nine charts. There is no `e7` file. The block chart is `e8_blocks.png`. Nine figures is the set the assignment asked for (at least six to eight).
 
 Outputs:
 

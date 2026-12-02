@@ -100,6 +100,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="write the measurements but do not rebuild the PDF or the slides",
     )
+    experiment.add_argument(
+        "--publish-only",
+        action="store_true",
+        help="fill the summary, PDF, and slides from results/raw/metrics.json without timing",
+    )
 
     args = parser.parse_args(argv)
     logging.basicConfig(
@@ -164,6 +169,19 @@ def _search(args: argparse.Namespace) -> int:
 
 
 def _experiment(args: argparse.Namespace) -> int:
+    if getattr(args, "publish_only", False):
+        from logsieve.experiment import publish_saved
+
+        try:
+            published = publish_saved(output_root=args.output_root)
+        except (FileNotFoundError, ValueError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print("wrote %s" % published["summary_md"])
+        print("wrote %s" % published["report_pdf"])
+        print("wrote %s" % published["slides"])
+        return 0
+
     from logsieve.experiment import run_week15
 
     summary = run_week15(

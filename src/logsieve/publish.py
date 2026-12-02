@@ -7,65 +7,39 @@ invent a number for a size it did not measure.
 
 Chart tokens look like ``{{RESULT:chart:e1_sa_build_time}}``. They become an
 image when that PNG exists, and they stay as tokens otherwise.
+
+The PDF is drawn with matplotlib, which is the same library that writes the
+charts. The slides are a zip of Office XML from ``office_pptx``. Neither
+step imports python-pptx, lxml, or WeasyPrint.
 """
 
 from __future__ import annotations
 
 import re
+import textwrap
 from pathlib import Path
 
-from pptx import Presentation
-from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN
-from pptx.util import Emu, Inches, Pt
+from logsieve.office_pptx import Deck
 
 _TOKEN = re.compile(r"\{\{RESULT:([^{}]+)\}\}")
+_IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
+_HTML_IMG = re.compile(
+    r"<img\b[^>]*\bsrc=\"([^\"]+)\"[^>]*>",
+    re.IGNORECASE,
+)
+_HTML_ALT = re.compile(r"\balt=\"([^\"]*)\"", re.IGNORECASE)
 
 TITLE = "LogSieve: Week 15 Draft Report"
 AUTHOR = "Omar Vasquez"
 
-NAVY = RGBColor(0x1B, 0x3A, 0x4B)
-TEAL = RGBColor(0x2F, 0x6F, 0x7E)
-GOLD = RGBColor(0xB0, 0x86, 0x2C)
-INK = RGBColor(0x1F, 0x29, 0x33)
-MUTED = RGBColor(0x5C, 0x6B, 0x73)
-WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-PAPER = RGBColor(0xF4, 0xF7, 0xF8)
-
-CSS = """
-@page {
-  size: letter;
-  margin: 1in;
-  @bottom-center {
-    content: counter(page);
-    font-family: "Liberation Serif", "DejaVu Serif", serif;
-    font-size: 11pt;
-    color: #222;
-  }
-}
-html, body {
-  font-family: "Liberation Serif", "DejaVu Serif", serif;
-  font-size: 11pt;
-  line-height: 1.35;
-  color: #111;
-}
-h1 { font-size: 16pt; line-height: 1.25; margin: 0.7em 0 0.3em; }
-h2 { font-size: 13.5pt; line-height: 1.25; margin: 0.9em 0 0.3em; }
-h3 { font-size: 12pt; margin: 0.7em 0 0.2em; }
-p { margin: 0 0 0.55em; }
-.title-page { page-break-after: always; }
-.title-page h1 { font-size: 20pt; margin-top: 1.2in; }
-.meta { margin-top: 0.35in; line-height: 1.45; }
-table { border-collapse: collapse; width: 100%; margin: 0.4em 0 0.8em; font-size: 9.5pt; line-height: 1.25; }
-th, td { border: 1px solid #333; padding: 3px 5px; vertical-align: top; text-align: left; }
-th { background: #f3f3f3; }
-.caption { font-size: 10.5pt; margin: 0.15em 0 0.8em; }
-img.figure { width: 5.6in; height: auto; }
-.center { text-align: center; }
-code { font-family: "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 10pt; }
-a { color: #111; text-decoration: none; }
-"""
+NAVY = "1B3A4B"
+TEAL = "2F6F7E"
+GOLD = "B0862C"
+INK = "1F2933"
+MUTED = "5C6B73"
+WHITE = "FFFFFF"
+PAPER = "F4F7F8"
+PALE = "D5DEE2"
 
 
 def fill_text(
@@ -150,41 +124,334 @@ def publish(
     }
 
 
+def _plain_html(text: str) -> str:
+    """Turn the small amount of HTML in the report source into Markdown lines."""
+
+    def image(match: re.Match) -> str:
+        tag = match.group(0)
+        src = match.group(1)
+        alt_match = _HTML_ALT.search(tag)
+        alt = alt_match.group(1) if alt_match else "figure"
+        return "\n![%s](%s)\n" % (alt, src)
+
+    text = _HTML_IMG.sub(image, text)
+    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<h1[^>]*>", "\n# ", text, flags=re.IGNORECASE)
+    text = re.sub(r"</h1>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<h2[^>]*>", "\n## ", text, flags=re.IGNORECASE)
+    text = re.sub(r"</h2>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<h3[^>]*>", "\n### ", text, flags=re.IGNORECASE)
+    text = re.sub(r"</h3>", "\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"</p>", "\n\n", text, flags=re.IGNORECASE)
+    text = re.sub(r"<code>(.*?)</code>", r"`\1`", text, flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<[^>]+>", "", text)
+    return text.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+
+
+def _blocks(markdown_text: str) -> list[dict]:
+    """Split the report into headings, paragraphs, tables, and images."""
+
+    lines = _plain_html(markdown_text).replace("\r\n", "\n").split("\n")
+    blocks: list[dict] = []
+    index = 0
+    while index < len(lines):
+        line = lines[index].strip()
+        if not line:
+            index += 1
+            continue
+        image = _IMG.search(line)
+        if image and line.startswith("!["):
+            blocks.append(
+                {"kind": "image", "alt": image.group(1), "src": image.group(2).strip()}
+            )
+            index += 1
+            continue
+        if line.startswith("#"):
+            level = len(line) - len(line.lstrip("#"))
+            blocks.append(
+                {"kind": "heading", "level": level, "text": line[level:].strip()}
+            )
+            index += 1
+            continue
+        if line.startswith("|"):
+            rows = []
+            while index < len(lines) and lines[index].strip().startswith("|"):
+                raw = lines[index].strip().strip("|")
+                cells = [cell.strip() for cell in raw.split("|")]
+                if not all(set(cell) <= set("-: ") and cell for cell in cells):
+                    rows.append(cells)
+                index += 1
+            if rows:
+                blocks.append({"kind": "table", "header": rows[0], "rows": rows[1:]})
+            continue
+        paragraph = [line]
+        index += 1
+        while index < len(lines):
+            nxt = lines[index].strip()
+            if (
+                not nxt
+                or nxt.startswith("#")
+                or nxt.startswith("|")
+                or nxt.startswith("![")
+            ):
+                break
+            paragraph.append(nxt)
+            index += 1
+        blocks.append({"kind": "paragraph", "text": " ".join(paragraph)})
+    return blocks
+
+
 def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
-    """Render Markdown to ``target`` and set the PDF author."""
+    """Render the filled report Markdown to a PDF with matplotlib.
 
-    import markdown
-    from weasyprint import HTML
+    matplotlib is the same library that draws the charts, so this step does
+    not load another native library. Missing images are named in the text
+    instead of aborting the file.
+    """
 
-    body = markdown.markdown(
-        markdown_text,
-        extensions=["tables", "fenced_code", "sane_lists"],
-        output_format="html5",
-    )
-    html = """<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>%s</title>
-<meta name="author" content="%s">
-<style>%s</style>
-</head>
-<body>
-%s
-</body>
-</html>
-""" % (TITLE, AUTHOR, CSS, body)
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.image as mpimg
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    page_w, page_h = 8.5, 11.0
+    left, right, top, bottom = 0.7, 0.7, 0.65, 0.6
+    width = page_w - left - right
+
+    class _Pages:
+        def __init__(self) -> None:
+            self.pdf = None
+            self.fig = None
+            self.ax = None
+            self.y = 0.0
+            self.number = 0
+
+        def start(self, pdf) -> None:
+            self.pdf = pdf
+            self._new()
+
+        def _new(self) -> None:
+            if self.fig is not None:
+                self.ax.text(
+                    page_w / 2,
+                    0.32,
+                    str(self.number),
+                    ha="center",
+                    va="center",
+                    fontsize=10,
+                    color="#222222",
+                    fontname="DejaVu Serif",
+                )
+                self.pdf.savefig(self.fig)
+                plt.close(self.fig)
+            self.number += 1
+            self.fig = plt.figure(figsize=(page_w, page_h))
+            self.ax = self.fig.add_axes((0, 0, 1, 1))
+            self.ax.set_xlim(0, page_w)
+            self.ax.set_ylim(0, page_h)
+            self.ax.axis("off")
+            self.y = page_h - top
+
+        def finish(self) -> None:
+            if self.fig is not None:
+                self.ax.text(
+                    page_w / 2,
+                    0.32,
+                    str(self.number),
+                    ha="center",
+                    va="center",
+                    fontsize=10,
+                    color="#222222",
+                    fontname="DejaVu Serif",
+                )
+                self.pdf.savefig(self.fig)
+                plt.close(self.fig)
+                self.fig = None
+
+        def ensure(self, height: float) -> None:
+            if self.y - height < bottom:
+                self._new()
+
+        def write(
+            self,
+            text: str,
+            size: float,
+            weight: str = "normal",
+            color: str = "#111111",
+            font: str = "DejaVu Serif",
+            gap: float = 0.08,
+        ) -> None:
+            char_w = size * 0.48 / 72.0
+            cols = max(24, int(width / char_w))
+            lines: list[str] = []
+            for piece in text.split("\n"):
+                cleaned = piece.replace("`", "")
+                lines.extend(
+                    textwrap.wrap(
+                        cleaned,
+                        width=cols,
+                        break_long_words=False,
+                        break_on_hyphens=False,
+                    )
+                    or [""]
+                )
+            line_h = size * 1.35 / 72.0
+            for line in lines:
+                self.ensure(line_h)
+                self.ax.text(
+                    left,
+                    self.y,
+                    line,
+                    ha="left",
+                    va="top",
+                    fontsize=size,
+                    fontweight=weight,
+                    color=color,
+                    fontname=font,
+                )
+                self.y -= line_h
+            self.y -= gap
+
+        def image(self, src: str, alt: str) -> None:
+            path = Path(src)
+            if not path.is_absolute():
+                path = base_url / src
+            if not path.is_file():
+                self.write("[%s]" % alt, 10, color="#444444")
+                return
+            image = mpimg.imread(path)
+            aspect = image.shape[0] / max(1, image.shape[1])
+            draw_w = width
+            draw_h = draw_w * aspect
+            max_h = page_h - top - bottom - 0.3
+            if draw_h > max_h:
+                draw_h = max_h
+                draw_w = draw_h / aspect
+            self.ensure(draw_h + 0.05)
+            x0 = left + (width - draw_w) / 2
+            self.ax.imshow(
+                image,
+                extent=(x0, x0 + draw_w, self.y - draw_h, self.y),
+                aspect="auto",
+                interpolation="hanning",
+                zorder=1,
+            )
+            self.ax.set_xlim(0, page_w)
+            self.ax.set_ylim(0, page_h)
+            self.y -= draw_h + 0.1
+
+        def table(self, header: list[str], rows: list[list[str]]) -> None:
+            cols = max(len(header), max((len(row) for row in rows), default=0))
+            if cols == 0:
+                return
+            size = 8 if cols <= 6 else 6.5
+            col_w = width / cols
+            char_cols = max(4, int(col_w / (size * 0.45 / 72.0)))
+
+            def wrapped(cells: list[str]) -> list[list[str]]:
+                padded = list(cells) + [""] * (cols - len(cells))
+                return [
+                    textwrap.wrap(
+                        cell.replace("`", ""),
+                        width=char_cols,
+                        break_long_words=False,
+                        break_on_hyphens=False,
+                    )
+                    or [""]
+                    for cell in padded[:cols]
+                ]
+
+            def paint(cells: list[str], header_row: bool) -> None:
+                wrapped_cells = wrapped(cells)
+                nlines = max(len(cell) for cell in wrapped_cells)
+                line_h = size * 1.25 / 72.0
+                row_h = nlines * line_h + 0.06
+                self.ensure(row_h)
+                top_y = self.y
+                bottom_y = self.y - row_h
+                for col, lines in enumerate(wrapped_cells):
+                    x = left + col * col_w
+                    if header_row:
+                        self.ax.add_patch(
+                            plt.Rectangle(
+                                (x, bottom_y),
+                                col_w,
+                                row_h,
+                                facecolor="#f3f3f3",
+                                edgecolor="#333333",
+                                linewidth=0.4,
+                                zorder=0,
+                            )
+                        )
+                    else:
+                        self.ax.add_patch(
+                            plt.Rectangle(
+                                (x, bottom_y),
+                                col_w,
+                                row_h,
+                                facecolor="white",
+                                edgecolor="#333333",
+                                linewidth=0.4,
+                                zorder=0,
+                            )
+                        )
+                    for line_i, line in enumerate(lines):
+                        self.ax.text(
+                            x + 0.03,
+                            top_y - 0.03 - line_i * line_h,
+                            line,
+                            ha="left",
+                            va="top",
+                            fontsize=size,
+                            fontweight="bold" if header_row else "normal",
+                            color="#111111",
+                            fontname="DejaVu Sans",
+                            zorder=2,
+                        )
+                self.y = bottom_y
+
+            paint(header, True)
+            for row in rows:
+                if self.y - 0.3 < bottom:
+                    self._new()
+                    paint(header, True)
+                paint(row, False)
+            self.y -= 0.12
+
+    pages = _Pages()
     target.parent.mkdir(parents=True, exist_ok=True)
-    document = HTML(string=html, base_url=str(base_url)).render()
-    document.metadata.title = TITLE
-    document.metadata.authors = [AUTHOR]
-    document.metadata.creator = AUTHOR
-    document.metadata.producer = AUTHOR
-    document.write_pdf(str(target))
-    _scrub_pdf(target)
+    with PdfPages(str(target)) as pdf:
+        info = pdf.infodict()
+        info["Title"] = TITLE
+        info["Author"] = AUTHOR
+        info["Creator"] = AUTHOR
+        pages.start(pdf)
+        for block in _blocks(markdown_text):
+            kind = block["kind"]
+            if kind == "heading":
+                size = {1: 16, 2: 13.5}.get(block["level"], 12)
+                pages.write(block["text"], size, weight="bold", gap=0.1)
+            elif kind == "image":
+                pages.image(block["src"], block["alt"] or "figure")
+            elif kind == "table":
+                pages.table(block["header"], block["rows"])
+            else:
+                text = block["text"]
+                if text.lower().startswith("figure ") or text.lower().startswith(
+                    "table "
+                ):
+                    pages.write(text, 10, gap=0.12)
+                else:
+                    pages.write(text, 11, gap=0.1)
+        pages.finish()
+    _stamp_pdf(target)
 
 
-def _scrub_pdf(path: Path) -> None:
+def _stamp_pdf(path: Path) -> None:
+    """Set the PDF author with pypdf when that pure-Python package is installed."""
+
     try:
         from pypdf import PdfReader, PdfWriter
     except ImportError:
@@ -211,10 +478,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     ``metrics`` has them. A chart is embedded when its PNG is present.
     """
 
-    prs = Presentation()
-    prs.slide_width = Inches(13.333)
-    prs.slide_height = Inches(7.5)
-    blank = prs.slide_layouts[6]
+    deck = Deck()
 
     def value(key: str) -> str:
         if key in metrics and metrics[key] != "":
@@ -222,185 +486,91 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         return "{{RESULT:%s}}" % key
 
     def add_slide():
-        slide = prs.slides.add_slide(blank)
-        fill = slide.shapes.add_shape(
-            MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height
-        )
-        fill.fill.solid()
-        fill.fill.fore_color.rgb = PAPER
-        fill.line.fill.background()
-        bar = slide.shapes.add_shape(
-            MSO_SHAPE.RECTANGLE, 0, 0, Inches(0.18), prs.slide_height
-        )
-        bar.fill.solid()
-        bar.fill.fore_color.rgb = NAVY
-        bar.line.fill.background()
+        slide = deck.add_slide()
+        slide.rect(0, 0, 13.333, 7.5, PAPER)
+        slide.rect(0, 0, 0.18, 7.5, NAVY)
         return slide
 
-    def add_text(
-        slide,
-        left,
-        top,
-        width,
-        height,
-        text,
-        size,
-        bold=False,
-        color=INK,
-        align=PP_ALIGN.LEFT,
-    ):
-        box = slide.shapes.add_textbox(left, top, width, height)
-        frame = box.text_frame
-        frame.word_wrap = True
-        paragraph = frame.paragraphs[0]
-        paragraph.alignment = align
-        run = paragraph.add_run()
-        run.text = text
-        run.font.size = Pt(size)
-        run.font.bold = bold
-        run.font.color.rgb = color
-        run.font.name = "Calibri"
-        return frame
-
-    def add_bullets(slide, left, top, width, height, lines, size=20):
-        box = slide.shapes.add_textbox(left, top, width, height)
-        frame = box.text_frame
-        frame.word_wrap = True
-        for index, line in enumerate(lines):
-            paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
-            paragraph.alignment = PP_ALIGN.LEFT
-            paragraph.space_after = Pt(8)
-            run = paragraph.add_run()
-            run.text = line
-            run.font.size = Pt(size)
-            run.font.color.rgb = INK
-            run.font.name = "Calibri"
-        return frame
-
-    def footer(slide, number: int):
-        add_text(
-            slide,
-            Inches(0.45),
-            Inches(7.08),
-            Inches(10.5),
-            Inches(0.32),
+    def footer(slide, number: int) -> None:
+        slide.text(
+            0.45,
+            7.08,
+            10.5,
+            0.32,
             "LogSieve  |  CSC 5300  |  Omar Vasquez  |  Week 15 draft",
-            12,
+            size=12,
             color=MUTED,
         )
-        add_text(
-            slide,
-            Inches(12.2),
-            Inches(7.08),
-            Inches(0.8),
-            Inches(0.32),
+        slide.text(
+            12.2,
+            7.08,
+            0.8,
+            0.32,
             str(number),
-            12,
+            size=12,
             color=MUTED,
-            align=PP_ALIGN.RIGHT,
+            align="right",
         )
 
-    def header(slide, title: str):
-        add_text(
-            slide,
-            Inches(0.5),
-            Inches(0.28),
-            Inches(12.2),
-            Inches(0.55),
-            title,
-            30,
-            bold=True,
-            color=NAVY,
-        )
-        rule = slide.shapes.add_shape(
-            MSO_SHAPE.RECTANGLE, Inches(0.5), Inches(0.95), Inches(2.2), Emu(28000)
-        )
-        rule.fill.solid()
-        rule.fill.fore_color.rgb = GOLD
-        rule.line.fill.background()
+    def header(slide, title: str) -> None:
+        slide.text(0.5, 0.28, 12.2, 0.55, title, size=30, bold=True, color=NAVY)
+        slide.rect(0.5, 0.95, 2.2, 0.03, GOLD)
 
-    def chart_or_token(slide, token: str, left, top, width, height):
+    def chart_or_token(slide, token: str, x, y, w, h) -> None:
         name = token.split(":")[-1]
         path = chart_dir / ("%s.png" % name)
         if path.is_file():
-            slide.shapes.add_picture(str(path), left, top, width=width, height=height)
+            slide.picture(str(path), x, y, w, h)
             return
-        shape = slide.shapes.add_shape(
-            MSO_SHAPE.ROUNDED_RECTANGLE, left, top, width, height
-        )
-        shape.fill.solid()
-        shape.fill.fore_color.rgb = WHITE
-        shape.line.color.rgb = TEAL
-        add_text(
-            slide,
-            left + Inches(0.3),
-            top + Inches(0.35),
-            width - Inches(0.6),
-            height - Inches(0.5),
+        slide.rect(x, y, w, h, WHITE, line=TEAL, rounded=True)
+        slide.text(
+            x + 0.3,
+            y + 0.35,
+            w - 0.6,
+            h - 0.5,
             "Chart is written by the measurement run.\n{{RESULT:%s}}" % token,
-            18,
+            size=18,
             color=MUTED,
         )
 
-    # 1. Title
-    slide = add_slide()
-    band = slide.shapes.add_shape(
-        MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, Inches(7.5)
-    )
-    band.fill.solid()
-    band.fill.fore_color.rgb = NAVY
-    band.line.fill.background()
-    add_text(
-        slide,
-        Inches(0.8),
-        Inches(1.5),
-        Inches(11.5),
-        Inches(0.4),
+    slide = deck.add_slide()
+    slide.rect(0, 0, 13.333, 7.5, NAVY)
+    slide.text(
+        0.8,
+        1.5,
+        11.5,
+        0.4,
         "CSC 5300  -  ADVANCED ALGORITHMS",
-        16,
+        size=16,
         color=GOLD,
     )
-    add_text(
-        slide,
-        Inches(0.8),
-        Inches(2.05),
-        Inches(11.5),
-        Inches(1.1),
-        "LogSieve",
-        60,
-        bold=True,
-        color=WHITE,
-    )
-    add_text(
-        slide,
-        Inches(0.8),
-        Inches(3.3),
-        Inches(11),
-        Inches(1.0),
+    slide.text(0.8, 2.05, 11.5, 1.1, "LogSieve", size=54, bold=True, color=WHITE)
+    slide.text(
+        0.8,
+        3.3,
+        11,
+        1.0,
         "A compressed full text index for security log search",
-        26,
+        size=26,
         color=WHITE,
     )
-    add_text(
-        slide,
-        Inches(0.8),
-        Inches(5.1),
-        Inches(11),
-        Inches(1.3),
+    slide.text(
+        0.8,
+        5.1,
+        11,
+        1.3,
         "Omar Vasquez\nDr. Moody Amakobe\nConcordia University Texas\nWeek 15 draft",
-        18,
-        color=RGBColor(0xD5, 0xDE, 0xE2),
+        size=18,
+        color=PALE,
     )
 
-    # 2. Problem
     slide = add_slide()
     header(slide, "Problem and motivation")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "A lot of the day is logs. The questions are exact.",
             "Did this address show up? Did this user fail a password? Is this short token anywhere in yesterday's record?",
@@ -412,15 +582,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 2)
 
-    # 3. Questions
     slide = add_slide()
     header(slide, "Questions I am measuring")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "1. How does FM-index count time compare with a scan and with a plain suffix array as the log grows?",
             "2. How much space does the compressed index save against a suffix array, once real bytes are counted?",
@@ -431,15 +599,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 3)
 
-    # 4. Architecture
     slide = add_slide()
     header(slide, "High level architecture")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.25),
-        Inches(7.3),
-        Inches(5.5),
+    slide.bullets(
+        0.55,
+        1.25,
+        7.3,
+        5.5,
         [
             "Ingest joins the lines and appends one sentinel byte.",
             "A suffix array is built by doubling, by radix doubling, or by DC3.",
@@ -450,27 +616,24 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         ],
         size=20,
     )
-    add_text(
-        slide,
-        Inches(8.1),
-        Inches(1.5),
-        Inches(4.6),
-        Inches(4.8),
+    slide.text(
+        8.1,
+        1.5,
+        4.6,
+        4.8,
         "Log file\n    |\n    v\nIngest + sentinel\n    |\n    v\nSuffix array\n    |\n    v\nBWT + wavelet tree\n    |\n    v\nCount, then locate\n    |\n    v\nLine number",
-        18,
+        size=18,
         color=NAVY,
     )
     footer(slide, 4)
 
-    # 5. SA and BWT
     slide = add_slide()
     header(slide, "Key algorithms: suffix array and BWT")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "Prefix doubling (Manber and Myers; Amakobe section 10.5) is the Week 14 builder. One pass is a comparison sort, so the build is O(n log squared n).",
             "Radix doubling uses a counting sort on each rank. There are O(log n) passes, so the build is O(n log n).",
@@ -482,15 +645,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 5)
 
-    # 6. FM-index
     slide = add_slide()
     header(slide, "Key algorithms: the FM-index")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "Ferragina and Manzini count a pattern from the right. Each step is a rank on the BWT.",
             "The wavelet tree answers that rank in O(log sigma). A pattern of length m therefore counts in O(m log sigma).",
@@ -502,15 +663,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 6)
 
-    # 7. Controls
     slide = add_slide()
     header(slide, "Controls: scans, the sketch, and blocks")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "The naive scan, Knuth-Morris-Pratt (Amakobe section 10.3), str.find, and Aho-Corasick answer the same count.",
             "Aho-Corasick reads the text once for a whole watch list. That is the right comparison when there is no index yet.",
@@ -522,15 +681,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 7)
 
-    # 8. Week 14
     slide = add_slide()
     header(slide, "Early results from the Week 14 run")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.25),
-        Inches(12.2),
-        Inches(5.5),
+    slide.bullets(
+        0.55,
+        1.25,
+        12.2,
+        5.5,
         [
             "These numbers are from my Windows 11 PC (ODIS_LLC), CPython 3.14.7, seed 5300, five trials.",
             "On the 50,000 line OpenSSH prefix (5,561,038 bytes) the FM-index build median is 7.855 seconds. The mean is 7.948 seconds, the standard deviation is 0.205 seconds, and the interquartile range is 0.329 seconds.",
@@ -542,15 +699,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 8)
 
-    # 9. Week 15 preview
     slide = add_slide()
     header(slide, "Week 15 measurement preview")
-    add_bullets(
-        slide,
-        Inches(0.45),
-        Inches(1.15),
-        Inches(6.3),
-        Inches(5.6),
+    slide.bullets(
+        0.45,
+        1.15,
+        6.3,
+        5.6,
         [
             "Doubling at 20 MB, median %s s (std %s)."
             % (value("sa_doubling_20mb_median_s"), value("sa_doubling_20mb_std_s")),
@@ -569,25 +724,16 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         ],
         size=16,
     )
-    chart_or_token(
-        slide,
-        "chart:e1_sa_build_time",
-        Inches(6.9),
-        Inches(1.25),
-        Inches(6.0),
-        Inches(5.3),
-    )
+    chart_or_token(slide, "chart:e1_sa_build_time", 6.9, 1.25, 6.0, 5.3)
     footer(slide, 9)
 
-    # 10. What is measured
     slide = add_slide()
     header(slide, "What the full run records")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "Prefixes near 1, 2, 5, 10, and 20 MB of the OpenSSH log, five trials after one warmup, seed 5300.",
             "Every timed series stores the mean, the sample standard deviation, the median, the minimum, and the maximum.",
@@ -599,15 +745,13 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 10)
 
-    # 11. Roadmap
     slide = add_slide()
     header(slide, "Roadmap to the final version")
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(1.3),
-        Inches(12.2),
-        Inches(5.4),
+    slide.bullets(
+        0.55,
+        1.3,
+        12.2,
+        5.4,
         [
             "Week 16 writes the threats to validity against the numbers this run fills in (Amakobe section 15.5 and section 15.7).",
             "Internal: the CPU is not pinned, the file cache is warm, and KMP is a Python loop while str.find is C.",
@@ -619,33 +763,29 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     footer(slide, 11)
 
-    # 12. Questions
     slide = add_slide()
     header(slide, "Questions")
-    add_text(
-        slide,
-        Inches(0.55),
-        Inches(1.6),
-        Inches(12),
-        Inches(1.2),
+    slide.text(
+        0.55,
+        1.6,
+        12,
+        1.2,
         "I can walk through backward search, the sample rate tradeoff, or the Week 14 table.",
-        26,
+        size=26,
         color=NAVY,
     )
-    add_bullets(
-        slide,
-        Inches(0.55),
-        Inches(3.2),
-        Inches(12),
-        Inches(3.2),
+    slide.bullets(
+        0.55,
+        3.2,
+        12,
+        3.2,
         [
             "The chart on the preview slide and the tokens in the report stay blank until the full command runs on this PC.",
-            "The command is scripts/run_week15.py. It rewrites the tables, the charts, the summary, this deck, and the report PDF.",
+            "If the tables are already written, scripts/run_week15.py --publish-only rebuilds this deck and the report without timing again.",
             "Same seed, same input, same index. The times still have a spread, and the tables keep that spread.",
         ],
         size=20,
     )
     footer(slide, 12)
 
-    target.parent.mkdir(parents=True, exist_ok=True)
-    prs.save(str(target))
+    deck.save(target)
