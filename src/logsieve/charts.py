@@ -282,19 +282,44 @@ def chart_sample_rate(
     return _save(fig, path)
 
 
+def watch_series_names(rows: list[dict]) -> list[str]:
+    """One series name per method, or per method and prefix when sizes differ."""
+
+    labels = {str(row.get("label", "")) for row in rows if row.get("label")}
+    split = len(labels) > 1
+    series = []
+    for row in rows:
+        name = str(row["method"])
+        if split:
+            name = "%s (%s)" % (name, row.get("label", ""))
+        if name not in series:
+            series.append(name)
+    return series
+
+
 def chart_watch(path: Path, rows: list[dict], seed: int, repeats: int) -> str | None:
-    """Watch list time against the number of patterns."""
+    """Watch list time against the number of patterns.
+
+    Rows from more than one prefix are separate series. Joining them on
+    pattern count alone draws a vertical line between two sizes.
+    """
 
     if not rows:
         return None
     fig, ax = plt.subplots(figsize=(8, 5))
-    methods = []
-    for row in rows:
-        if row["method"] not in methods:
-            methods.append(row["method"])
-    for color, method in zip(_COLORS, methods):
+    series = watch_series_names(rows)
+    for index, name in enumerate(series):
+        color = _COLORS[index % len(_COLORS)]
         subset = sorted(
-            (row for row in rows if row["method"] == method),
+            (
+                row
+                for row in rows
+                if (
+                    ("%s (%s)" % (row["method"], row.get("label", "")) == name)
+                    if split
+                    else str(row["method"]) == name
+                )
+            ),
             key=lambda row: row["patterns"],
         )
         ys = [row["median_seconds"] for row in subset]
@@ -305,7 +330,7 @@ def chart_watch(path: Path, rows: list[dict], seed: int, repeats: int) -> str | 
             yerr=yerr,
             marker="o",
             color=color,
-            label=method,
+            label=name,
             capsize=3,
         )
     ax.set_xlabel("patterns in the watch list")

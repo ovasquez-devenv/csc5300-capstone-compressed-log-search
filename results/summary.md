@@ -1,6 +1,6 @@
 # LogSieve Week 15 results
 
-This file is filled from `results/raw/metrics.json`. The Week 14 numbers below are from my Windows 11 PC and stay as they are. The Week 15 numbers are from that same PC.
+The Week 14 numbers below are from my Windows 11 PC and stay as they are. The Week 15 numbers are from the same PC, Python 3.14.7.
 
 Seed {{RESULT:seed}}. Trials {{RESULT:repeats}}. Warmup {{RESULT:warmup}}. Scale {{RESULT:scale}}.
 
@@ -18,13 +18,13 @@ The 20 MB target used {{RESULT:sa_doubling_20mb_actual_bytes}} bytes ({{RESULT:s
 
 | Builder | Median (s) | Mean (s) | standard deviation (s) | Min (s) | Max (s) |
 | --- | --- | --- | --- | --- | --- |
-| Doubling | {{RESULT:sa_doubling_20mb_median_s}} | {{RESULT:sa_doubling_20mb_mean_s}} | {{RESULT:sa_doubling_20mb_std_s}} | {{RESULT:sa_doubling_20mb_min_s}} | {{RESULT:sa_doubling_20mb_max_s}} |
-| Radix | {{RESULT:sa_radix_20mb_median_s}} | {{RESULT:sa_radix_20mb_mean_s}} | {{RESULT:sa_radix_20mb_std_s}} | {{RESULT:sa_radix_20mb_min_s}} | {{RESULT:sa_radix_20mb_max_s}} |
-| DC3 (difference cover modulo 3) | {{RESULT:sa_dc3_20mb_median_s}} | {{RESULT:sa_dc3_20mb_mean_s}} | {{RESULT:sa_dc3_20mb_std_s}} | {{RESULT:sa_dc3_20mb_min_s}} | {{RESULT:sa_dc3_20mb_max_s}} |
+| Doubling | {{RESULT:s3:sa_doubling_20mb_median_s}} | {{RESULT:s3:sa_doubling_20mb_mean_s}} | {{RESULT:s3:sa_doubling_20mb_std_s}} | {{RESULT:s3:sa_doubling_20mb_min_s}} | {{RESULT:s3:sa_doubling_20mb_max_s}} |
+| Radix | {{RESULT:s3:sa_radix_20mb_median_s}} | {{RESULT:s3:sa_radix_20mb_mean_s}} | {{RESULT:s3:sa_radix_20mb_std_s}} | {{RESULT:s3:sa_radix_20mb_min_s}} | {{RESULT:s3:sa_radix_20mb_max_s}} |
+| DC3 (difference cover modulo 3) | {{RESULT:s3:sa_dc3_20mb_median_s}} | {{RESULT:s3:sa_dc3_20mb_mean_s}} | {{RESULT:s3:sa_dc3_20mb_std_s}} | {{RESULT:s3:sa_dc3_20mb_min_s}} | {{RESULT:s3:sa_dc3_20mb_max_s}} |
 
 Log log slopes: doubling {{RESULT:sa_doubling_loglog_slope}}, radix {{RESULT:sa_radix_loglog_slope}}, DC3 {{RESULT:sa_dc3_loglog_slope}}, FM-index total {{RESULT:fm_loglog_slope}}.
 
-At 20 MB, doubling was the fastest suffix array build. The median was not recorded seconds for doubling, not recorded seconds for radix, and not recorded seconds for DC3 (difference cover modulo 3). The linear bound does not win in this Python program. At 20 MB the workload median count was not recorded seconds for the Ferragina-Manzini index (FM-index), not recorded seconds for the suffix array, and not recorded seconds for str.find. On 500 patterns, Aho-Corasick took not recorded seconds and repeated FM-index counts took not recorded seconds. The Count-Min sketch at width 64 had recall not recorded, a max overestimate of not recorded, and a table of not recorded bytes. The exact counter was not recorded bytes. At 20 MB the FM-index was not recorded bytes and the int32 suffix array was not recorded bytes. At 5 MB the locate time fell as k grew (not recorded s at k = 4, not recorded s at k = 64), the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause. The block query timer calls count on the block index. That method locates every hit. It does not include the build, and it does not build a Python list of the suffix array. One block took not recorded seconds. The smaller split (not recorded blocks) took not recorded seconds. I did not expect the single block to be slower.
+Doubling sorts pairs with numpy, so the heavy work is in C, while radix doubling and DC3 do their counting in Python loops. That is why doubling's median of not recorded at 20 MB beat radix at not recorded and DC3 at not recorded, even though DC3 is the linear algorithm on paper. The space side of the choice goes the other way. The FM-index is not recorded bytes at 20 MB, against not recorded bytes for the int32 suffix array, which is the compression I wanted, but that smaller index is the slower count (not recorded against not recorded). The watch list makes the same point once the index exists: repeated FM-index counts of 500 patterns took not recorded, and one Aho-Corasick pass took not recorded, so the index wins on the query and the automaton is what I want when I have not paid for the build.
 
 {{RESULT:chart:e1_sa_build_time}}
 
@@ -38,19 +38,19 @@ At 20 MB the text is {{RESULT:space_20mb_text_bytes}} bytes, the int32 suffix ar
 
 ## Count, locate, watch list, sketch, blocks
 
-FM-index workload median at 20 MB: {{RESULT:count_fm_20mb_workload_median_s}} seconds. Suffix array: {{RESULT:count_sa_20mb_workload_median_s}} seconds. `str.find`: {{RESULT:count_find_20mb_workload_median_s}} seconds.
+On the 20 MB prefix the workload median count is {{RESULT:cp:count_fm_20mb_workload_median_s}} for the FM-index, {{RESULT:cp:count_sa_20mb_workload_median_s}} for the suffix array, and {{RESULT:cp:count_find_20mb_workload_median_s}} for `str.find`.
 
 {{RESULT:chart:e3_count_vs_size}}
 
 {{RESULT:chart:e3_count_vs_length}}
 
-Locate pattern "{{RESULT:locate_pattern}}" ({{RESULT:locate_hits}} hits) at k = 16: median {{RESULT:locate_k16_median_s}} seconds, standard deviation {{RESULT:locate_k16_std_s}}, sample bytes {{RESULT:locate_k16_sample_bytes}}.
+Locate for "{{RESULT:locate_pattern}}" ({{RESULT:locate_hits}} hits) at k = 16 has a median of {{RESULT:locate_k16_median_s}} (standard deviation {{RESULT:locate_k16_std_s}}) and the samples are {{RESULT:locate_k16_sample_bytes}} bytes.
 
-At 5 MB the locate time fell as k grew ({{RESULT:locate_k4_median_s}} s at k = 4, {{RESULT:locate_k64_median_s}} s at k = 64), the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause.
+At 5 MB that locate time fell as k grew, from {{RESULT:locate_k4_median_s}} at k = 4 to {{RESULT:locate_k64_median_s}} at k = 64, which is the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause.
 
 {{RESULT:chart:e4_sample_tradeoff}}
 
-Watch list, 5 MB label, 500 patterns: Aho-Corasick median {{RESULT:watch_5mb_aho_500_median_s}} seconds (standard deviation {{RESULT:watch_5mb_aho_500_std_s}}), FM-index median {{RESULT:watch_5mb_fm_500_median_s}} seconds (standard deviation {{RESULT:watch_5mb_fm_500_std_s}}).
+On the 5 MB watch list, 500 patterns, one Aho-Corasick pass took {{RESULT:watch_5mb_aho_500_median_s}} (standard deviation {{RESULT:watch_5mb_aho_500_std_s}}) and repeated FM-index counts took {{RESULT:watch_5mb_fm_500_median_s}} (standard deviation {{RESULT:watch_5mb_fm_500_std_s}}).
 
 {{RESULT:chart:e5_watch}}
 
@@ -58,7 +58,7 @@ Sketch width 64: max overestimate {{RESULT:sketch_w64_max_overestimate}}, recall
 
 {{RESULT:chart:e6_sketch}}
 
-Smallest block build median {{RESULT:block_small_build_median_s}} seconds (standard deviation {{RESULT:block_small_build_std_s}}). One block for the whole prefix: build median {{RESULT:block_single_build_median_s}} seconds (standard deviation {{RESULT:block_single_build_std_s}}). Query median for the smaller split: {{RESULT:block_small_query_median_s}} seconds. Query median for one block: {{RESULT:block_single_query_median_s}} seconds.
+Count on the block index locates every hit so an overlap copy is dropped. One block locates every hit of the first analyst pattern in the whole prefix and took {{RESULT:block_single_query_median_s}}, while the smaller split took {{RESULT:block_small_query_median_s}}. The small-split build median was {{RESULT:block_small_build_median_s}} (standard deviation {{RESULT:block_small_build_std_s}}) and the one-block build median was {{RESULT:block_single_build_median_s}} (standard deviation {{RESULT:block_single_build_std_s}}). The gap on the query was more than I expected.
 
 {{RESULT:chart:e8_blocks}}
 

@@ -106,8 +106,11 @@ def test_publish_only_cli_on_a_saved_fixture(tmp_path: Path, capsys):
 def test_formatting_commas_microseconds_and_wrapping():
     from logsieve.publish import (
         _text_width_in,
+        format_count_phrase,
+        format_duration,
         format_metric,
         format_microseconds,
+        format_seconds_3,
         narrative_metrics,
         wrap_to_width,
     )
@@ -124,8 +127,13 @@ def test_formatting_commas_microseconds_and_wrapping():
         == "data/raw/SSH.log, relative to the repository root"
     )
     assert format_metric("hostname", "ODIS_LLC") == ""
-    assert format_microseconds("0.000009") == "9"
-    assert format_microseconds("0.000000") == "0"
+    assert format_microseconds("0.000009") == "9.0"
+    assert format_microseconds("0.000000") == "0.0 ns"
+    assert format_duration("0.000138") == "138 microseconds"
+    assert format_duration("0.000012") == "12 microseconds"
+    assert format_count_phrase("0.0087") == "8,700 microseconds (0.0087 seconds)"
+    assert format_count_phrase("0.000138") == "138 microseconds"
+    assert format_seconds_3("10.2") == "10.200"
     url = (
         "https://www.elastic.co/blog/find-strings-within-strings-faster-"
         "with-the-new-elasticsearch-wildcard-field"
@@ -135,6 +143,9 @@ def test_formatting_commas_microseconds_and_wrapping():
     assert "".join(lines) == url
     for line in lines:
         assert _text_width_in(line, 11, "DejaVu Serif", "normal") <= 3.25
+    sentence = "The run wrote results/raw/ and read data/raw/SSH.log on this PC."
+    wrapped = wrap_to_width(sentence, 7.0, 11, "DejaVu Serif", "normal")
+    assert wrapped == [sentence]
     prose = narrative_metrics(
         {
             "sa_doubling_20mb_median_s": "1.5",
@@ -158,12 +169,27 @@ def test_formatting_commas_microseconds_and_wrapping():
             "block_small_blocks": "20",
         }
     )
-    assert "linear bound does not win" in prose["prose_discussion"]
-    assert "0.0681" in prose["prose_discussion"]
-    assert "43,627" in prose["prose_discussion"]
+    assert prose["prose_exec"] != prose["prose_discussion"]
+    assert prose["prose_discussion"] != prose["prose_conclusion"]
+    assert "do not win" in prose["prose_exec"]
+    assert "smaller indexes" in prose["prose_exec"]
+    assert "0.0681" in prose["prose_exec"]
+    assert "numpy" in prose["prose_discussion"]
     assert "59,386,947" in prose["prose_discussion"]
-    assert "I have not isolated the cause" in prose["prose_discussion"]
+    assert "Aho-Corasick" in prose["prose_discussion"]
+    assert "I have not isolated the cause" in prose["prose_conclusion"]
+    assert "first question" in prose["prose_conclusion"]
+    assert "fourth question" in prose["prose_conclusion"]
+    assert "43,627" not in prose["prose_discussion"]
+    assert prose["sketch_over_pct"] == "not recorded"
     assert "ODIS" not in prose["prose_discussion"]
+    percent = narrative_metrics(
+        {
+            "sketch_w64_max_overestimate": "43627",
+            "sketch_updates": "172606",
+        }
+    )
+    assert percent["sketch_over_pct"] == "25 percent"
 
 
 def test_sources_drop_stale_lines():
@@ -180,3 +206,25 @@ def test_sources_drop_stale_lines():
     assert "I used AI to help me format this documentation." in readme
     assert "Until that command runs" not in summary
     assert "{{RESULT:hostname}}" not in summary
+    assert "Executive summary" in report
+    assert "In my work, a lot of the day is logs." in report
+    assert "Week 15 draft" not in report
+    assert "still does not beat" not in report
+    assert "filled from the saved metrics" not in report
+    assert "central processing units (CPUs)" in report
+    assert "comma-separated values (CSV)" not in report.split("## 8.")[1]
+
+
+def test_watch_chart_keeps_prefix_sizes_apart():
+    from logsieve.charts import watch_series_names
+
+    rows = [
+        {"label": "1mb", "method": "kmp", "patterns": 50},
+        {"label": "5mb", "method": "kmp", "patterns": 50},
+        {"label": "5mb", "method": "aho", "patterns": 500},
+    ]
+    names = watch_series_names(rows)
+    assert names.count("kmp") == 0
+    assert "kmp (1mb)" in names
+    assert "kmp (5mb)" in names
+    assert len([name for name in names if name.startswith("kmp")]) == 2

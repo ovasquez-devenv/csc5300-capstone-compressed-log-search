@@ -395,7 +395,7 @@ def _core_props() -> str:
         'xmlns:dcterms="http://purl.org/dc/terms/" '
         'xmlns:dcmitype="http://purl.org/dc/dcmitype/" '
         'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-        "<dc:title>LogSieve Week 15 draft</dc:title>"
+        "<dc:title>LogSieve Week 15 report</dc:title>"
         "<dc:creator>Omar Vasquez</dc:creator>"
         "<cp:lastModifiedBy>Omar Vasquez</cp:lastModifiedBy>"
         "</cp:coreProperties>"
