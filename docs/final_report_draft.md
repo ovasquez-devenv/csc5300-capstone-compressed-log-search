@@ -11,21 +11,23 @@ Week 15 draft<br>
 https://github.com/ovasquez-devenv/csc5300-capstone-compressed-log-search
 </p>
 
-<p>The assignment is to build a compressed full text index for security log search, measure it against the standard string algorithms, and write down what the measurements show. This draft is the Week 15 cut of that writeup. The literature review is the section I have taken the furthest. The results section keeps the Week 14 numbers from my Windows 11 PC and leaves tokens where the Week 15 run will write its own mean, standard deviation, minimum, and maximum.</p>
+<p>The assignment is to build a compressed full text index for security log search, measure it against the standard string algorithms, and write down what the measurements show. This is the Week 15 report. The Week 14 numbers are from my Windows 11 PC. The Week 15 numbers are from the same PC, Python 3.14.7, and they are filled from the saved metrics.</p>
+
+<p>{{RESULT:prose_exec}}</p>
 
 </div>
 
 ## 1. Introduction and motivation
 
-I am a retired Army veteran and I work in defense technology. A lot of the day is logs. Someone asks whether an address showed up, whether a particular user failed a password, or whether a short token from a watch list is anywhere in yesterday's record. The questions are exact. A near miss is the wrong answer. The strings are often pieces of a line, not whole tokens that an inverted index would have stored as words.
+A lot of the day is logs. Someone asks whether an address showed up, whether a particular user failed a password, or whether a short token from a watch list is anywhere in yesterday's record. The questions are exact. A near miss is the wrong answer. The strings are often pieces of a line, not whole tokens that an inverted index would have stored as words.
 
 That is the problem LogSieve is for. Security and operations logs are appended text. They repeat themselves: the same daemon name, the same month, the same failure sentence with a different address dropped in. Analysts search them for substrings. A word based inverted index misses a partial address and a partial error code. A full scan answers the question, and it also rereads every byte for the next question. The cost grows with the log, and the log does not stop growing.
 
-The constraints I am willing to accept are ordinary ones. The index must live on one machine with a normal memory budget, the kind of laptop or small server that has 8 to 16 GB of RAM. The build can take a few seconds for a few tens of thousands of lines, because a log is searched many times after it is written. The query must be exact. Approximate matching can wait. The index must say which line matched, not only how many times, because an analyst reads lines. And the method must stay understandable in Python, because this is a course project that I must be able to explain, test, and rerun.
+The constraints I am willing to accept are ordinary ones. The index must live on one machine with a normal memory budget, the kind of laptop or small server that has 8 to 16 GB of random access memory (RAM). The build can take a few seconds for a few tens of thousands of lines, because a log is searched many times after it is written. The query must be exact. Approximate matching can wait. The index must say which line matched, not only how many times, because an analyst reads lines. And the method must stay understandable in Python, because this is a course project that I must be able to explain, test, and rerun.
 
 Four research questions follow from that.
 
-Question 1. How does an FM-index count time compare with a full scan and with a plain suffix array as the log grows?
+Question 1. How does a Ferragina-Manzini index (FM-index) count time compare with a full scan and with a plain suffix array as the log grows?
 
 Question 2. How much space does the compressed index save against a plain suffix array on repetitive logs, once Python's real memory use is counted?
 
@@ -33,11 +35,11 @@ Question 3. How does the suffix array sample rate trade locate speed for memory?
 
 Question 4. When is one pass of Aho-Corasick over the raw text the better tool, and when does the index win, for a watch list of many patterns?
 
-Week 14 answered those questions on prefixes up to 50,000 lines. Week 15 is the full implementation those answers depend on: a linear time suffix array, a radix doubling builder beside it, locate and the sample rate curve on longer prefixes, a watch list of 500 patterns, a Count-Min sketch that keeps its own candidate list, and a block index for a log that will not fit in one array. The tokens in section 6 are the cells that command fills in.
+Week 14 answered those questions on prefixes up to 50,000 lines. Week 15 is the full implementation: a linear time suffix array, a radix doubling builder beside it, locate and the sample rate curve on longer prefixes, a watch list of 500 patterns, a Count-Min sketch that keeps its own candidate list, and a block index for a log that will not fit in one array. Section 6 records what that run measured. Section 7 reads those numbers against the four questions.
 
 ## 2. Literature review
 
-The online string algorithms are the ones I already implemented earlier in the course, and they are the right place to start because every index in this project is judged against them. Knuth, Morris, and Pratt (1977) build a failure function so a pattern of length m is found in a text of length n in O(n + m) time after an O(m) preprocess. The failure function stores, for each pattern position, the longest proper prefix that is also a suffix. On a mismatch the matcher jumps by that value instead of sliding one character and starting over. Amakobe (2026, sec. 10.3) presents that algorithm as the basic fast scan. I implemented it as a pure Python loop. That choice matters later, because the naive scan and `str.find` do their skipping in C, and a slow KMP time on this machine is partly the interpreter. I will not treat that gap as a property of the 1977 algorithm.
+The online string algorithms are the ones I already implemented earlier in the course, and they are the right place to start because every index in this project is judged against them. Knuth, Morris, and Pratt (1977) build a failure function so a pattern of length m is found in a text of length n in O(n + m) time after an O(m) preprocess. The failure function stores, for each pattern position, the longest proper prefix that is also a suffix. On a mismatch the matcher jumps by that value instead of sliding one character and starting over. Amakobe (2026, sec. 10.3) presents that algorithm as the basic fast scan. I implemented it as a pure Python loop. That choice matters later, because the naive scan and `str.find` do their skipping in C, and a slow Knuth-Morris-Pratt (KMP) time on this machine is partly the interpreter. I do not treat that gap as a property of the 1977 algorithm.
 
 Aho and Corasick (1975) extend the same failure idea from one pattern to a set. The patterns are inserted into a trie. A breadth first pass then adds a failure link from each node to the longest proper suffix of the path that is also a prefix of some pattern. Output links carry the pattern identifiers that end at a node or at a failure node. One automaton then reads the text once and reports every pattern that occurs, in O(n + total pattern length + hits) time. That is the right shape for a watch list, if I am willing to reread the log whenever the list is run. It is also the right control for question 4. An index that is fast per pattern can still lose to one pass over the text when the list is run only once.
 
@@ -45,7 +47,7 @@ When the same text will be queried many times, the usual move is an index of the
 
 A counting sort inside each doubling pass removes the extra log factor from the pair sort. Ranks are integers in a known range, so a stable counting sort of a pair is O(n + R) for a rank range of size R. There are still O(log n) passes, so the build is O(n log n). I call that builder radix doubling. It is the same algorithm as prefix doubling with a different sort. The tests check it against the comparison sort builder, and the Week 15 run times them on the same prefixes so the constant factors are measured rather than assumed.
 
-Kärkkäinen, Sanders, and Burkhardt (2006) gave a linear time construction, the skew algorithm, also called DC3. The idea is to sort the suffixes whose start is not a multiple of three, name the triples that begin at those positions, and recurse if the names are not yet unique. The recursive string has about two thirds as many positions. The remaining third, the positions that are multiples of three, is then sorted by the first character and the already known rank of the next sample. A merge of the two sorted lists uses a constant time comparison, because a mod 1 sample and a mod 0 suffix differ by one character plus a sample rank, and a mod 2 sample differs by two characters plus a sample rank. The recurrence T(n) = T(2n/3) + O(n) solves to O(n). I implemented that control flow, with 0 reserved as a padding symbol smaller than every byte, and with a direct sort below a short base length. The Week 14 plan named this algorithm as the replacement if doubling stayed the bottleneck. It did. Whether the linear bound wins in Python is a constant factor question, and section 6 leaves the measured times as tokens until the run on this PC.
+Kärkkäinen, Sanders, and Burkhardt (2006) gave a linear time construction, the skew algorithm, also called DC3 (difference cover modulo 3). The idea is to sort the suffixes whose start is not a multiple of three, name the triples that begin at those positions, and recurse if the names are not yet unique. The recursive string has about two thirds as many positions. The remaining third, the positions that are multiples of three, is then sorted by the first character and the already known rank of the next sample. A merge of the two sorted lists uses a constant time comparison, because a mod 1 sample and a mod 0 suffix differ by one character plus a sample rank, and a mod 2 sample differs by two characters plus a sample rank. The recurrence T(n) = T(2n/3) + O(n) solves to O(n). I implemented that control flow, with 0 reserved as a padding symbol smaller than every byte, and with a direct sort below a short base length. The Week 14 plan named this algorithm as the replacement if doubling stayed the bottleneck. It did. Section 6 gives the measured times. In this Python program the linear bound did not win on constants. Doubling was faster.
 
 The compressed indexes start from a different representation of the same suffixes. Burrows and Wheeler (1994) reorder a string so that characters with similar contexts sit together. The character at row i of the transform is the character just before the i-th suffix in lexicographic order. The reordered string, the Burrows-Wheeler Transform (BWT), is still a permutation of the original and can be inverted. The inverse I use is the last to first mapping: LF(i) = C[c] + rank(c, i), where c is the symbol at row i and C[c] counts symbols strictly smaller than c. One step of LF moves to the row of the suffix that starts one character earlier. Walking it n times rebuilds the text. I keep that inverse so a round trip test can fail loudly if the transform is wrong. Building the transform from a suffix array is O(n).
 
@@ -98,7 +100,7 @@ Figure 1 is the path from a Loghub file to a line number. The figure is the one 
 
 The package is still `logsieve`. Week 15 adds three directories next to it so the new pieces have a home without breaking the Week 14 imports. `src/algorithms/` holds DC3, radix doubling, and the block index. `src/data_structures/` holds the Count-Min sketch that keeps a candidate list. `src/utils/` holds the config loader, the timing helper, and the logging setup. `src/main.py` is a thin entry point that calls the same command line as `python -m logsieve`.
 
-The data layer is Loghub. Ingest normalizes lines, appends the sentinel, and builds the line offset table. The index layer builds a suffix array, derives the BWT, builds a wavelet tree, and keeps every suffix array entry whose text position is a multiple of the sample rate, plus the last position. The full suffix array is dropped after the samples exist. The query layer starts at an analyst string. The facade either runs backward search and then the line table, or the benchmarks run a baseline, or they update the sketch. The evaluation layer drives both sides with a seeded workload, writes the CSV files and `environment.json`, draws the charts, and fills the tokens in this draft.
+The data layer is Loghub. Ingest normalizes lines, appends the sentinel, and builds the line offset table. The index layer builds a suffix array, derives the BWT, builds a wavelet tree, and keeps every suffix array entry whose text position is a multiple of the sample rate, plus the last position. The full suffix array is dropped after the samples exist. The query layer starts at an analyst string. The facade either runs backward search and then the line table, or the benchmarks run a baseline, or they update the sketch. The evaluation layer drives both sides with a seeded workload, writes the comma-separated values (CSV) files and `environment.json`, and draws the charts.
 
 Configuration is `analysis/config.yaml`. It names the dataset paths, the size targets, the suffix array algorithms, the pattern lengths, the sample rates, the watch list sizes, the sketch widths, the block sizes, the seed, the trial count, and the hardware the full run is aimed at. The pipeline still records the machine it actually used. Those two records are not the same thing, and the report should not pretend they are.
 
@@ -139,17 +141,17 @@ Table 2. Bounds I implement. Sigma is the alphabet size, k is the sample rate, a
 
 ## 6. Preliminary results
 
-The plan follows Amakobe (2026, sec. 14.3). Before collecting numbers I fixed the question, the competitors, the inputs, the correctness oracle, and the statistics. This section has two layers. The first layer is the Week 14 run, already measured on my PC, and I cite it as preliminary. The second layer is the Week 15 run. The cells are tokens. `scripts/run_week15.py` replaces a token with the formatted number from that run. A token that the run did not measure stays as a token. I would rather leave a blank than copy a time from the wrong machine.
+The plan follows Amakobe (2026, sec. 14.3). Before collecting numbers I fixed the question, the competitors, the inputs, the correctness oracle, and the statistics. This section has two layers. The first layer is the Week 14 run, and I cite it as preliminary. The second layer is the Week 15 run on the same Windows 11 PC. Each timed series reports the mean, the sample standard deviation, the median, the minimum, and the maximum.
 
 ### 6.1 Week 14, preliminary
 
-The machine that produced every number in this subsection is the one recorded in `results/environment.json`. I ran the harness on my Windows 11 PC, hostname ODIS_LLC, at commit `b256467a0834afc261c2eda2dabeece74c9efb43`. That file marks the working tree dirty at the start of the run. It is CPython 3.14.7. The platform string is Windows-11-10.0.26200-SP0. The processor string is "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD", with 12 logical CPUs. numpy is 2.5.5. The file does not record a RAM total. The prefixes stop at 50,000 lines. The seed is 5300. Each timed call was repeated five times after one warmup.
+The machine that produced every number in this subsection is the one recorded in `results/environment.json`. I ran the harness on my Windows 11 PC at commit `b256467a0834afc261c2eda2dabeece74c9efb43`. That file marks the working tree dirty at the start of the run. It is CPython 3.14.7. The platform string is Windows-11-10.0.26200-SP0. The processor string is "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD", with 12 logical CPUs. numpy is 2.5.5. The file does not record a RAM total. The prefixes stop at 50,000 lines. The seed is 5300. Each timed call was repeated five times after one warmup.
 
 The text is the OpenSSH log. The prefixes are 223,218 bytes, 1,098,049 bytes, and 5,561,038 bytes, sentinel included.
 
-Table 3. FM-index build, five trials, Week 14. Times are seconds.
+Table 3. FM-index build, five trials, Week 14. Times are seconds. Std is the sample standard deviation. IQR is the interquartile range.
 
-| Lines | Text bytes | Mean total | Std total | Median total | IQR total | Median suffix array |
+| Lines | Text bytes | Mean total | Std (standard deviation) | Median total | IQR (interquartile range) | Median suffix array |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2,000 | 223,218 | 0.178 | 0.00140 | 0.178 | 0.00173 | 0.146 |
 | 10,000 | 1,098,049 | 1.130 | 0.0794 | 1.101 | 0.0811 | 0.950 |
@@ -196,24 +198,24 @@ That order is the median across 13 workload patterns. It is not the order of eve
 
 Break even against `str.find`, using the median build and the median of medians, is blank at 2,000 lines because the FM-index count is slower than `str.find`. At 10,000 lines the build pays for itself after 3,741 count queries. At 50,000 lines the figure is 4,237 queries.
 
-Locate, for the pattern "error" with 47 hits on the 2,000 line prefix, rises with the sample rate and the sample shrinks. At k = 4 the median locate is 2.38 milliseconds and the samples are 892,896 bytes. At k = 64 the median locate is 14.4 milliseconds and the samples are 55,824 bytes. This curve is not yet the curve on a multi megabyte prefix. That is a Week 15 token below.
+Locate, for the pattern "error" with 47 hits on the 2,000 line prefix, rises with the sample rate and the sample shrinks. At k = 4 the median locate is 2.38 milliseconds and the samples are 892,896 bytes. At k = 64 the median locate is 14.4 milliseconds and the samples are 55,824 bytes. The 5 MB curve is in section 6.2. It does not match this shape.
 
 <p class="center"><img class="figure" src="results/e4_sample_tradeoff.png" alt="Week 14 sample rate tradeoff"></p>
 <p class="caption">Figure 5. Week 14 median locate time for "error" and sample bytes against the sample rate, on the 2,000 line prefix.</p>
 
-For many patterns on the 2,000 line prefix, repeated FM-index counts are the fastest query and Aho-Corasick is the fastest way to answer once. At 100 patterns the Aho-Corasick median is 0.0335 seconds and the repeated FM-index counts are 0.00731 seconds, but the build median is 0.178 seconds. One batch is cheaper with the automaton. The 500 pattern point is a Week 15 measurement.
+For many patterns on the 2,000 line prefix, repeated FM-index counts are the fastest query and Aho-Corasick is the fastest way to answer once. At 100 patterns the Aho-Corasick median is 0.0335 seconds and the repeated FM-index counts are 0.00731 seconds, but the build median is 0.178 seconds. One batch is cheaper with the automaton. The 500 pattern point is in section 6.2.
 
 <p class="center"><img class="figure" src="results/e5_many_patterns.png" alt="Week 14 watch list"></p>
 <p class="caption">Figure 6. Week 14 watch list time on the 2,000 line prefix.</p>
 
-The Count-Min sketch, on the 50,000 line prefix, saw 124 distinct IPv4 addresses and 47,320 updates. The exact counter occupies 13,912 bytes. A width 64, depth 4 sketch occupies 2,048 bytes and its worst overestimate is 4,827 counts. A width 1,024 sketch occupies 32,768 bytes, which is more than the exact counter, and the worst overestimate is still 379. On this address set the exact counter is the better default.
+The Count-Min sketch, on the 50,000 line prefix, saw 124 distinct Internet Protocol version 4 (IPv4) addresses and 47,320 updates. The exact counter occupies 13,912 bytes. A width 64, depth 4 sketch occupies 2,048 bytes and its worst overestimate is 4,827 counts. A width 1,024 sketch occupies 32,768 bytes, which is more than the exact counter, and the worst overestimate is still 379. On this address set the exact counter is the better default.
 
 <p class="center"><img class="figure" src="results/e6_sketch_error.png" alt="Week 14 sketch error"></p>
 <p class="caption">Figure 7. Week 14 Count-Min max overestimate against sketch width.</p>
 
 ### 6.2 Week 15, filled by the measurement run
 
-The full command reads `analysis/config.yaml`, writes `results/raw/`, `results/processed/`, `analysis/tables/`, and `analysis/charts/`, and then rewrites this PDF, the slides, and `results/summary.md`. The source of this section stays in `docs/final_report_draft.md` with the tokens, so the PDF can be rebuilt. The seed for that run is {{RESULT:seed}}. The trial count is {{RESULT:repeats}}. The warmup count is {{RESULT:warmup}}. The dataset path is {{RESULT:dataset_path}}. The machine recorded for the run is {{RESULT:hostname}}, {{RESULT:os_platform}}, Python {{RESULT:python_version}}, {{RESULT:cpu_count}} logical CPUs, processor "{{RESULT:processor}}", numpy {{RESULT:numpy_version}}.
+I ran the Week 15 command from `analysis/config.yaml`. It wrote `results/raw/`, `results/processed/`, `analysis/tables/`, and `analysis/charts/`. The seed for that run is {{RESULT:seed}}. The trial count is {{RESULT:repeats}}. The warmup count is {{RESULT:warmup}}. The log is {{RESULT:dataset_path}}. The machine is my Windows 11 PC, {{RESULT:os_platform}}, Python {{RESULT:python_version}}, {{RESULT:cpu_count}} logical CPUs, processor "{{RESULT:processor}}", numpy {{RESULT:numpy_version}}.
 
 The 20 MB target is the shortest prefix that reaches about 20 MB. This run used {{RESULT:sa_doubling_20mb_actual_bytes}} bytes ({{RESULT:size_20mb_lines}} lines, status: {{RESULT:size_20mb_status}}). The 1 MB target used {{RESULT:sa_doubling_1mb_actual_bytes}} bytes.
 
@@ -228,26 +230,28 @@ Table 6. Suffix array build at the 1 MB and 20 MB targets. Times are seconds. Th
 | Radix | 20 MB | {{RESULT:sa_radix_20mb_actual_bytes}} | {{RESULT:sa_radix_20mb_median_s}} | {{RESULT:sa_radix_20mb_mean_s}} | {{RESULT:sa_radix_20mb_std_s}} | {{RESULT:sa_radix_20mb_min_s}} | {{RESULT:sa_radix_20mb_max_s}} |
 | DC3 | 20 MB | {{RESULT:sa_dc3_20mb_actual_bytes}} | {{RESULT:sa_dc3_20mb_median_s}} | {{RESULT:sa_dc3_20mb_mean_s}} | {{RESULT:sa_dc3_20mb_std_s}} | {{RESULT:sa_dc3_20mb_min_s}} | {{RESULT:sa_dc3_20mb_max_s}} |
 
-The log log slope of median build time against text bytes is {{RESULT:sa_doubling_loglog_slope}} for doubling, {{RESULT:sa_radix_loglog_slope}} for radix, and {{RESULT:sa_dc3_loglog_slope}} for DC3. The FM-index total, which still uses doubling inside the index, has slope {{RESULT:fm_loglog_slope}}. A slope near 1 is linear. A slope near 1.2 matches the Week 14 doubling fit. I will read these after the run, not before.
+The log log slope of median build time against text bytes is {{RESULT:sa_doubling_loglog_slope}} for doubling, {{RESULT:sa_radix_loglog_slope}} for radix, and {{RESULT:sa_dc3_loglog_slope}} for DC3. The FM-index total, which still uses doubling inside the index, has slope {{RESULT:fm_loglog_slope}}. A slope near 1 is linear. A slope near 1.2 matches the Week 14 doubling fit. Doubling is the fastest of the three builders at 20 MB.
 
 {{RESULT:chart:e1_sa_build_time}}
 <p class="caption">Figure 8. Median suffix array build time against text bytes. Error bars are the sample standard deviation. The chart file is `analysis/charts/e1_sa_build_time.png`.</p>
 
 {{RESULT:chart:e1_fm_phases}}
-<p class="caption">Figure 9. FM-index build time by phase. The suffix array phase is the one Week 15 is trying to move.</p>
+<p class="caption">Figure 9. FM-index build time by phase. The suffix array phase is still most of the build.</p>
 
 Space at the 20 MB target: text {{RESULT:space_20mb_text_bytes}} bytes, int32 suffix array {{RESULT:space_20mb_sa_numpy_bytes}} bytes, Python list {{RESULT:space_20mb_sa_python_bytes}}, FM-index {{RESULT:space_20mb_fm_bytes}} bytes, wavelet bits per character {{RESULT:space_20mb_bits_per_char}}. The Python list is measured only when the text is at most about 6 MB, because the point of that row is the object overhead and the Week 14 row already shows it at 5.5 MB. A cell that says "not measured" means the cap skipped it.
 
 {{RESULT:chart:e2_space}}
 <p class="caption">Figure 10. Space of the text, the int32 suffix array, and the FM-index across the Week 15 prefixes.</p>
 
-Count time for the focus random pattern, and the median across the workload, at 20 MB where the method was timed. Naive and KMP stop at the configured scan cap, which is the 5 MB target in the full config, because a pure Python scan of every pattern at 20 MB does not change the comparison and it dominates the run. If a cell is still a token, that method was not timed at that size.
+Table 7 is the count time at 20 MB for the focus pattern, in microseconds, so a small standard deviation is not rounded to 0.000000 seconds. The naive scan and KMP stop at the 5 MB cap, because a pure Python scan of every pattern at 20 MB does not change the comparison and it dominates the run. Figure 11 shows how the timed methods scale, including those scans on the smaller prefixes.
 
-| Method | Median s | Mean s | Std s | Min s | Max s | Workload median s |
+Table 7. Count time at 20 MB. The focus pattern is one random slice. The workload median is the median across patterns. Times are microseconds.
+
+| Method | Median | Mean | Std (standard deviation) | Min | Max | Workload median |
 | --- | --- | --- | --- | --- | --- | --- |
-| FM-index | {{RESULT:count_fm_20mb_median_s}} | {{RESULT:count_fm_20mb_mean_s}} | {{RESULT:count_fm_20mb_std_s}} | {{RESULT:count_fm_20mb_min_s}} | {{RESULT:count_fm_20mb_max_s}} | {{RESULT:count_fm_20mb_workload_median_s}} |
-| Suffix array | {{RESULT:count_sa_20mb_median_s}} | {{RESULT:count_sa_20mb_mean_s}} | {{RESULT:count_sa_20mb_std_s}} | {{RESULT:count_sa_20mb_min_s}} | {{RESULT:count_sa_20mb_max_s}} | {{RESULT:count_sa_20mb_workload_median_s}} |
-| str.find | {{RESULT:count_find_20mb_median_s}} | {{RESULT:count_find_20mb_mean_s}} | {{RESULT:count_find_20mb_std_s}} | {{RESULT:count_find_20mb_min_s}} | {{RESULT:count_find_20mb_max_s}} | {{RESULT:count_find_20mb_workload_median_s}} |
+| FM-index | {{RESULT:us:count_fm_20mb_median_s}} | {{RESULT:us:count_fm_20mb_mean_s}} | {{RESULT:us:count_fm_20mb_std_s}} | {{RESULT:us:count_fm_20mb_min_s}} | {{RESULT:us:count_fm_20mb_max_s}} | {{RESULT:us:count_fm_20mb_workload_median_s}} |
+| Suffix array | {{RESULT:us:count_sa_20mb_median_s}} | {{RESULT:us:count_sa_20mb_mean_s}} | {{RESULT:us:count_sa_20mb_std_s}} | {{RESULT:us:count_sa_20mb_min_s}} | {{RESULT:us:count_sa_20mb_max_s}} | {{RESULT:us:count_sa_20mb_workload_median_s}} |
+| str.find | {{RESULT:us:count_find_20mb_median_s}} | {{RESULT:us:count_find_20mb_mean_s}} | {{RESULT:us:count_find_20mb_std_s}} | {{RESULT:us:count_find_20mb_min_s}} | {{RESULT:us:count_find_20mb_max_s}} | {{RESULT:us:count_find_20mb_workload_median_s}} |
 
 {{RESULT:chart:e3_count_vs_size}}
 <p class="caption">Figure 11. Workload median count time against text bytes.</p>
@@ -255,7 +259,7 @@ Count time for the focus random pattern, and the median across the workload, at 
 {{RESULT:chart:e3_count_vs_length}}
 <p class="caption">Figure 12. Median count time against pattern length at the largest timed prefix. Error bars are the sample standard deviation.</p>
 
-Locate on the sample rate curve uses the pattern "{{RESULT:locate_pattern}}" with {{RESULT:locate_hits}} hits, on {{RESULT:locate_text_bytes}} bytes (label {{RESULT:locate_label}}). At k = 4 the median is {{RESULT:locate_k4_median_s}} seconds (mean {{RESULT:locate_k4_mean_s}}, std {{RESULT:locate_k4_std_s}}, min {{RESULT:locate_k4_min_s}}, max {{RESULT:locate_k4_max_s}}) and the samples are {{RESULT:locate_k4_sample_bytes}} bytes. At k = 64 the median is {{RESULT:locate_k64_median_s}} seconds (std {{RESULT:locate_k64_std_s}}) and the samples are {{RESULT:locate_k64_sample_bytes}} bytes.
+Locate on the sample rate curve uses the pattern "{{RESULT:locate_pattern}}" with {{RESULT:locate_hits}} hits, on {{RESULT:locate_text_bytes}} bytes (label {{RESULT:locate_label}}). The timer calls locate only. The index for that k is already built, and the warmup call is not included. At k = 4 the median is {{RESULT:locate_k4_median_s}} seconds (mean {{RESULT:locate_k4_mean_s}}, standard deviation {{RESULT:locate_k4_std_s}}, min {{RESULT:locate_k4_min_s}}, max {{RESULT:locate_k4_max_s}}) and the samples are {{RESULT:locate_k4_sample_bytes}} bytes. At k = 64 the median is {{RESULT:locate_k64_median_s}} seconds (standard deviation {{RESULT:locate_k64_std_s}}) and the samples are {{RESULT:locate_k64_sample_bytes}} bytes. At 5 MB the locate time fell as k grew ({{RESULT:locate_k4_median_s}} s at k = 4, {{RESULT:locate_k64_median_s}} s at k = 64), the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause.
 
 {{RESULT:chart:e4_sample_tradeoff}}
 <p class="caption">Figure 13. Locate time and sample bytes against the sample rate k.</p>
@@ -270,22 +274,22 @@ The sketch on label {{RESULT:sketch_label}} saw {{RESULT:sketch_distinct}} disti
 {{RESULT:chart:e6_sketch}}
 <p class="caption">Figure 15. Count-Min max overestimate and top key recall against sketch width.</p>
 
-The block index on label {{RESULT:block_label}} ({{RESULT:block_text_bytes}} bytes, overlap {{RESULT:block_overlap}}). The smallest configured block size is {{RESULT:block_small_bytes}} bytes ({{RESULT:block_small_blocks}} blocks). Its build median is {{RESULT:block_small_build_median_s}} seconds (mean {{RESULT:block_small_build_mean_s}}, std {{RESULT:block_small_build_std_s}}, min {{RESULT:block_small_build_min_s}}, max {{RESULT:block_small_build_max_s}}) and its query median is {{RESULT:block_small_query_median_s}} seconds. One block for the whole prefix builds in a median of {{RESULT:block_single_build_median_s}} seconds (std {{RESULT:block_single_build_std_s}}) and answers the same query in {{RESULT:block_single_query_median_s}} seconds. The single block index is {{RESULT:block_single_index_bytes}} bytes.
+The block index on label {{RESULT:block_label}} ({{RESULT:block_text_bytes}} bytes, overlap {{RESULT:block_overlap}}). The smallest configured block size is {{RESULT:block_small_bytes}} bytes ({{RESULT:block_small_blocks}} blocks). Its build median is {{RESULT:block_small_build_median_s}} seconds (mean {{RESULT:block_small_build_mean_s}}, standard deviation {{RESULT:block_small_build_std_s}}, min {{RESULT:block_small_build_min_s}}, max {{RESULT:block_small_build_max_s}}) and its query median is {{RESULT:block_small_query_median_s}} seconds. One block for the whole prefix builds in a median of {{RESULT:block_single_build_median_s}} seconds (standard deviation {{RESULT:block_single_build_std_s}}) and answers the same query in {{RESULT:block_single_query_median_s}} seconds. The single block index is {{RESULT:block_single_index_bytes}} bytes. The query timer is count on the block index. That method locates every hit in each block. It does not include the build. The pattern is the first analyst string, "Failed password". One block took {{RESULT:block_single_query_median_s}} seconds and the smaller split took {{RESULT:block_small_query_median_s}} seconds. I did not expect the single block to be slower.
 
 {{RESULT:chart:e8_blocks}}
 <p class="caption">Figure 16. Block index build time and query time against block size. The rightmost point is one block for the whole prefix.</p>
 
-## 7. Discussion of challenges
+## 7. Discussion
 
-This section is early. It names the challenges I already hit, and it does not interpret the Week 15 tokens.
+{{RESULT:prose_discussion}}
 
-The suffix array is the build. Week 14 spent 7.106 of 7.855 seconds on it at 50,000 lines. A faster builder only helps if its constants beat `numpy.lexsort` in this language. DC3 is linear and radix doubling is O(n log n). Both do their counting in Python. The C sort inside doubling may still win. Table 6 is where that shows up. I will not claim the linear algorithm is the fastest implementation until those cells are numbers.
+The suffix array is still the build. Week 14 spent 7.106 of 7.855 seconds on it at 50,000 lines. DC3 is linear and radix doubling is O(n log n). Both do their counting in Python. Doubling sorts with `numpy.lexsort`, which runs in C. Table 6 is the comparison. Doubling won.
 
-Memory in Python is not the bit count in the paper. An int32 suffix array is 4 bytes per position. The same positions as a Python list were 200,197,424 bytes on the Week 14 prefix, about nine times the int32 array. The wavelet's packed bits were smaller than the text. The rank directory and the samples and the retained BWT put the whole FM-index at 16,296,974 bytes, which is under the int32 suffix array and far under the Python list. Dropping the raw BWT would shrink it further. I still keep the BWT array because locate reads the current character from it.
+Memory in Python is not the bit count in the paper. An int32 suffix array is 4 bytes per position. The same positions as a Python list were 200,197,424 bytes on the Week 14 prefix. At 20 MB the FM-index is still smaller than the int32 suffix array. I still keep the raw BWT array because locate reads the current character from it. The Python list column stops near 6 MB, so the 20 MB row says "not measured" for that list. The Week 14 row already shows the object cost.
 
-The block index is exact only because of the overlap rule and the scan fallback. A version that summed FM counts across overlapping blocks would double count the boundary. Filtering locate hits to the owned range avoids that, and it makes a block query more expensive than a single count. Figure 16 is supposed to show that cost. If one index fits, the block index is the fallback, not the default.
+The block index stays exact because of the overlap and the scan fallback. Count on that index locates every hit so a hit in the overlap is not counted twice. That is slower than one FM-index count, which does not walk the hits. Figure 16 is that locate-based count, not a comparison against the fast count. The single block was the slow query. I have not isolated why it was slower than the smaller blocks.
 
-The sketch on 124 addresses does not need a sketch. The candidate list is the part that would matter on a key set that does not fit. This log does not have that key set. Recall below 1.0 would mean the cap or the phi threshold dropped a true heavy key. I will read that number from the run.
+The sketch still does not beat an exact counter on this address set when the table grows, but width 64 is smaller than the exact counter and the candidate list recalled the heavy keys. The estimate still overshoots.
 
 ## 8. Early failure cases
 
@@ -293,21 +297,25 @@ A few results from Week 14 are failures of a story I would have liked, and I am 
 
 KMP is the slowest count in Table 5, slower than the naive scan. The algorithm is not the reason. The naive scan and `str.find` skip in C. KMP walks every byte in Python. A course implementation that hides that would be a worse writeup.
 
-The median order is not every pattern's order. `str.find` beats the FM-index on the long slice that starts "hd[24486]". The naive scan beats `str.find` on "Invalid user". A single headline number is the median across the workload. The per pattern rows are in the CSV files.
+The median order is not every pattern's order. `str.find` beats the FM-index on the long slice that starts "hd[24486]". The naive scan beats `str.find` on "Invalid user". A single headline number is the median across the workload. The per pattern rows are in the comma-separated values (CSV) files.
 
 The wavelet does not get smaller on the repetitive log than on a random control of a smaller alphabet, in the way a compressed coder would. It stores 6.61 bits per character on the log and 6.02 on the control. The tree follows byte values. Repetition that a move to front coder would eat is still a bit in this tree.
 
 A wide sketch can be larger than the exact counter and still overestimate. Width 1024 was 32,768 bytes against an exact counter of 13,912 bytes, with a worst overestimate of 379. On this address set the exact counter is the better default.
 
-Locate on a rare pattern is a different question from count. The Week 14 locate curve is one pattern and one small prefix. Treating the 0.103 millisecond count as the time an analyst feels, when the tool prints lines, would mix the two. The Week 15 curve is the one that has to carry question 3.
+Locate on a rare pattern is a different question from count. The Week 14 locate curve gets slower as the sample gets sparser. The Week 15 curve at 5 MB went the other way. I checked the timer. It calls locate only. I have not isolated the cause.
 
 ## 9. Future work
 
-Week 16 is the final report, the threats to validity written against the numbers section 6.2 will hold, the slides, the demo, and the reproducibility checklist in Amakobe (2026, sec. 15.7). The checklist I am already trying to meet is the one in section 14.7 as well: a license, a README that says how to install and how to test, tests that pass, and the environment recorded next to the results.
+Week 16 is the final report, the threats to validity written against the numbers in section 6.2, the slides, the demo, and the reproducibility checklist in Amakobe (2026, sec. 15.7). The checklist I am already trying to meet is the one in section 14.7 as well: a license, a README that says how to install and how to test, tests that pass, and the environment recorded next to the results.
 
-The threats I already know, from Amakobe (2026, sec. 15.5), are specific here. Internal validity: the collector is off during timed calls, and there is a warmup, but the CPU frequency is not pinned and the file cache is warm after the first build. External validity: one PC, one family of logs, and prefixes that stop where the config stops. Construct validity: count latency is not locate latency, and space in bytes is not space in theoretical bits. Conclusion validity: five trials show the spread. They are not enough to make a fine claim about two methods whose times sit within a few microseconds. I use the median and the standard deviation so one slow trial does not write the sentence.
+The threats I already know, from Amakobe (2026, sec. 15.5), are specific here. Internal validity: the collector is off during timed calls, and there is a warmup, but the central processing unit (CPU) frequency is not pinned and the file cache is warm after the first build. External validity: one PC, one family of logs, and prefixes that stop where the config stops. Construct validity: count latency is not locate latency, and space in bytes is not space in theoretical bits. Conclusion validity: five trials show the spread. They are not enough to make a fine claim about two methods whose times sit within a few microseconds. I use the median and the standard deviation so one slow trial does not write the sentence.
 
-A Huffman shaped wavelet, SA-IS, and a pinned CPU are later work. They are not required to answer the four questions on the prefixes this project can build.
+A Huffman shaped wavelet, suffix array induced sorting (SA-IS), and a pinned CPU are later work. They are not required to answer the four questions on the prefixes this project can build.
+
+## Conclusion
+
+{{RESULT:prose_conclusion}}
 
 ## References
 

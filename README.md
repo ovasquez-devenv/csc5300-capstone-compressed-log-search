@@ -2,7 +2,7 @@
 
 LogSieve is a compressed full text index for security log search. I built it for CSC 5300, Advanced Algorithms, with Dr. Moody Amakobe at Concordia University Texas. The repository root is the final project folder.
 
-The index is a Ferragina-Manzini index (FM-index). It stores the Burrows-Wheeler Transform (BWT) of the log in a wavelet tree so a count query is a short backward search, and it keeps a sampled suffix array so a locate query can walk back to a text position. Week 15 adds two more suffix array builders next to the Week 14 prefix doubling sort: a radix doubling sort and the linear time DC3 (skew) algorithm. A block index splits a long text into several FM-indexes when one index is too big. I compare counts with a plain suffix array, with Knuth-Morris-Pratt (KMP), with Aho-Corasick for a watch list of many patterns, and with a naive scan. A Count-Min sketch estimates which addresses show up most often and keeps a candidate list of the heavy ones. That sketch is not on the search path.
+The index is a Ferragina-Manzini index (FM-index). It stores the Burrows-Wheeler Transform (BWT) of the log in a wavelet tree so a count query is a short backward search, and it keeps a sampled suffix array so a locate query can walk back to a text position. Week 15 adds two more suffix array builders next to the Week 14 prefix doubling sort: a radix doubling sort and the linear time DC3 (difference cover modulo 3, the skew algorithm). A block index splits a long text into several FM-indexes when one index is too big. I compare counts with a plain suffix array, with Knuth-Morris-Pratt (KMP), with Aho-Corasick for a watch list of many patterns, and with a naive scan. A Count-Min sketch estimates which addresses show up most often and keeps a candidate list of the heavy ones. That sketch is not on the search path.
 
 The Week 14 launch is the proposal, the first prototype, and the first benchmark. Week 15 is this full implementation, the tests, and the measurement pipeline. Week 16 is the final writeup and the demo. The public repository is https://github.com/ovasquez-devenv/csc5300-capstone-compressed-log-search. The proposal is `docs/proposal.pdf`. The Week 15 draft report is `docs/final_report_draft.pdf`, and its source is `docs/final_report_draft.md`. The license is MIT, so the instructor can clone the repository and run it.
 
@@ -16,14 +16,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
-The same `.\.venv\Scripts\python.exe -m` prefix works for pytest, the command line, and the notebook. The Week 15 report PDF uses matplotlib. The slides are written as a zip of Office XML. Neither step needs python-pptx.
-
-On macOS or Linux, from the repository root:
-
-```bash
-python -m pip install -r requirements.txt
-python -m pip install -e .
-```
+The same `.\.venv\Scripts\python.exe -m` prefix works for pytest, the command line, and the notebook. I run this project on Windows. The Week 15 report PDF uses matplotlib. The slides are written as a zip of Office XML. Neither step needs python-pptx.
 
 ## Run
 
@@ -74,7 +67,7 @@ The Week 14 harness times builds and count queries, records space, and writes ch
 
 `--quick` is a small smoke test of the same code. Pass `--out` (or `--output-dir`) to write somewhere other than `results\`. If `data\raw\SSH.tar.gz` is already there and `data\raw\SSH.log` is not, the bench unpacks the archive itself. If neither file is present it uses the committed 2,000 line sample.
 
-The Week 14 numbers in this repository are from my Windows 11 PC, hostname ODIS_LLC, recorded in `results\environment.json`: CPython 3.14.7, 12 logical CPUs, processor string "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD", numpy 2.5.5. That file does not record a RAM total. On that run the 50,000 line OpenSSH prefix builds in a median of 7.855 seconds (mean 7.948 seconds, standard deviation 0.205 seconds, interquartile range 0.329 seconds). An FM-index count on that prefix is faster than the scans at the median across patterns, and slower than suffix array binary search. The tables are in `analysis\week14_report.md` and in `docs\proposal.pdf`.
+The Week 14 numbers in this repository are from my Windows 11 PC, recorded in `results\environment.json`: CPython 3.14.7, 12 logical CPUs, processor string "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD", numpy 2.5.5. That file does not record a random access memory (RAM) total. On that run the 50,000 line OpenSSH prefix builds in a median of 7.855 seconds (mean 7.948 seconds, standard deviation 0.205 seconds, interquartile range 0.329 seconds). An FM-index count on that prefix is faster than the scans at the median across patterns, and slower than suffix array binary search. The tables are in `analysis\week14_report.md` and in `docs\proposal.pdf`.
 
 ## Week 15 measurement
 
@@ -105,7 +98,7 @@ If `results\raw\metrics.json` and `analysis\charts` are already written, this co
 .\.venv\Scripts\python.exe scripts\run_week15.py --publish-only
 ```
 
-The full measurement times doubling, radix, and DC3 at five sizes, five trials plus one warmup, then the FM-index phases, the count queries, the sample rate curve, the watch list, the sketch, and the block index. At 5,561,038 bytes the Week 14 FM-index build median is 7.855 seconds, and the suffix array is 7.106 seconds of that. Most of a fresh full run is the suffix array comparison at 10 MB and 20 MB. I expect about 40 to 70 minutes on this PC when `data\raw\SSH.log` is present. If that file is missing, the command uses the 2,000 line sample, finishes much faster, and the size labels record the real byte count instead of pretending the prefix was 20 MB. The run writes nine charts. There is no `e7` file. The block chart is `e8_blocks.png`. Nine figures is the set the assignment asked for (at least six to eight).
+The full measurement times doubling, radix, and DC3 at five sizes, five trials plus one warmup, then the FM-index phases, the count queries, the sample rate curve, the watch list, the sketch, and the block index. If `data\raw\SSH.log` is missing, the command uses the 2,000 line sample and the size labels record the real byte count. The run writes nine charts. There is no `e7` file. The block chart is `e8_blocks.png`. Nine figures meets the request for at least six to eight.
 
 Outputs:
 

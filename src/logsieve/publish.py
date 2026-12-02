@@ -16,7 +16,6 @@ step imports python-pptx, lxml, or WeasyPrint.
 from __future__ import annotations
 
 import re
-import textwrap
 from pathlib import Path
 
 from logsieve.office_pptx import Deck
@@ -40,6 +39,190 @@ MUTED = "5C6B73"
 WHITE = "FFFFFF"
 PAPER = "F4F7F8"
 PALE = "D5DEE2"
+
+
+_PLAIN_KEYS = {
+    "seed",
+    "repeats",
+    "warmup",
+    "scale",
+    "locate_pattern",
+    "locate_label",
+    "sketch_label",
+    "block_label",
+    "processor",
+    "os_platform",
+    "python_version",
+    "numpy_version",
+}
+
+
+def _parse_number(value: str):
+    cleaned = str(value).replace(",", "").strip()
+    if cleaned == "":
+        return None
+    try:
+        if any(mark in cleaned for mark in ".eE"):
+            return float(cleaned)
+        return int(cleaned)
+    except ValueError:
+        return None
+
+
+def _sensible_number(number: float) -> str:
+    if abs(number - round(number)) < 1e-6:
+        return "{:,}".format(int(round(number)))
+    text = "{:,.4f}".format(number).rstrip("0").rstrip(".")
+    return text
+
+
+def format_microseconds(raw: str) -> str:
+    """Convert a stored seconds string into microseconds."""
+
+    number = _parse_number(raw)
+    if number is None:
+        return str(raw)
+    micros = float(number) * 1000000.0
+    if abs(micros) < 0.05:
+        return "0"
+    if abs(micros) >= 100:
+        return "{:,.1f}".format(micros)
+    if abs(micros) >= 10:
+        return "{:,.2f}".format(micros)
+    text = "{:,.3f}".format(micros).rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def format_metric(key: str, value: str) -> str:
+    """Format one saved metric for the report.
+
+    Byte counts and large integers get thousands separators. A mean
+    overestimate such as 2217.5000 drops the extra zeros. The dataset
+    path is always the repository-relative log, and the hostname is not
+    printed.
+    """
+
+    if key == "dataset_path" or key.endswith("_dataset_path"):
+        return "data/raw/SSH.log, relative to the repository root"
+    if key == "hostname":
+        return ""
+    if key.startswith("prose_") or key in _PLAIN_KEYS or key.endswith("_status"):
+        return str(value)
+    if "recall" in key:
+        number = _parse_number(value)
+        if number is None:
+            return str(value)
+        if abs(float(number) - round(float(number))) < 1e-9:
+            return "%.1f" % float(number)
+        return _sensible_number(float(number))
+    if (
+        "mean_overestimate" in key
+        or key.endswith("_loglog_slope")
+        or "bits_per_char" in key
+    ):
+        number = _parse_number(value)
+        if number is None:
+            return str(value)
+        return _sensible_number(float(number))
+    if key.endswith("_s"):
+        number = _parse_number(value)
+        if number is None:
+            return str(value)
+        return _sensible_number(float(number))
+    number = _parse_number(value)
+    if number is None:
+        return str(value)
+    if isinstance(number, float) and abs(number - round(number)) > 1e-6:
+        return _sensible_number(number)
+    if abs(float(number)) >= 1000:
+        return "{:,}".format(int(round(float(number))))
+    if isinstance(number, int):
+        return str(number)
+    return _sensible_number(float(number))
+
+
+def _metric(metrics: dict[str, str], key: str) -> str:
+    raw = metrics.get(key, "")
+    if raw == "":
+        return "not recorded"
+    return format_metric(key, str(raw))
+
+
+def narrative_metrics(metrics: dict[str, str]) -> dict[str, str]:
+    """Sentences whose numbers come from the saved metrics."""
+
+    doubling = _metric(metrics, "sa_doubling_20mb_median_s")
+    radix = _metric(metrics, "sa_radix_20mb_median_s")
+    dc3 = _metric(metrics, "sa_dc3_20mb_median_s")
+    fm_count = _metric(metrics, "count_fm_20mb_workload_median_s")
+    sa_count = _metric(metrics, "count_sa_20mb_workload_median_s")
+    find_count = _metric(metrics, "count_find_20mb_workload_median_s")
+    aho = _metric(metrics, "watch_5mb_aho_500_median_s")
+    fm_watch = _metric(metrics, "watch_5mb_fm_500_median_s")
+    recall = _metric(metrics, "sketch_w64_recall")
+    over = _metric(metrics, "sketch_w64_max_overestimate")
+    table = _metric(metrics, "sketch_w64_bytes")
+    exact = _metric(metrics, "sketch_exact_bytes")
+    fm_bytes = _metric(metrics, "space_20mb_fm_bytes")
+    sa_bytes = _metric(metrics, "space_20mb_sa_numpy_bytes")
+    k4 = _metric(metrics, "locate_k4_median_s")
+    k64 = _metric(metrics, "locate_k64_median_s")
+    one_q = _metric(metrics, "block_single_query_median_s")
+    many_q = _metric(metrics, "block_small_query_median_s")
+    many_n = _metric(metrics, "block_small_blocks")
+    builds = (
+        "At 20 MB, doubling was the fastest suffix array build. "
+        "The median was %s seconds for doubling, %s seconds for radix, "
+        "and %s seconds for DC3 (difference cover modulo 3). "
+        "The linear bound does not win in this Python program." % (doubling, radix, dc3)
+    )
+    counts = (
+        "At 20 MB the workload median count was %s seconds for the "
+        "Ferragina-Manzini index (FM-index), %s seconds for the suffix array, "
+        "and %s seconds for str.find." % (fm_count, sa_count, find_count)
+    )
+    watch = (
+        "On 500 patterns, Aho-Corasick took %s seconds and repeated "
+        "FM-index counts took %s seconds." % (aho, fm_watch)
+    )
+    sketch = (
+        "The Count-Min sketch at width 64 had recall %s, a max overestimate "
+        "of %s, and a table of %s bytes. The exact counter was %s bytes."
+        % (recall, over, table, exact)
+    )
+    space = (
+        "At 20 MB the FM-index was %s bytes and the int32 suffix array was "
+        "%s bytes." % (fm_bytes, sa_bytes)
+    )
+    locate = (
+        "At 5 MB the locate time fell as k grew (%s s at k = 4, %s s at k = 64), "
+        "the opposite of the Week 14 curve. I did not expect this and I have "
+        "not isolated the cause." % (k4, k64)
+    )
+    blocks = (
+        "The block query timer calls count on the block index. That method "
+        "locates every hit. It does not include the build, and it does not "
+        "build a Python list of the suffix array. One block took %s seconds. "
+        "The smaller split (%s blocks) took %s seconds. I did not expect the "
+        "single block to be slower." % (one_q, many_n, many_q)
+    )
+    return {
+        "prose_exec": " ".join([builds, counts, space, watch]),
+        "prose_discussion": " ".join(
+            [builds, counts, watch, sketch, space, locate, blocks]
+        ),
+        "prose_conclusion": " ".join(
+            [
+                "The measurements answer the four questions on this PC.",
+                builds,
+                counts,
+                "Question 3 did not come out as the Week 14 curve did.",
+                locate,
+                watch,
+                space,
+            ]
+        ),
+    }
 
 
 def fill_text(
@@ -72,8 +255,13 @@ def fill_text(
                     % (src, name)
                 )
             return match.group(0)
+        if key.startswith("us:"):
+            raw_key = key[3:]
+            if raw_key not in metrics or metrics[raw_key] == "":
+                return match.group(0)
+            return format_microseconds(str(metrics[raw_key]))
         if key in metrics and metrics[key] != "":
-            return str(metrics[key])
+            return format_metric(key, str(metrics[key]))
         return match.group(0)
 
     return _TOKEN.sub(replace, template)
@@ -88,6 +276,8 @@ def publish(
     which is the repository itself for a normal run.
     """
 
+    metrics = dict(metrics)
+    metrics.update(narrative_metrics(metrics))
     summary_template = (repo / "analysis" / "templates" / "summary.md").read_text(
         encoding="utf-8"
     )
@@ -122,6 +312,113 @@ def publish(
         "report_pdf": str(pdf_path),
         "slides": str(slides_path),
     }
+
+
+def _text_width_in(text: str, size: float, fontname: str, weight: str) -> float:
+    """Width of ``text`` in inches, from the matplotlib font."""
+
+    from matplotlib.font_manager import FontProperties
+    from matplotlib.textpath import TextPath
+
+    if text == "":
+        return 0.0
+    prop = FontProperties(family=fontname, size=size, weight=weight)
+    path = TextPath((0, 0), text, size=size, prop=prop)
+    if path.vertices.size == 0:
+        return 0.0
+    return float(path.vertices[:, 0].max() - path.vertices[:, 0].min()) / 72.0
+
+
+def _wrap_long_token(
+    token: str,
+    max_width_in: float,
+    size: float,
+    fontname: str,
+    weight: str,
+) -> list[str]:
+    """Break a URL or a path without inserting spaces inside it."""
+
+    parts = re.split(r"(?<=[/._-])", token)
+    lines: list[str] = []
+    current = ""
+    for part in parts:
+        if part == "":
+            continue
+        trial = current + part
+        if current and _text_width_in(trial, size, fontname, weight) <= max_width_in:
+            current = trial
+            continue
+        if current:
+            lines.append(current)
+            current = ""
+        if _text_width_in(part, size, fontname, weight) <= max_width_in:
+            current = part
+            continue
+        chunk = ""
+        for char in part:
+            nxt = chunk + char
+            if chunk and _text_width_in(nxt, size, fontname, weight) > max_width_in:
+                lines.append(chunk)
+                chunk = char
+            else:
+                chunk = nxt
+        current = chunk
+    if current:
+        lines.append(current)
+    return lines
+
+
+def wrap_to_width(
+    text: str,
+    max_width_in: float,
+    size: float,
+    fontname: str,
+    weight: str,
+) -> list[str]:
+    """Wrap ``text`` so each line is no wider than ``max_width_in`` inches."""
+
+    cleaned = text.replace("`", "")
+    if cleaned == "":
+        return [""]
+    lines: list[str] = []
+    for paragraph in cleaned.split("\n"):
+        if paragraph == "":
+            lines.append("")
+            continue
+        current = ""
+        for word in paragraph.split(" "):
+            if word == "":
+                continue
+            long_token = (
+                "://" in word
+                or word.count("/") >= 2
+                or (
+                    len(word) > 28
+                    and _text_width_in(word, size, fontname, weight) > max_width_in
+                )
+            )
+            if long_token:
+                if current:
+                    lines.append(current)
+                    current = ""
+                lines.extend(
+                    _wrap_long_token(word, max_width_in, size, fontname, weight)
+                )
+                continue
+            trial = word if current == "" else current + " " + word
+            if _text_width_in(trial, size, fontname, weight) <= max_width_in:
+                current = trial
+                continue
+            if current:
+                lines.append(current)
+            if _text_width_in(word, size, fontname, weight) <= max_width_in:
+                current = word
+                continue
+            lines.extend(_wrap_long_token(word, max_width_in, size, fontname, weight))
+            current = ""
+        if current:
+            lines.append(current)
+    return lines or [""]
 
 
 def _plain_html(text: str) -> str:
@@ -283,20 +580,7 @@ def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
             font: str = "DejaVu Serif",
             gap: float = 0.08,
         ) -> None:
-            char_w = size * 0.48 / 72.0
-            cols = max(24, int(width / char_w))
-            lines: list[str] = []
-            for piece in text.split("\n"):
-                cleaned = piece.replace("`", "")
-                lines.extend(
-                    textwrap.wrap(
-                        cleaned,
-                        width=cols,
-                        break_long_words=False,
-                        break_on_hyphens=False,
-                    )
-                    or [""]
-                )
+            lines = wrap_to_width(text, width - 0.12, size, font, weight)
             line_h = size * 1.35 / 72.0
             for line in lines:
                 self.ensure(line_h)
@@ -348,18 +632,18 @@ def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
                 return
             size = 8 if cols <= 6 else 6.5
             col_w = width / cols
-            char_cols = max(4, int(col_w / (size * 0.45 / 72.0)))
 
             def wrapped(cells: list[str]) -> list[list[str]]:
                 padded = list(cells) + [""] * (cols - len(cells))
+                inner = max(0.3, col_w - 0.08)
                 return [
-                    textwrap.wrap(
-                        cell.replace("`", ""),
-                        width=char_cols,
-                        break_long_words=False,
-                        break_on_hyphens=False,
+                    wrap_to_width(
+                        cell,
+                        inner,
+                        size,
+                        "DejaVu Sans",
+                        "normal",
                     )
-                    or [""]
                     for cell in padded[:cols]
                 ]
 
@@ -482,7 +766,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
 
     def value(key: str) -> str:
         if key in metrics and metrics[key] != "":
-            return str(metrics[key])
+            return format_metric(key, str(metrics[key]))
         return "{{RESULT:%s}}" % key
 
     def add_slide():
@@ -590,7 +874,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "1. How does FM-index count time compare with a scan and with a plain suffix array as the log grows?",
+            "1. How does Ferragina-Manzini index (FM-index) count time compare with a scan and with a plain suffix array as the log grows?",
             "2. How much space does the compressed index save against a suffix array, once real bytes are counted?",
             "3. How does the suffix array sample rate trade locate speed for memory?",
             "4. When is one pass of Aho-Corasick the better tool for a watch list, and when does the index win?",
@@ -637,7 +921,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         [
             "Prefix doubling (Manber and Myers; Amakobe section 10.5) is the Week 14 builder. One pass is a comparison sort, so the build is O(n log squared n).",
             "Radix doubling uses a counting sort on each rank. There are O(log n) passes, so the build is O(n log n).",
-            "DC3 (Kärkkäinen, Sanders, and Burkhardt, 2006) sorts suffixes in linear time by recursing on two of every three positions.",
+            "DC3 (difference cover modulo 3; Kärkkäinen, Sanders, and Burkhardt, 2006) sorts suffixes in linear time by recursing on two of every three positions.",
             "The Burrows-Wheeler Transform is one pass over the suffix array. The inverse is the LF map, kept so a round trip test can fail loudly.",
             "Tests check all three builders against a direct sort of the suffixes.",
         ],
@@ -671,7 +955,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "The naive scan, Knuth-Morris-Pratt (Amakobe section 10.3), str.find, and Aho-Corasick answer the same count.",
+            "The naive scan, Knuth-Morris-Pratt (KMP; Amakobe section 10.3), str.find, and Aho-Corasick answer the same count.",
             "Aho-Corasick reads the text once for a whole watch list. That is the right comparison when there is no index yet.",
             "The Count-Min sketch (Amakobe section 13.4.2) estimates address frequencies. It now keeps a candidate list while the stream is read.",
             "A block index splits a long text into FM-indexes with an overlap, for the case where one index does not fit.",
@@ -689,8 +973,8 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.5,
         [
-            "These numbers are from my Windows 11 PC (ODIS_LLC), CPython 3.14.7, seed 5300, five trials.",
-            "On the 50,000 line OpenSSH prefix (5,561,038 bytes) the FM-index build median is 7.855 seconds. The mean is 7.948 seconds, the standard deviation is 0.205 seconds, and the interquartile range is 0.329 seconds.",
+            "These numbers are from my Windows 11 PC, CPython 3.14.7, seed 5300, five trials.",
+            "On the 50,000 line OpenSSH prefix (5,561,038 bytes) the FM-index build median is 7.855 seconds. The mean is 7.948 seconds, the standard deviation is 0.205 seconds, and the interquartile range (IQR) is 0.329 seconds.",
             "Count, median across the workload: suffix array 0.0092 ms, FM-index 0.103 ms, str.find 1.957 ms, naive scan 30.44 ms, KMP 236.6 ms.",
             "Space on that prefix: FM-index 16,296,974 bytes, int32 suffix array 22,244,152 bytes, Python list of the same array 200,197,424 bytes.",
             "That order is the median across patterns. It is not the order of every pattern. KMP's time is partly the interpreter.",
@@ -700,49 +984,67 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     footer(slide, 8)
 
     slide = add_slide()
-    header(slide, "Week 15 measurement preview")
+    header(slide, "Week 15 results")
     slide.bullets(
-        0.45,
+        0.4,
         1.15,
-        6.3,
+        6.4,
         5.6,
         [
-            "Doubling at 20 MB, median %s s (std %s)."
-            % (value("sa_doubling_20mb_median_s"), value("sa_doubling_20mb_std_s")),
-            "Radix at 20 MB, median %s s (std %s)."
-            % (value("sa_radix_20mb_median_s"), value("sa_radix_20mb_std_s")),
-            "DC3 at 20 MB, median %s s (std %s)."
-            % (value("sa_dc3_20mb_median_s"), value("sa_dc3_20mb_std_s")),
-            "Log-log slopes: doubling %s, radix %s, DC3 %s."
+            "Build at 20 MB, median seconds. Doubling %s (standard deviation %s). Radix %s. DC3 %s. Doubling is fastest."
             % (
-                value("sa_doubling_loglog_slope"),
-                value("sa_radix_loglog_slope"),
-                value("sa_dc3_loglog_slope"),
+                value("sa_doubling_20mb_median_s"),
+                value("sa_doubling_20mb_std_s"),
+                value("sa_radix_20mb_median_s"),
+                value("sa_dc3_20mb_median_s"),
             ),
-            "Actual bytes at the 20 MB target: %s."
-            % value("sa_doubling_20mb_actual_bytes"),
+            "Count at 20 MB, workload median seconds. FM-index %s. Suffix array %s. str.find %s."
+            % (
+                value("count_fm_20mb_workload_median_s"),
+                value("count_sa_20mb_workload_median_s"),
+                value("count_find_20mb_workload_median_s"),
+            ),
+            "Space at 20 MB. FM-index %s bytes. Int32 suffix array %s bytes."
+            % (value("space_20mb_fm_bytes"), value("space_20mb_sa_numpy_bytes")),
+            "Locate at 5 MB. k = 4 is %s s. k = 64 is %s s. Locate got faster as k grew. I did not expect that."
+            % (value("locate_k4_median_s"), value("locate_k64_median_s")),
+            "Watch list, 500 patterns. Aho-Corasick %s s. FM-index %s s."
+            % (value("watch_5mb_aho_500_median_s"), value("watch_5mb_fm_500_median_s")),
+            "Sketch width 64. Recall %s. Max overestimate %s. Table %s bytes. Exact counter %s bytes."
+            % (
+                value("sketch_w64_recall"),
+                value("sketch_w64_max_overestimate"),
+                value("sketch_w64_bytes"),
+                value("sketch_exact_bytes"),
+            ),
+            "Block query. One block %s s. Smaller split %s s."
+            % (
+                value("block_single_query_median_s"),
+                value("block_small_query_median_s"),
+            ),
         ],
-        size=16,
+        size=13,
     )
-    chart_or_token(slide, "chart:e1_sa_build_time", 6.9, 1.25, 6.0, 5.3)
+    chart_or_token(slide, "chart:e1_sa_build_time", 6.9, 1.2, 6.0, 5.4)
     footer(slide, 9)
 
     slide = add_slide()
-    header(slide, "What the full run records")
+    header(slide, "What the full run recorded")
     slide.bullets(
         0.55,
-        1.3,
-        12.2,
-        5.4,
+        1.2,
+        6.3,
+        5.5,
         [
             "Prefixes near 1, 2, 5, 10, and 20 MB of the OpenSSH log, five trials after one warmup, seed 5300.",
             "Every timed series stores the mean, the sample standard deviation, the median, the minimum, and the maximum.",
             "Sample rates 4, 8, 16, 32, and 64 on the 5 MB target. Watch lists through 500 patterns. Sketch widths 64, 256, 1024, and 4096.",
             "Block sizes 256 KB, 1 MB, and 4 MB, plus one block for the whole prefix.",
-            "Counts are checked against the scan before a timing is kept. The machine is written to results/raw/environment.json.",
+            "Counts were checked against the scan before a timing was kept.",
         ],
-        size=20,
+        size=16,
     )
+    chart_or_token(slide, "chart:e2_space", 6.9, 1.2, 6.0, 5.4)
     footer(slide, 10)
 
     slide = add_slide()
@@ -753,11 +1055,10 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "Week 16 writes the threats to validity against the numbers this run fills in (Amakobe section 15.5 and section 15.7).",
-            "Internal: the CPU is not pinned, the file cache is warm, and KMP is a Python loop while str.find is C.",
-            "External: one PC and one family of logs. A different machine means regenerating the CSV files.",
-            "If a 20 MB build runs out of patience, the config cap and the log will say where it stopped. I will not guess that point.",
-            "A Huffman shaped wavelet and SA-IS are later options. They are not in this draft.",
+            "Week 16 writes the threats to validity against these numbers (Amakobe section 15.5 and section 15.7).",
+            "Internal: the central processing unit (CPU) is not pinned, the file cache is warm, and KMP is a Python loop while str.find is C.",
+            "External: one PC and one family of logs. A different machine means regenerating the comma-separated values (CSV) files.",
+            "A Huffman shaped wavelet and suffix array induced sorting (SA-IS) are later options. They are not in this draft.",
         ],
         size=20,
     )
@@ -776,16 +1077,15 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     slide.bullets(
         0.55,
-        3.2,
-        12,
-        3.2,
+        2.9,
+        6.2,
+        2.2,
         [
-            "The chart on the preview slide and the tokens in the report stay blank until the full command runs on this PC.",
-            "If the tables are already written, scripts/run_week15.py --publish-only rebuilds this deck and the report without timing again.",
             "Same seed, same input, same index. The times still have a spread, and the tables keep that spread.",
         ],
-        size=20,
+        size=18,
     )
+    chart_or_token(slide, "chart:e5_watch", 6.9, 2.8, 5.9, 3.8)
     footer(slide, 12)
 
     deck.save(target)

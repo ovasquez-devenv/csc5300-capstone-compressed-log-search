@@ -20,6 +20,9 @@ dist/
 # rewritten by scripts/run_week15.py.
 results/raw/*
 !results/raw/.gitkeep
+!results/raw/environment.json
+!results/raw/metrics.json
+!results/raw/trials.csv
 results/processed/*
 !results/processed/.gitkeep
 analysis/charts/*

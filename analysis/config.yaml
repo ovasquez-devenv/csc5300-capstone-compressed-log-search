@@ -10,7 +10,7 @@ hardware:
   intended_os: "Windows 11"
   intended_python: "3.14.7"
   intended_implementation: "CPython"
-  intended_hostname: "ODIS_LLC"
+  intended_machine: "my Windows 11 PC"
   intended_processor: "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD"
   intended_logical_cpus: 12
   intended_numpy: "2.5.5"
