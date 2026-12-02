@@ -14,3 +14,16 @@ dist/
 .logsieve/
 *.pkl
 .DS_Store
+
+# Week 15 measurement output. The summary, the report, and the slides are
+# kept. Raw rows, processed CSV files, and chart PNGs are large and are
+# rewritten by scripts/run_week15.py.
+results/raw/*
+!results/raw/.gitkeep
+!results/raw/environment.json
+!results/raw/metrics.json
+!results/raw/trials.csv
+results/processed/*
+!results/processed/.gitkeep
+analysis/charts/*
+!analysis/charts/.gitkeep

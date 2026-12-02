@@ -16,4 +16,4 @@ Linux is `Linux.tar.gz`, 232,039 bytes, MD5 `6d1802d7778126f21c001c6aa7b6b106`, 
 
 Apache is `Apache.tar.gz`, 262,905 bytes, MD5 `de9a42d12f9b60612631c67a5a9f8628`, SHA 256 `f2cb5014453c8a0f71596838e1639a2131ff6d360839ad280409f621a6cac452`. Unpacked, `Apache.log` is 5,135,876 bytes. It has 56,481 newline bytes and no trailing newline on the last line, so a line reader returns 56,482 lines. Loghub's table lists 56,481 lines and 4.90 MiB.
 
-Week 14 benchmarks read prefixes of `SSH.log` (2,000, 10,000, and 50,000 lines) plus the committed Linux sample. The 1 MB to 20 MB prefixes are left for Week 15, after the build is faster. If `data/raw/SSH.log` is missing, the harness falls back to the committed OpenSSH sample and the larger prefixes shrink to whatever that file contains.
+Week 14 benchmarks read prefixes of `SSH.log` (2,000, 10,000, and 50,000 lines) plus the committed Linux sample. Week 15 reads prefixes of about 1, 2, 5, 10, and 20 MB. The sizes, the trial count, and the seed are in `analysis/config.yaml`. If `data/raw/SSH.log` is missing, the harness falls back to the committed OpenSSH sample and records the actual byte count next to the size label.

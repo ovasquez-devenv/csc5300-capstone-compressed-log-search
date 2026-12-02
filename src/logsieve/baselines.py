@@ -230,7 +230,11 @@ class AhoCorasick:
                 fail = current.fail
                 while fail is not None and symbol not in fail.next:
                     fail = fail.fail
-                child.fail = fail.next[symbol] if fail is not None and symbol in fail.next else self.root
+                child.fail = (
+                    fail.next[symbol]
+                    if fail is not None and symbol in fail.next
+                    else self.root
+                )
                 child.out = child.out + child.fail.out
 
     def search(self, text: bytes) -> dict[bytes, list[int]]:

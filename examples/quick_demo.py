@@ -26,7 +26,9 @@ QUERIES = (
 
 
 def main() -> int:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     path = ROOT / "data" / "sample" / "OpenSSH_2k.log"
     engine = LogSieve.build(path, sample_rate=16)
     print("lines %d, text bytes %d" % (engine.log.line_count, len(engine.log.text)))

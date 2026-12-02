@@ -31,18 +31,26 @@ class Match:
 class LogSieve:
     """An immutable index over one normalized log."""
 
-    def __init__(self, log: LogText, sample_rate: int = 16, fm: FMIndex | None = None):
+    def __init__(
+        self,
+        log: LogText,
+        sample_rate: int = 16,
+        fm: FMIndex | None = None,
+        sa_algorithm: str = "doubling",
+    ):
         self.log = log
         self.sample_rate = sample_rate
+        self.sa_algorithm = sa_algorithm
         if fm is None:
             logger.info(
-                "building FM-index for %s (%d lines, %d bytes, sample rate %d)",
+                "building FM-index for %s (%d lines, %d bytes, sample rate %d, sa %s)",
                 log.source,
                 log.line_count,
                 len(log.text),
                 sample_rate,
+                sa_algorithm,
             )
-            fm = FMIndex(log.text, sample_rate=sample_rate)
+            fm = FMIndex(log.text, sample_rate=sample_rate, sa_algorithm=sa_algorithm)
             timing = fm.timings
             logger.info(
                 "build finished in %.4fs (suffix array %.4fs, BWT %.4fs, wavelet %.4fs, samples %.4fs)",
@@ -60,11 +68,16 @@ class LogSieve:
         path: str | Path,
         sample_rate: int = 16,
         max_lines: int | None = None,
+        sa_algorithm: str = "doubling",
     ) -> "LogSieve":
-        """Load ``path`` and build the index. O(n log^2 n) for the suffix array."""
+        """Load ``path`` and build the index.
+
+        The default suffix array is prefix doubling, which is O(n log squared n).
+        ``sa_algorithm`` may also be ``radix`` or ``dc3``.
+        """
 
         log = load_log(path, max_lines=max_lines)
-        return cls(log, sample_rate=sample_rate)
+        return cls(log, sample_rate=sample_rate, sa_algorithm=sa_algorithm)
 
     @classmethod
     def from_lines(
@@ -72,8 +85,13 @@ class LogSieve:
         lines: list[bytes] | tuple[bytes, ...],
         sample_rate: int = 16,
         source: str = "<memory>",
+        sa_algorithm: str = "doubling",
     ) -> "LogSieve":
-        return cls(log_from_lines(list(lines), source=source), sample_rate=sample_rate)
+        return cls(
+            log_from_lines(list(lines), source=source),
+            sample_rate=sample_rate,
+            sa_algorithm=sa_algorithm,
+        )
 
     def count(self, pattern: str | bytes) -> int:
         """Occurrence count. O(m log sigma)."""
