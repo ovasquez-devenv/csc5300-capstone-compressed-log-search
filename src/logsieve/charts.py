@@ -308,6 +308,7 @@ def chart_watch(path: Path, rows: list[dict], seed: int, repeats: int) -> str | 
         return None
     fig, ax = plt.subplots(figsize=(8, 5))
     series = watch_series_names(rows)
+    split = len({str(row.get("label", "")) for row in rows if row.get("label")}) > 1
     for index, name in enumerate(series):
         color = _COLORS[index % len(_COLORS)]
         subset = sorted(
