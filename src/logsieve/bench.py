@@ -232,7 +232,9 @@ def _pattern_text(pattern: bytes) -> str:
     return pattern.decode("utf-8", errors="backslashreplace")
 
 
-def _workload(body: bytes, lines: list[bytes], lengths: tuple[int, ...], seed: int) -> list[tuple[str, bytes]]:
+def _workload(
+    body: bytes, lines: list[bytes], lengths: tuple[int, ...], seed: int
+) -> list[tuple[str, bytes]]:
     """Patterns as (kind, bytes). Kinds are absent, analyst, ip, and random."""
 
     rng = random.Random(seed)
@@ -264,7 +266,9 @@ def _workload(body: bytes, lines: list[bytes], lengths: tuple[int, ...], seed: i
     return unique
 
 
-def _check_counts(text: bytes, index: FMIndex, sa: np.ndarray, patterns: list[tuple[str, bytes]]) -> None:
+def _check_counts(
+    text: bytes, index: FMIndex, sa: np.ndarray, patterns: list[tuple[str, bytes]]
+) -> None:
     """Refuse to time a method that disagrees with the naive scan."""
 
     for _kind, pattern in patterns:
@@ -278,15 +282,20 @@ def _check_counts(text: bytes, index: FMIndex, sa: np.ndarray, patterns: list[tu
         for name, count in others.items():
             if count != naive_hits:
                 raise AssertionError(
-                    "%s count %d != naive %d for %r" % (name, count, naive_hits, pattern)
+                    "%s count %d != naive %d for %r"
+                    % (name, count, naive_hits, pattern)
                 )
         if naive_hits <= 30:
             located = index.locate(pattern)
             scanned = naive_search(text, pattern)
             if located != scanned:
-                raise AssertionError("fm locate disagrees with naive for %r" % (pattern,))
+                raise AssertionError(
+                    "fm locate disagrees with naive for %r" % (pattern,)
+                )
             if suffix_array_search(text, sa, pattern) != scanned:
-                raise AssertionError("suffix array locate disagrees for %r" % (pattern,))
+                raise AssertionError(
+                    "suffix array locate disagrees for %r" % (pattern,)
+                )
 
 
 def _append_trials(
@@ -377,7 +386,9 @@ def _synthetic(n_body: int, seed: int):
     return log_from_lines([body], source="synthetic")
 
 
-def _space_row(dataset: str, log, index: FMIndex, sa: np.ndarray, sa_python: int) -> dict:
+def _space_row(
+    dataset: str, log, index: FMIndex, sa: np.ndarray, sa_python: int
+) -> dict:
     parts = index.component_bytes()
     n = len(log.text)
     return {
@@ -399,7 +410,9 @@ def _space_row(dataset: str, log, index: FMIndex, sa: np.ndarray, sa_python: int
         "fm_index_bytes": parts["fm_index_bytes"],
         "fm_without_raw_bwt_bytes": parts["fm_without_raw_bwt_bytes"],
         "sample_rate": index.sample_rate,
-        "distinct_symbols": int(len(np.unique(np.frombuffer(log.text, dtype=np.uint8)))),
+        "distinct_symbols": int(
+            len(np.unique(np.frombuffer(log.text, dtype=np.uint8)))
+        ),
     }
 
 
@@ -447,7 +460,9 @@ def _slopes(summary_rows: list[dict]) -> dict:
     points = [
         (row["text_bytes"], row["median_seconds"])
         for row in summary_rows
-        if row["experiment"] == "e1_build" and row["method"] == "fm_total" and row["median_seconds"] > 0
+        if row["experiment"] == "e1_build"
+        and row["method"] == "fm_total"
+        and row["median_seconds"] > 0
     ]
     if len(points) < 2:
         return {}
@@ -457,7 +472,9 @@ def _slopes(summary_rows: list[dict]) -> dict:
     return {
         "fm_total_loglog_slope": float(slope),
         "fm_total_loglog_intercept": float(intercept),
-        "points": [{"text_bytes": int(s), "median_seconds": float(t)} for s, t in points],
+        "points": [
+            {"text_bytes": int(s), "median_seconds": float(t)} for s, t in points
+        ],
     }
 
 
@@ -510,7 +527,9 @@ def _charts(
         fig, ax = plt.subplots(figsize=(8, 4.5))
         labels = []
         raw, sa_np, fm = [], [], []
-        plotted = [r for r in space_rows if r["dataset"] in ("openssh", "synthetic", "linux")]
+        plotted = [
+            r for r in space_rows if r["dataset"] in ("openssh", "synthetic", "linux")
+        ]
         for row in plotted:
             labels.append("%s %d" % (row["dataset"], row["lines"]))
             raw.append(row["text_bytes"])
@@ -528,7 +547,9 @@ def _charts(
         save(fig, "e2_space.png")
 
     count_rows = [r for r in summary_rows if r["experiment"] == "e3_count"]
-    length8 = [r for r in count_rows if r["pattern_kind"] == "random" and r["pattern_len"] == 8]
+    length8 = [
+        r for r in count_rows if r["pattern_kind"] == "random" and r["pattern_len"] == 8
+    ]
     # Prefer the random length-8 slice over a short analyst query that happens to be length 8.
     if length8:
         fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -537,7 +558,9 @@ def _charts(
             if row["method"] not in methods:
                 methods.append(row["method"])
         for method in methods:
-            subset = sorted((r for r in length8 if r["method"] == method), key=lambda r: r["lines"])
+            subset = sorted(
+                (r for r in length8 if r["method"] == method), key=lambda r: r["lines"]
+            )
             ax.plot(
                 [r["lines"] for r in subset],
                 [r["median_seconds"] for r in subset],
@@ -556,7 +579,9 @@ def _charts(
             subset = [
                 r
                 for r in count_rows
-                if r["method"] == method and r["lines"] == largest and r["pattern_kind"] == "random"
+                if r["method"] == method
+                and r["lines"] == largest
+                and r["pattern_kind"] == "random"
             ]
             # One point per length: the random slice, which is the only non-analyst of that length
             # unless an IP has the same length. Average medians at each length.
@@ -566,7 +591,12 @@ def _charts(
             if not by_len:
                 continue
             lengths = sorted(by_len)
-            ax.plot(lengths, [float(np.median(by_len[n])) for n in lengths], marker="o", label=method)
+            ax.plot(
+                lengths,
+                [float(np.median(by_len[n])) for n in lengths],
+                marker="o",
+                label=method,
+            )
         ax.set_xlabel("pattern length (bytes)")
         ax.set_ylabel("median seconds")
         ax.set_title("E3 count latency by pattern length, %d lines" % largest)
@@ -609,7 +639,10 @@ def _charts(
     if watch_rows:
         fig, ax = plt.subplots(figsize=(7, 4.5))
         for method in ("aho_corasick", "kmp_repeated", "fm_repeated"):
-            subset = sorted((r for r in watch_rows if r["method"] == method), key=lambda r: r["matches"])
+            subset = sorted(
+                (r for r in watch_rows if r["method"] == method),
+                key=lambda r: r["matches"],
+            )
             if not subset:
                 continue
             ax.plot(
@@ -627,7 +660,11 @@ def _charts(
     if sketch_rows:
         fig, ax = plt.subplots(figsize=(7, 4.5))
         subset = sorted(sketch_rows, key=lambda r: r["width"])
-        ax.plot([r["width"] for r in subset], [r["max_overestimate"] for r in subset], marker="o")
+        ax.plot(
+            [r["width"] for r in subset],
+            [r["max_overestimate"] for r in subset],
+            marker="o",
+        )
         ax.set_xlabel("sketch width")
         ax.set_ylabel("max overestimate (counts)")
         ax.set_title("E6 Count-Min max error versus width")
@@ -658,7 +695,12 @@ def run_week14(
     source = _ensure_openssh(root)
     env["openssh_source"] = _repo_relative(source, root)
     env["line_counts"] = list(config["line_counts"])
-    logger.info("benchmark source %s sizes %s repeats %d", source, config["line_counts"], repeats)
+    logger.info(
+        "benchmark source %s sizes %s repeats %d",
+        source,
+        config["line_counts"],
+        repeats,
+    )
 
     timing_rows: list[dict] = []
     space_rows: list[dict] = []
@@ -686,7 +728,9 @@ def run_week14(
         # Correctness uses one build that is not part of the timed sample.
         probe = FMIndex(text, sample_rate=16)
         _check_counts(text, probe, sa, workload)
-        logger.info("correctness ok for %d lines (%d patterns)", log.line_count, len(workload))
+        logger.info(
+            "correctness ok for %d lines (%d patterns)", log.line_count, len(workload)
+        )
 
         _times, timed_builds = _repeat(lambda: build(16), repeats)
         index = holder["index"]
@@ -717,7 +761,9 @@ def run_week14(
         syn_sa = build_suffix_array(synthetic.text)
         syn_index = FMIndex(synthetic.text, sample_rate=16)
         space_rows.append(
-            _space_row("synthetic", synthetic, syn_index, syn_sa, _python_list_bytes(syn_sa))
+            _space_row(
+                "synthetic", synthetic, syn_index, syn_sa, _python_list_bytes(syn_sa)
+            )
         )
 
         counters = {
@@ -725,12 +771,16 @@ def run_week14(
             "naive": lambda pattern, text=text: naive_count(text, pattern),
             "kmp": lambda pattern, text=text: kmp_count(text, pattern),
             "str_find": lambda pattern, text=text: find_count(text, pattern),
-            "sa_binary": lambda pattern, text=text, sa=sa: suffix_array_count(text, sa, pattern),
+            "sa_binary": lambda pattern, text=text, sa=sa: suffix_array_count(
+                text, sa, pattern
+            ),
         }
         for kind, pattern in workload:
             matches = index.count(pattern)
             for method, fn in counters.items():
-                samples, _ = _repeat(lambda fn=fn, pattern=pattern: fn(pattern), repeats)
+                samples, _ = _repeat(
+                    lambda fn=fn, pattern=pattern: fn(pattern), repeats
+                )
                 _append_trials(
                     timing_rows,
                     "e3_count",
@@ -751,7 +801,9 @@ def run_week14(
     e4_lines = 2000 if 2000 in set(config["line_counts"]) else config["line_counts"][0]
     e4_source_lines = _read_lines(source, e4_lines)
     e4_log = log_from_lines(e4_source_lines, source=str(source))
-    e4_patterns = _workload(e4_log.body, e4_source_lines, (8,), seed + e4_log.line_count)
+    e4_patterns = _workload(
+        e4_log.body, e4_source_lines, (8,), seed + e4_log.line_count
+    )
     locate_pattern = e4_patterns[-1][1]
     locate_kind = e4_patterns[-1][0]
     # Prefer the busiest pattern that still has at most 80 hits. One hit is
@@ -884,7 +936,9 @@ def run_week14(
         linux_sa = build_suffix_array(linux_log.text)
         linux_index = FMIndex(linux_log.text, sample_rate=16)
         space_rows.append(
-            _space_row("linux", linux_log, linux_index, linux_sa, _python_list_bytes(linux_sa))
+            _space_row(
+                "linux", linux_log, linux_index, linux_sa, _python_list_bytes(linux_sa)
+            )
         )
 
     # The E4 rows carry an extra note key. Drop it for the CSV field set by

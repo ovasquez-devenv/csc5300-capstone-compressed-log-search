@@ -1,0 +1,92 @@
+# Week 15 measurement config for LogSieve.
+# The full command is:  python scripts/run_week15.py
+# A short check of the same code is:  python scripts/run_week15.py --scale smoke
+
+seed: 5300
+warmup: 1
+default_scale: full
+
+hardware:
+  intended_os: "Windows 11"
+  intended_python: "3.14.7"
+  intended_implementation: "CPython"
+  intended_machine: "my Windows 11 PC"
+  intended_processor: "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD"
+  intended_logical_cpus: 12
+  intended_numpy: "2.5.5"
+  note: "The Week 14 environment file did not record a RAM total. The pipeline writes the machine it actually used to results/raw/environment.json."
+
+dataset:
+  openssh: "data/raw/SSH.log"
+  openssh_sample: "data/sample/OpenSSH_2k.log"
+  linux_sample: "data/sample/Linux_2k.log"
+  synthetic_alphabet: "abcdefghijklmnopqrstuvwxyz0123456789 .:/"
+
+full:
+  repeats: 5
+  targets:
+    - {label: "1mb", bytes: 1000000}
+    - {label: "2mb", bytes: 2000000}
+    - {label: "5mb", bytes: 5000000}
+    - {label: "10mb", bytes: 10000000}
+    - {label: "20mb", bytes: 20000000}
+  sa_algorithms: ["doubling", "radix", "dc3"]
+  fm_algorithm: "doubling"
+  pattern_lengths: [4, 8, 16, 32, 64]
+  analyst_patterns:
+    - "Failed password"
+    - "Invalid user"
+    - "authentication failure"
+    - "error"
+    - "Accepted"
+  absent_pattern: "zzqxvnotpresent"
+  sample_rates: [4, 8, 16, 32, 64]
+  sample_rate_label: "5mb"
+  locate_max_hits: 80
+  scan_max_label: "5mb"
+  watch_labels: ["1mb", "5mb"]
+  watch_sizes: [10, 50, 100, 500]
+  kmp_watch_max_patterns: 50
+  sketch_label: "20mb"
+  sketch_widths: [64, 256, 1024, 4096]
+  sketch_depth: 4
+  sketch_phi: 0.001
+  sketch_max_candidates: 256
+  sketch_top_k: 10
+  block_label: "5mb"
+  block_bytes: [262144, 1048576, 4194304]
+  block_overlap: 128
+  synthetic_labels: ["1mb", "5mb"]
+  python_list_max_bytes: 6000000
+
+smoke:
+  repeats: 2
+  targets:
+    - {label: "1mb", bytes: 8000}
+    - {label: "2mb", bytes: 20000}
+  sa_algorithms: ["doubling", "radix", "dc3"]
+  fm_algorithm: "doubling"
+  pattern_lengths: [4, 8]
+  analyst_patterns:
+    - "Failed password"
+    - "Invalid user"
+    - "error"
+  absent_pattern: "zzqxvnotpresent"
+  sample_rates: [4, 16]
+  sample_rate_label: "2mb"
+  locate_max_hits: 30
+  scan_max_label: "2mb"
+  watch_labels: ["1mb"]
+  watch_sizes: [5, 10]
+  kmp_watch_max_patterns: 5
+  sketch_label: "2mb"
+  sketch_widths: [32, 128]
+  sketch_depth: 4
+  sketch_phi: 0.01
+  sketch_max_candidates: 32
+  sketch_top_k: 5
+  block_label: "2mb"
+  block_bytes: [3000, 8000]
+  block_overlap: 64
+  synthetic_labels: ["1mb"]
+  python_list_max_bytes: 1000000

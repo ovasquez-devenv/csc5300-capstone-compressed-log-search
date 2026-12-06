@@ -23,7 +23,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from logsieve.bwt import burrows_wheeler, c_table
-from logsieve.suffix_array import build_suffix_array
+from logsieve.suffix_array import build_suffix_array_named
 from logsieve.wavelet import WaveletTree
 
 
@@ -39,19 +39,27 @@ class BuildTimings:
 class FMIndex:
     """Count, locate, and extract on one immutable text."""
 
-    def __init__(self, text: bytes, sample_rate: int = 16):
+    def __init__(
+        self,
+        text: bytes,
+        sample_rate: int = 16,
+        sa_algorithm: str = "doubling",
+    ):
         if not isinstance(text, (bytes, bytearray)):
             raise TypeError("FM-index text must be bytes")
         if isinstance(sample_rate, bool) or not isinstance(sample_rate, int):
             raise TypeError("sample_rate must be an int")
         if sample_rate < 1:
             raise ValueError("sample_rate must be a positive integer")
+        if not isinstance(sa_algorithm, str):
+            raise TypeError("sa_algorithm must be a string")
         self.text = bytes(text)
         self.n = len(self.text)
         self.sample_rate = sample_rate
+        self.sa_algorithm = sa_algorithm
         started = time.perf_counter()
         mark = started
-        sa = build_suffix_array(self.text)
+        sa = build_suffix_array_named(self.text, sa_algorithm)
         sa_seconds = time.perf_counter() - mark
         mark = time.perf_counter()
         transformed = burrows_wheeler(self.text, sa)
@@ -177,7 +185,9 @@ class FMIndex:
         """
 
         if not 0 <= start <= end <= self.n:
-            raise ValueError("extract range [%d, %d) is outside [0, %d]" % (start, end, self.n))
+            raise ValueError(
+                "extract range [%d, %d) is outside [0, %d]" % (start, end, self.n)
+            )
         if start == end:
             return b""
         # BWT[row(p)] is text[p - 1], so the row of `end` yields text[end - 1]

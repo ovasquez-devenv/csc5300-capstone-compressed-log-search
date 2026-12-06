@@ -2,10 +2,10 @@
 
 import random
 
+import numpy as np
 import pytest
 
 from logsieve.wavelet import RankBitVector, WaveletTree
-import numpy as np
 
 
 def test_rank_and_access_on_a_short_vector():

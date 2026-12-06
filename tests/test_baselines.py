@@ -39,9 +39,9 @@ def test_all_single_pattern_methods_agree_on_random_text():
             if n <= 80:
                 sa = build_suffix_array(text)
                 assert suffix_array_search(text, sa, pattern) == expect
-                assert FMIndex(text + b"\x00", sample_rate=3).locate(pattern) == naive_search(
-                    text + b"\x00", pattern
-                )
+                assert FMIndex(text + b"\x00", sample_rate=3).locate(
+                    pattern
+                ) == naive_search(text + b"\x00", pattern)
 
 
 def test_overlapping_and_edges():

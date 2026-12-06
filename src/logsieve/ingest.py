@@ -107,7 +107,9 @@ def load_log(path: str | Path, max_lines: int | None = None) -> LogText:
     return log_from_lines(lines, source=str(path))
 
 
-def log_from_lines(lines: list[bytes] | tuple[bytes, ...], source: str = "<memory>") -> LogText:
+def log_from_lines(
+    lines: list[bytes] | tuple[bytes, ...], source: str = "<memory>"
+) -> LogText:
     """Build a LogText from lines that are already split.
 
     The joined body uses a single ``\\n`` between lines and does not add a
@@ -122,9 +124,7 @@ def log_from_lines(lines: list[bytes] | tuple[bytes, ...], source: str = "<memor
         if raw.endswith(b"\n"):
             raw = raw[:-1]
         if SENTINEL in raw:
-            raise ValueError(
-                "a log line contains the reserved sentinel byte 0x00"
-            )
+            raise ValueError("a log line contains the reserved sentinel byte 0x00")
         cleaned.append(raw)
     body = b"\n".join(cleaned)
     text = body + bytes([SENTINEL])

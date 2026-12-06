@@ -1,11 +1,21 @@
-"""Suffix array by prefix doubling.
+"""Suffix array construction and binary search.
 
-The construction follows the prefix-doubling idea in Manber and Myers (1993)
-and in Amakobe section 10.5. Each pass sorts suffixes by a pair of ranks that
-cover twice as many characters as the pass before it. I sort each pair with
-``numpy.lexsort``, so one pass is O(n log n) and the whole build is
-O(n log^2 n). A linear-time algorithm exists (Karkkainen, Sanders, and
-Burkhardt 2006); that is planned for Week 15, not used here.
+The default construction follows the prefix-doubling idea in Manber and Myers
+(1993) and in Amakobe section 10.5. Each pass sorts suffixes by a pair of
+ranks that cover twice as many characters as the pass before it. I sort each
+pair with ``numpy.lexsort``, so one pass is O(n log n) and the whole build is
+O(n log squared n).
+
+Week 15 adds two more builders, both checked against this one:
+
+* ``build_suffix_array_radix`` uses a counting sort inside each pass, so the
+  build is O(n log n). It lives in ``algorithms.radix_doubling``.
+* ``build_suffix_array_dc3`` is the linear time skew algorithm of Kärkkäinen,
+  Sanders, and Burkhardt (2006). It lives in ``algorithms.dc3``.
+
+``build_suffix_array_named`` picks one of the three by name. The FM-index
+calls that helper. The default name is still ``doubling``, so the Week 14
+timings stay tied to the same builder.
 
 The layout is a rewrite of the suffix array I built for CSC 5300 Week 11,
 kept in this package so the capstone stands on its own.
@@ -17,6 +27,11 @@ Correctness check used in the tests: on small strings the result matches
 from __future__ import annotations
 
 import numpy as np
+
+from algorithms.dc3 import build_suffix_array_dc3
+from algorithms.radix_doubling import build_suffix_array_radix
+
+SA_ALGORITHMS = ("doubling", "radix", "dc3")
 
 
 def build_suffix_array(text: bytes) -> np.ndarray:
@@ -62,6 +77,33 @@ def build_suffix_array(text: bytes) -> np.ndarray:
         if k >= n and int(rank[sa[-1]]) == n - 1:
             break
     return sa
+
+
+def build_suffix_array_named(text: bytes, algorithm: str = "doubling") -> np.ndarray:
+    """Build a suffix array with ``doubling``, ``radix``, or ``dc3``.
+
+    Args:
+        text: Byte string to index.
+        algorithm: One of ``SA_ALGORITHMS``. ``doubling`` is the Week 14 builder.
+
+    Returns:
+        The suffix array as an ``int32`` array. All three names agree on the
+        order of the suffixes.
+
+    Raises:
+        ValueError: If ``algorithm`` is not one of the three names.
+    """
+
+    if algorithm == "doubling":
+        return build_suffix_array(text)
+    if algorithm == "radix":
+        return build_suffix_array_radix(text)
+    if algorithm == "dc3":
+        return build_suffix_array_dc3(text)
+    raise ValueError(
+        "unknown suffix array algorithm %r (expected doubling, radix, or dc3)"
+        % (algorithm,)
+    )
 
 
 def naive_suffix_array(text: bytes) -> list[int]:
