@@ -275,7 +275,9 @@ def chart_sample_rate(
     ax2.grid(False)
     handles, labels = ax.get_legend_handles_labels()
     handles2, labels2 = ax2.get_legend_handles_labels()
-    ax.legend(handles + handles2, labels + labels2, loc="best")
+    # Both lines start high on the left and the locate line drops on the right,
+    # so the open space is along the top middle.
+    ax2.legend(handles + handles2, labels + labels2, loc="upper center")
     hits = subset[0].get("matches", "")
     ax.set_title("Locate time and sample bytes (pattern hits: %s)" % hits)
     _annotate(ax, seed, repeats)
