@@ -1005,7 +1005,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "A big part of my day at work is searching logs for one exact thing, like these:",
+            "A big part of my day at work is searching logs for exact answers to questions like these:",
             "Did this address show up? Did this user fail a password? Is this short token anywhere in yesterday's log?",
             "Those strings are usually pieces of a line, so an index built on whole words cannot find them.",
             "That leaves a full scan, which works, but it rereads the whole file every time I ask a new question.",
