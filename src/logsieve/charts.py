@@ -371,7 +371,8 @@ def chart_sketch(path: Path, rows: list[dict], seed: int, repeats: int) -> str |
     ax2.grid(False)
     handles, labels = ax.get_legend_handles_labels()
     handles2, labels2 = ax2.get_legend_handles_labels()
-    ax.legend(handles + handles2, labels + labels2, loc="best")
+    # The recall line sits at the top, so keep the legend in the open middle.
+    ax2.legend(handles + handles2, labels + labels2, loc="center right")
     ax.set_title("Count-Min error and candidate recall")
     _annotate(ax, seed, repeats)
     return _save(fig, path)
