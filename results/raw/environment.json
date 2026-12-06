@@ -1,0 +1,41 @@
+{
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "python_version": "3.14.7",
+  "implementation": "CPython",
+  "os": "Windows-11-10.0.26200-SP0",
+  "system": "Windows",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD",
+  "cpu": null,
+  "cpu_count": 12,
+  "ram_bytes": null,
+  "hostname": "ODIS_LLC",
+  "numpy": "2.5.5",
+  "git_commit": "ac453a9ad7add2689d518fca70fed2f82a8b5d57",
+  "git_dirty": false,
+  "seed": 5300,
+  "repeats": 5,
+  "warmup": 1,
+  "gc_disabled_during_timed_sections": true,
+  "quick": false,
+  "clock": "time.perf_counter",
+  "scale": "full",
+  "config": "C:\\Users\\elsan\\OneDrive\\Desktop\\MCS\\Week 14\\5300\\csc5300-capstone-compressed-log-search\\analysis\\config.yaml",
+  "openssh_source": "C:\\Users\\elsan\\OneDrive\\Desktop\\MCS\\Week 14\\5300\\csc5300-capstone-compressed-log-search\\data\\raw\\SSH.log",
+  "intended_hardware": {
+    "intended_os": "Windows 11",
+    "intended_python": "3.14.7",
+    "intended_implementation": "CPython",
+    "intended_hostname": "ODIS_LLC",
+    "intended_processor": "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD",
+    "intended_logical_cpus": 12,
+    "intended_numpy": "2.5.5",
+    "note": "The Week 14 environment file did not record a RAM total. The pipeline writes the machine it actually used to results/raw/environment.json."
+  },
+  "loglog_slopes": {
+    "sa_doubling_loglog_slope": "1.1495",
+    "sa_radix_loglog_slope": "0.9649",
+    "sa_dc3_loglog_slope": "0.9804",
+    "fm_loglog_slope": "1.1851"
+  }
+}

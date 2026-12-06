@@ -1,0 +1,1816 @@
+experiment,method,label,text_bytes,pattern,pattern_len,sample_rate,trial,seconds,matches,seed,note
+sa_build,doubling,1mb,1000024,,0,,1,0.928684,0,5300,
+sa_build,doubling,1mb,1000024,,0,,2,1.374416,0,5300,
+sa_build,doubling,1mb,1000024,,0,,3,1.405508,0,5300,
+sa_build,doubling,1mb,1000024,,0,,4,1.253705,0,5300,
+sa_build,doubling,1mb,1000024,,0,,5,1.060209,0,5300,
+sa_build,radix,1mb,1000024,,0,,1,4.316732,0,5300,
+sa_build,radix,1mb,1000024,,0,,2,4.960175,0,5300,
+sa_build,radix,1mb,1000024,,0,,3,6.390056,0,5300,
+sa_build,radix,1mb,1000024,,0,,4,5.786298,0,5300,
+sa_build,radix,1mb,1000024,,0,,5,4.777452,0,5300,
+sa_build,dc3,1mb,1000024,,0,,1,7.027745,0,5300,
+sa_build,dc3,1mb,1000024,,0,,2,7.766110,0,5300,
+sa_build,dc3,1mb,1000024,,0,,3,6.704914,0,5300,
+sa_build,dc3,1mb,1000024,,0,,4,5.290771,0,5300,
+sa_build,dc3,1mb,1000024,,0,,5,4.652515,0,5300,
+fm_build,suffix_array,1mb,1000024,,0,16,1,0.723171,0,5300,
+fm_build,suffix_array,1mb,1000024,,0,16,2,0.734295,0,5300,
+fm_build,suffix_array,1mb,1000024,,0,16,3,1.056256,0,5300,
+fm_build,suffix_array,1mb,1000024,,0,16,4,0.990665,0,5300,
+fm_build,suffix_array,1mb,1000024,,0,16,5,1.024007,0,5300,
+fm_build,bwt,1mb,1000024,,0,16,1,0.004798,0,5300,
+fm_build,bwt,1mb,1000024,,0,16,2,0.005324,0,5300,
+fm_build,bwt,1mb,1000024,,0,16,3,0.005419,0,5300,
+fm_build,bwt,1mb,1000024,,0,16,4,0.005027,0,5300,
+fm_build,bwt,1mb,1000024,,0,16,5,0.007329,0,5300,
+fm_build,wavelet,1mb,1000024,,0,16,1,0.042518,0,5300,
+fm_build,wavelet,1mb,1000024,,0,16,2,0.043273,0,5300,
+fm_build,wavelet,1mb,1000024,,0,16,3,0.049614,0,5300,
+fm_build,wavelet,1mb,1000024,,0,16,4,0.045151,0,5300,
+fm_build,wavelet,1mb,1000024,,0,16,5,0.079327,0,5300,
+fm_build,samples,1mb,1000024,,0,16,1,0.079279,0,5300,
+fm_build,samples,1mb,1000024,,0,16,2,0.094564,0,5300,
+fm_build,samples,1mb,1000024,,0,16,3,0.088714,0,5300,
+fm_build,samples,1mb,1000024,,0,16,4,0.141181,0,5300,
+fm_build,samples,1mb,1000024,,0,16,5,0.116949,0,5300,
+fm_build,total,1mb,1000024,,0,16,1,0.852639,0,5300,
+fm_build,total,1mb,1000024,,0,16,2,0.880885,0,5300,
+fm_build,total,1mb,1000024,,0,16,3,1.203223,0,5300,
+fm_build,total,1mb,1000024,,0,16,4,1.184945,0,5300,
+fm_build,total,1mb,1000024,,0,16,5,1.232449,0,5300,
+count,fm,1mb,1000024,zzqxvnotpresent,15,16,1,0.000079,0,5300,absent
+count,fm,1mb,1000024,zzqxvnotpresent,15,16,2,0.000074,0,5300,absent
+count,fm,1mb,1000024,zzqxvnotpresent,15,16,3,0.000073,0,5300,absent
+count,fm,1mb,1000024,zzqxvnotpresent,15,16,4,0.000075,0,5300,absent
+count,fm,1mb,1000024,zzqxvnotpresent,15,16,5,0.000072,0,5300,absent
+count,sa,1mb,1000024,zzqxvnotpresent,15,16,1,0.000012,0,5300,absent
+count,sa,1mb,1000024,zzqxvnotpresent,15,16,2,0.000010,0,5300,absent
+count,sa,1mb,1000024,zzqxvnotpresent,15,16,3,0.000010,0,5300,absent
+count,sa,1mb,1000024,zzqxvnotpresent,15,16,4,0.000012,0,5300,absent
+count,sa,1mb,1000024,zzqxvnotpresent,15,16,5,0.000010,0,5300,absent
+count,find,1mb,1000024,zzqxvnotpresent,15,16,1,0.000372,0,5300,absent
+count,find,1mb,1000024,zzqxvnotpresent,15,16,2,0.000341,0,5300,absent
+count,find,1mb,1000024,zzqxvnotpresent,15,16,3,0.000345,0,5300,absent
+count,find,1mb,1000024,zzqxvnotpresent,15,16,4,0.000330,0,5300,absent
+count,find,1mb,1000024,zzqxvnotpresent,15,16,5,0.000322,0,5300,absent
+count,naive,1mb,1000024,zzqxvnotpresent,15,16,1,0.000133,0,5300,absent
+count,naive,1mb,1000024,zzqxvnotpresent,15,16,2,0.000131,0,5300,absent
+count,naive,1mb,1000024,zzqxvnotpresent,15,16,3,0.000127,0,5300,absent
+count,naive,1mb,1000024,zzqxvnotpresent,15,16,4,0.000126,0,5300,absent
+count,naive,1mb,1000024,zzqxvnotpresent,15,16,5,0.000139,0,5300,absent
+count,kmp,1mb,1000024,zzqxvnotpresent,15,16,1,0.033248,0,5300,absent
+count,kmp,1mb,1000024,zzqxvnotpresent,15,16,2,0.034080,0,5300,absent
+count,kmp,1mb,1000024,zzqxvnotpresent,15,16,3,0.041005,0,5300,absent
+count,kmp,1mb,1000024,zzqxvnotpresent,15,16,4,0.052176,0,5300,absent
+count,kmp,1mb,1000024,zzqxvnotpresent,15,16,5,0.051073,0,5300,absent
+count,fm,1mb,1000024,Failed password,15,16,1,0.000269,2463,5300,analyst
+count,fm,1mb,1000024,Failed password,15,16,2,0.000271,2463,5300,analyst
+count,fm,1mb,1000024,Failed password,15,16,3,0.000261,2463,5300,analyst
+count,fm,1mb,1000024,Failed password,15,16,4,0.000268,2463,5300,analyst
+count,fm,1mb,1000024,Failed password,15,16,5,0.000232,2463,5300,analyst
+count,sa,1mb,1000024,Failed password,15,16,1,0.000009,2463,5300,analyst
+count,sa,1mb,1000024,Failed password,15,16,2,0.000008,2463,5300,analyst
+count,sa,1mb,1000024,Failed password,15,16,3,0.000008,2463,5300,analyst
+count,sa,1mb,1000024,Failed password,15,16,4,0.000007,2463,5300,analyst
+count,sa,1mb,1000024,Failed password,15,16,5,0.000007,2463,5300,analyst
+count,find,1mb,1000024,Failed password,15,16,1,0.000693,2463,5300,analyst
+count,find,1mb,1000024,Failed password,15,16,2,0.000745,2463,5300,analyst
+count,find,1mb,1000024,Failed password,15,16,3,0.000499,2463,5300,analyst
+count,find,1mb,1000024,Failed password,15,16,4,0.000492,2463,5300,analyst
+count,find,1mb,1000024,Failed password,15,16,5,0.000596,2463,5300,analyst
+count,naive,1mb,1000024,Failed password,15,16,1,0.000931,2463,5300,analyst
+count,naive,1mb,1000024,Failed password,15,16,2,0.000928,2463,5300,analyst
+count,naive,1mb,1000024,Failed password,15,16,3,0.000947,2463,5300,analyst
+count,naive,1mb,1000024,Failed password,15,16,4,0.000939,2463,5300,analyst
+count,naive,1mb,1000024,Failed password,15,16,5,0.000786,2463,5300,analyst
+count,kmp,1mb,1000024,Failed password,15,16,1,0.054146,2463,5300,analyst
+count,kmp,1mb,1000024,Failed password,15,16,2,0.049978,2463,5300,analyst
+count,kmp,1mb,1000024,Failed password,15,16,3,0.061406,2463,5300,analyst
+count,kmp,1mb,1000024,Failed password,15,16,4,0.059180,2463,5300,analyst
+count,kmp,1mb,1000024,Failed password,15,16,5,0.058724,2463,5300,analyst
+count,fm,1mb,1000024,Invalid user,12,16,1,0.000229,541,5300,analyst
+count,fm,1mb,1000024,Invalid user,12,16,2,0.000223,541,5300,analyst
+count,fm,1mb,1000024,Invalid user,12,16,3,0.000224,541,5300,analyst
+count,fm,1mb,1000024,Invalid user,12,16,4,0.000223,541,5300,analyst
+count,fm,1mb,1000024,Invalid user,12,16,5,0.000234,541,5300,analyst
+count,sa,1mb,1000024,Invalid user,12,16,1,0.000021,541,5300,analyst
+count,sa,1mb,1000024,Invalid user,12,16,2,0.000018,541,5300,analyst
+count,sa,1mb,1000024,Invalid user,12,16,3,0.000018,541,5300,analyst
+count,sa,1mb,1000024,Invalid user,12,16,4,0.000018,541,5300,analyst
+count,sa,1mb,1000024,Invalid user,12,16,5,0.000018,541,5300,analyst
+count,find,1mb,1000024,Invalid user,12,16,1,0.000353,541,5300,analyst
+count,find,1mb,1000024,Invalid user,12,16,2,0.000344,541,5300,analyst
+count,find,1mb,1000024,Invalid user,12,16,3,0.000347,541,5300,analyst
+count,find,1mb,1000024,Invalid user,12,16,4,0.000341,541,5300,analyst
+count,find,1mb,1000024,Invalid user,12,16,5,0.000342,541,5300,analyst
+count,naive,1mb,1000024,Invalid user,12,16,1,0.000132,541,5300,analyst
+count,naive,1mb,1000024,Invalid user,12,16,2,0.000203,541,5300,analyst
+count,naive,1mb,1000024,Invalid user,12,16,3,0.000126,541,5300,analyst
+count,naive,1mb,1000024,Invalid user,12,16,4,0.000126,541,5300,analyst
+count,naive,1mb,1000024,Invalid user,12,16,5,0.000124,541,5300,analyst
+count,kmp,1mb,1000024,Invalid user,12,16,1,0.040641,541,5300,analyst
+count,kmp,1mb,1000024,Invalid user,12,16,2,0.049853,541,5300,analyst
+count,kmp,1mb,1000024,Invalid user,12,16,3,0.043039,541,5300,analyst
+count,kmp,1mb,1000024,Invalid user,12,16,4,0.062891,541,5300,analyst
+count,kmp,1mb,1000024,Invalid user,12,16,5,0.052121,541,5300,analyst
+count,fm,1mb,1000024,authentication failure,22,16,1,0.000338,2449,5300,analyst
+count,fm,1mb,1000024,authentication failure,22,16,2,0.000329,2449,5300,analyst
+count,fm,1mb,1000024,authentication failure,22,16,3,0.000316,2449,5300,analyst
+count,fm,1mb,1000024,authentication failure,22,16,4,0.000352,2449,5300,analyst
+count,fm,1mb,1000024,authentication failure,22,16,5,0.000337,2449,5300,analyst
+count,sa,1mb,1000024,authentication failure,22,16,1,0.000009,2449,5300,analyst
+count,sa,1mb,1000024,authentication failure,22,16,2,0.000009,2449,5300,analyst
+count,sa,1mb,1000024,authentication failure,22,16,3,0.000007,2449,5300,analyst
+count,sa,1mb,1000024,authentication failure,22,16,4,0.000007,2449,5300,analyst
+count,sa,1mb,1000024,authentication failure,22,16,5,0.000007,2449,5300,analyst
+count,find,1mb,1000024,authentication failure,22,16,1,0.000450,2449,5300,analyst
+count,find,1mb,1000024,authentication failure,22,16,2,0.000444,2449,5300,analyst
+count,find,1mb,1000024,authentication failure,22,16,3,0.000454,2449,5300,analyst
+count,find,1mb,1000024,authentication failure,22,16,4,0.000448,2449,5300,analyst
+count,find,1mb,1000024,authentication failure,22,16,5,0.000461,2449,5300,analyst
+count,naive,1mb,1000024,authentication failure,22,16,1,0.004939,2449,5300,analyst
+count,naive,1mb,1000024,authentication failure,22,16,2,0.005336,2449,5300,analyst
+count,naive,1mb,1000024,authentication failure,22,16,3,0.005863,2449,5300,analyst
+count,naive,1mb,1000024,authentication failure,22,16,4,0.006400,2449,5300,analyst
+count,naive,1mb,1000024,authentication failure,22,16,5,0.007972,2449,5300,analyst
+count,kmp,1mb,1000024,authentication failure,22,16,1,0.060541,2449,5300,analyst
+count,kmp,1mb,1000024,authentication failure,22,16,2,0.069534,2449,5300,analyst
+count,kmp,1mb,1000024,authentication failure,22,16,3,0.077486,2449,5300,analyst
+count,kmp,1mb,1000024,authentication failure,22,16,4,0.078021,2449,5300,analyst
+count,kmp,1mb,1000024,authentication failure,22,16,5,0.039418,2449,5300,analyst
+count,fm,1mb,1000024,error,5,16,1,0.000043,62,5300,analyst
+count,fm,1mb,1000024,error,5,16,2,0.000042,62,5300,analyst
+count,fm,1mb,1000024,error,5,16,3,0.000041,62,5300,analyst
+count,fm,1mb,1000024,error,5,16,4,0.000041,62,5300,analyst
+count,fm,1mb,1000024,error,5,16,5,0.000041,62,5300,analyst
+count,sa,1mb,1000024,error,5,16,1,0.000016,62,5300,analyst
+count,sa,1mb,1000024,error,5,16,2,0.000015,62,5300,analyst
+count,sa,1mb,1000024,error,5,16,3,0.000015,62,5300,analyst
+count,sa,1mb,1000024,error,5,16,4,0.000015,62,5300,analyst
+count,sa,1mb,1000024,error,5,16,5,0.000015,62,5300,analyst
+count,find,1mb,1000024,error,5,16,1,0.000121,62,5300,analyst
+count,find,1mb,1000024,error,5,16,2,0.000113,62,5300,analyst
+count,find,1mb,1000024,error,5,16,3,0.000111,62,5300,analyst
+count,find,1mb,1000024,error,5,16,4,0.000111,62,5300,analyst
+count,find,1mb,1000024,error,5,16,5,0.000110,62,5300,analyst
+count,naive,1mb,1000024,error,5,16,1,0.011212,62,5300,analyst
+count,naive,1mb,1000024,error,5,16,2,0.007010,62,5300,analyst
+count,naive,1mb,1000024,error,5,16,3,0.011840,62,5300,analyst
+count,naive,1mb,1000024,error,5,16,4,0.009508,62,5300,analyst
+count,naive,1mb,1000024,error,5,16,5,0.016464,62,5300,analyst
+count,kmp,1mb,1000024,error,5,16,1,0.040835,62,5300,analyst
+count,kmp,1mb,1000024,error,5,16,2,0.057023,62,5300,analyst
+count,kmp,1mb,1000024,error,5,16,3,0.040897,62,5300,analyst
+count,kmp,1mb,1000024,error,5,16,4,0.041291,62,5300,analyst
+count,kmp,1mb,1000024,error,5,16,5,0.064369,62,5300,analyst
+count,fm,1mb,1000024,Accepted,8,16,1,0.000066,2,5300,analyst
+count,fm,1mb,1000024,Accepted,8,16,2,0.000064,2,5300,analyst
+count,fm,1mb,1000024,Accepted,8,16,3,0.000063,2,5300,analyst
+count,fm,1mb,1000024,Accepted,8,16,4,0.000063,2,5300,analyst
+count,fm,1mb,1000024,Accepted,8,16,5,0.000063,2,5300,analyst
+count,sa,1mb,1000024,Accepted,8,16,1,0.000009,2,5300,analyst
+count,sa,1mb,1000024,Accepted,8,16,2,0.000008,2,5300,analyst
+count,sa,1mb,1000024,Accepted,8,16,3,0.000008,2,5300,analyst
+count,sa,1mb,1000024,Accepted,8,16,4,0.000008,2,5300,analyst
+count,sa,1mb,1000024,Accepted,8,16,5,0.000007,2,5300,analyst
+count,find,1mb,1000024,Accepted,8,16,1,0.000354,2,5300,analyst
+count,find,1mb,1000024,Accepted,8,16,2,0.000349,2,5300,analyst
+count,find,1mb,1000024,Accepted,8,16,3,0.000353,2,5300,analyst
+count,find,1mb,1000024,Accepted,8,16,4,0.000346,2,5300,analyst
+count,find,1mb,1000024,Accepted,8,16,5,0.000346,2,5300,analyst
+count,naive,1mb,1000024,Accepted,8,16,1,0.000110,2,5300,analyst
+count,naive,1mb,1000024,Accepted,8,16,2,0.000108,2,5300,analyst
+count,naive,1mb,1000024,Accepted,8,16,3,0.000107,2,5300,analyst
+count,naive,1mb,1000024,Accepted,8,16,4,0.000107,2,5300,analyst
+count,naive,1mb,1000024,Accepted,8,16,5,0.000121,2,5300,analyst
+count,kmp,1mb,1000024,Accepted,8,16,1,0.036385,2,5300,analyst
+count,kmp,1mb,1000024,Accepted,8,16,2,0.038101,2,5300,analyst
+count,kmp,1mb,1000024,Accepted,8,16,3,0.050690,2,5300,analyst
+count,kmp,1mb,1000024,Accepted,8,16,4,0.043679,2,5300,analyst
+count,kmp,1mb,1000024,Accepted,8,16,5,0.053711,2,5300,analyst
+count,fm,1mb,1000024,173.234.31.186,14,16,1,0.000324,10,5300,ip
+count,fm,1mb,1000024,173.234.31.186,14,16,2,0.000318,10,5300,ip
+count,fm,1mb,1000024,173.234.31.186,14,16,3,0.000287,10,5300,ip
+count,fm,1mb,1000024,173.234.31.186,14,16,4,0.000291,10,5300,ip
+count,fm,1mb,1000024,173.234.31.186,14,16,5,0.000300,10,5300,ip
+count,sa,1mb,1000024,173.234.31.186,14,16,1,0.000010,10,5300,ip
+count,sa,1mb,1000024,173.234.31.186,14,16,2,0.000008,10,5300,ip
+count,sa,1mb,1000024,173.234.31.186,14,16,3,0.000011,10,5300,ip
+count,sa,1mb,1000024,173.234.31.186,14,16,4,0.000008,10,5300,ip
+count,sa,1mb,1000024,173.234.31.186,14,16,5,0.000008,10,5300,ip
+count,find,1mb,1000024,173.234.31.186,14,16,1,0.000250,10,5300,ip
+count,find,1mb,1000024,173.234.31.186,14,16,2,0.000237,10,5300,ip
+count,find,1mb,1000024,173.234.31.186,14,16,3,0.000236,10,5300,ip
+count,find,1mb,1000024,173.234.31.186,14,16,4,0.000236,10,5300,ip
+count,find,1mb,1000024,173.234.31.186,14,16,5,0.000250,10,5300,ip
+count,naive,1mb,1000024,173.234.31.186,14,16,1,0.008379,10,5300,ip
+count,naive,1mb,1000024,173.234.31.186,14,16,2,0.008515,10,5300,ip
+count,naive,1mb,1000024,173.234.31.186,14,16,3,0.008172,10,5300,ip
+count,naive,1mb,1000024,173.234.31.186,14,16,4,0.012938,10,5300,ip
+count,naive,1mb,1000024,173.234.31.186,14,16,5,0.012814,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.186,14,16,1,0.054219,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.186,14,16,2,0.062709,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.186,14,16,3,0.077754,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.186,14,16,4,0.076681,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.186,14,16,5,0.067155,10,5300,ip
+count,fm,1mb,1000024,173.234.31.,11,16,1,0.000091,10,5300,ip
+count,fm,1mb,1000024,173.234.31.,11,16,2,0.000094,10,5300,ip
+count,fm,1mb,1000024,173.234.31.,11,16,3,0.000088,10,5300,ip
+count,fm,1mb,1000024,173.234.31.,11,16,4,0.000087,10,5300,ip
+count,fm,1mb,1000024,173.234.31.,11,16,5,0.000088,10,5300,ip
+count,sa,1mb,1000024,173.234.31.,11,16,1,0.000010,10,5300,ip
+count,sa,1mb,1000024,173.234.31.,11,16,2,0.000008,10,5300,ip
+count,sa,1mb,1000024,173.234.31.,11,16,3,0.000008,10,5300,ip
+count,sa,1mb,1000024,173.234.31.,11,16,4,0.000008,10,5300,ip
+count,sa,1mb,1000024,173.234.31.,11,16,5,0.000008,10,5300,ip
+count,find,1mb,1000024,173.234.31.,11,16,1,0.000311,10,5300,ip
+count,find,1mb,1000024,173.234.31.,11,16,2,0.000306,10,5300,ip
+count,find,1mb,1000024,173.234.31.,11,16,3,0.000303,10,5300,ip
+count,find,1mb,1000024,173.234.31.,11,16,4,0.000302,10,5300,ip
+count,find,1mb,1000024,173.234.31.,11,16,5,0.000305,10,5300,ip
+count,naive,1mb,1000024,173.234.31.,11,16,1,0.011235,10,5300,ip
+count,naive,1mb,1000024,173.234.31.,11,16,2,0.015226,10,5300,ip
+count,naive,1mb,1000024,173.234.31.,11,16,3,0.018075,10,5300,ip
+count,naive,1mb,1000024,173.234.31.,11,16,4,0.012675,10,5300,ip
+count,naive,1mb,1000024,173.234.31.,11,16,5,0.007762,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.,11,16,1,0.046910,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.,11,16,2,0.050573,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.,11,16,3,0.059806,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.,11,16,4,0.054939,10,5300,ip
+count,kmp,1mb,1000024,173.234.31.,11,16,5,0.049873,10,5300,ip
+count,fm,1mb,1000024, Rec,4,16,1,0.000089,2400,5300,random
+count,fm,1mb,1000024, Rec,4,16,2,0.000252,2400,5300,random
+count,fm,1mb,1000024, Rec,4,16,3,0.000100,2400,5300,random
+count,fm,1mb,1000024, Rec,4,16,4,0.000157,2400,5300,random
+count,fm,1mb,1000024, Rec,4,16,5,0.000094,2400,5300,random
+count,sa,1mb,1000024, Rec,4,16,1,0.000017,2400,5300,random
+count,sa,1mb,1000024, Rec,4,16,2,0.000015,2400,5300,random
+count,sa,1mb,1000024, Rec,4,16,3,0.000013,2400,5300,random
+count,sa,1mb,1000024, Rec,4,16,4,0.000014,2400,5300,random
+count,sa,1mb,1000024, Rec,4,16,5,0.000013,2400,5300,random
+count,find,1mb,1000024, Rec,4,16,1,0.000542,2400,5300,random
+count,find,1mb,1000024, Rec,4,16,2,0.000315,2400,5300,random
+count,find,1mb,1000024, Rec,4,16,3,0.000380,2400,5300,random
+count,find,1mb,1000024, Rec,4,16,4,0.000569,2400,5300,random
+count,find,1mb,1000024, Rec,4,16,5,0.000555,2400,5300,random
+count,naive,1mb,1000024, Rec,4,16,1,0.029927,2400,5300,random
+count,naive,1mb,1000024, Rec,4,16,2,0.030129,2400,5300,random
+count,naive,1mb,1000024, Rec,4,16,3,0.028729,2400,5300,random
+count,naive,1mb,1000024, Rec,4,16,4,0.032671,2400,5300,random
+count,naive,1mb,1000024, Rec,4,16,5,0.036675,2400,5300,random
+count,kmp,1mb,1000024, Rec,4,16,1,0.042128,2400,5300,random
+count,kmp,1mb,1000024, Rec,4,16,2,0.044951,2400,5300,random
+count,kmp,1mb,1000024, Rec,4,16,3,0.051440,2400,5300,random
+count,kmp,1mb,1000024, Rec,4,16,4,0.051040,2400,5300,random
+count,kmp,1mb,1000024, Rec,4,16,5,0.060091,2400,5300,random
+count,fm,1mb,1000024,1:49:14 ,8,16,1,0.000133,3,5300,random
+count,fm,1mb,1000024,1:49:14 ,8,16,2,0.000129,3,5300,random
+count,fm,1mb,1000024,1:49:14 ,8,16,3,0.000129,3,5300,random
+count,fm,1mb,1000024,1:49:14 ,8,16,4,0.000129,3,5300,random
+count,fm,1mb,1000024,1:49:14 ,8,16,5,0.000129,3,5300,random
+count,sa,1mb,1000024,1:49:14 ,8,16,1,0.000011,3,5300,random
+count,sa,1mb,1000024,1:49:14 ,8,16,2,0.000008,3,5300,random
+count,sa,1mb,1000024,1:49:14 ,8,16,3,0.000008,3,5300,random
+count,sa,1mb,1000024,1:49:14 ,8,16,4,0.000008,3,5300,random
+count,sa,1mb,1000024,1:49:14 ,8,16,5,0.000008,3,5300,random
+count,find,1mb,1000024,1:49:14 ,8,16,1,0.000602,3,5300,random
+count,find,1mb,1000024,1:49:14 ,8,16,2,0.000555,3,5300,random
+count,find,1mb,1000024,1:49:14 ,8,16,3,0.000562,3,5300,random
+count,find,1mb,1000024,1:49:14 ,8,16,4,0.000586,3,5300,random
+count,find,1mb,1000024,1:49:14 ,8,16,5,0.000542,3,5300,random
+count,naive,1mb,1000024,1:49:14 ,8,16,1,0.008771,3,5300,random
+count,naive,1mb,1000024,1:49:14 ,8,16,2,0.017635,3,5300,random
+count,naive,1mb,1000024,1:49:14 ,8,16,3,0.015263,3,5300,random
+count,naive,1mb,1000024,1:49:14 ,8,16,4,0.010611,3,5300,random
+count,naive,1mb,1000024,1:49:14 ,8,16,5,0.013903,3,5300,random
+count,kmp,1mb,1000024,1:49:14 ,8,16,1,0.063860,3,5300,random
+count,kmp,1mb,1000024,1:49:14 ,8,16,2,0.065196,3,5300,random
+count,kmp,1mb,1000024,1:49:14 ,8,16,3,0.057927,3,5300,random
+count,kmp,1mb,1000024,1:49:14 ,8,16,4,0.059593,3,5300,random
+count,kmp,1mb,1000024,1:49:14 ,8,16,5,0.046242,3,5300,random
+count,fm,1mb,1000024,53 port 33355 ss,16,16,1,0.000152,1,5300,random
+count,fm,1mb,1000024,53 port 33355 ss,16,16,2,0.000140,1,5300,random
+count,fm,1mb,1000024,53 port 33355 ss,16,16,3,0.000139,1,5300,random
+count,fm,1mb,1000024,53 port 33355 ss,16,16,4,0.000139,1,5300,random
+count,fm,1mb,1000024,53 port 33355 ss,16,16,5,0.000139,1,5300,random
+count,sa,1mb,1000024,53 port 33355 ss,16,16,1,0.000022,1,5300,random
+count,sa,1mb,1000024,53 port 33355 ss,16,16,2,0.000020,1,5300,random
+count,sa,1mb,1000024,53 port 33355 ss,16,16,3,0.000020,1,5300,random
+count,sa,1mb,1000024,53 port 33355 ss,16,16,4,0.000020,1,5300,random
+count,sa,1mb,1000024,53 port 33355 ss,16,16,5,0.000020,1,5300,random
+count,find,1mb,1000024,53 port 33355 ss,16,16,1,0.000212,1,5300,random
+count,find,1mb,1000024,53 port 33355 ss,16,16,2,0.000202,1,5300,random
+count,find,1mb,1000024,53 port 33355 ss,16,16,3,0.000200,1,5300,random
+count,find,1mb,1000024,53 port 33355 ss,16,16,4,0.000200,1,5300,random
+count,find,1mb,1000024,53 port 33355 ss,16,16,5,0.000200,1,5300,random
+count,naive,1mb,1000024,53 port 33355 ss,16,16,1,0.003266,1,5300,random
+count,naive,1mb,1000024,53 port 33355 ss,16,16,2,0.002659,1,5300,random
+count,naive,1mb,1000024,53 port 33355 ss,16,16,3,0.003322,1,5300,random
+count,naive,1mb,1000024,53 port 33355 ss,16,16,4,0.003617,1,5300,random
+count,naive,1mb,1000024,53 port 33355 ss,16,16,5,0.004223,1,5300,random
+count,kmp,1mb,1000024,53 port 33355 ss,16,16,1,0.066033,1,5300,random
+count,kmp,1mb,1000024,53 port 33355 ss,16,16,2,0.056661,1,5300,random
+count,kmp,1mb,1000024,53 port 33355 ss,16,16,3,0.058534,1,5300,random
+count,kmp,1mb,1000024,53 port 33355 ss,16,16,4,0.054122,1,5300,random
+count,kmp,1mb,1000024,53 port 33355 ss,16,16,5,0.049830,1,5300,random
+count,fm,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,1,0.000698,1,5300,random
+count,fm,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,2,0.000850,1,5300,random
+count,fm,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,3,0.000725,1,5300,random
+count,fm,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,4,0.000747,1,5300,random
+count,fm,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,5,0.000683,1,5300,random
+count,sa,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,1,0.000020,1,5300,random
+count,sa,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,2,0.000020,1,5300,random
+count,sa,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,3,0.000020,1,5300,random
+count,sa,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,4,0.000020,1,5300,random
+count,sa,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,5,0.000020,1,5300,random
+count,find,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,1,0.000174,1,5300,random
+count,find,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,2,0.000210,1,5300,random
+count,find,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,3,0.000158,1,5300,random
+count,find,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,4,0.000157,1,5300,random
+count,find,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,5,0.000156,1,5300,random
+count,naive,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,1,0.016267,1,5300,random
+count,naive,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,2,0.027542,1,5300,random
+count,naive,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,3,0.019765,1,5300,random
+count,naive,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,4,0.017940,1,5300,random
+count,naive,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,5,0.023032,1,5300,random
+count,kmp,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,1,0.058430,1,5300,random
+count,kmp,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,2,0.047494,1,5300,random
+count,kmp,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,3,0.054731,1,5300,random
+count,kmp,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,4,0.069035,1,5300,random
+count,kmp,1mb,1000024," Bye [preauth]
+Dec 10 10:56:53 L",32,16,5,0.073920,1,5300,random
+count,fm,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,1,0.001047,1,5300,random
+count,fm,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,2,0.000610,1,5300,random
+count,fm,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,3,0.000555,1,5300,random
+count,fm,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,4,0.000563,1,5300,random
+count,fm,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,5,0.000545,1,5300,random
+count,sa,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,1,0.000020,1,5300,random
+count,sa,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,2,0.000018,1,5300,random
+count,sa,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,3,0.000017,1,5300,random
+count,sa,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,4,0.000017,1,5300,random
+count,sa,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,5,0.000017,1,5300,random
+count,find,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,1,0.000111,1,5300,random
+count,find,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,2,0.000097,1,5300,random
+count,find,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,3,0.000092,1,5300,random
+count,find,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,4,0.000092,1,5300,random
+count,find,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,5,0.000091,1,5300,random
+count,naive,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,1,0.004782,1,5300,random
+count,naive,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,2,0.005893,1,5300,random
+count,naive,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,3,0.004631,1,5300,random
+count,naive,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,4,0.004736,1,5300,random
+count,naive,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,5,0.005562,1,5300,random
+count,kmp,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,1,0.078322,1,5300,random
+count,kmp,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,2,0.058845,1,5300,random
+count,kmp,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,3,0.057345,1,5300,random
+count,kmp,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,4,0.042111,1,5300,random
+count,kmp,1mb,1000024,"t from 183.62.140.253 port 60252 ssh2
+Dec 10 11:09:23 LabSZ sshd",64,16,5,0.038855,1,5300,random
+sa_build,doubling,2mb,2000082,,0,,1,2.158602,0,5300,
+sa_build,doubling,2mb,2000082,,0,,2,1.760989,0,5300,
+sa_build,doubling,2mb,2000082,,0,,3,1.861714,0,5300,
+sa_build,doubling,2mb,2000082,,0,,4,1.776497,0,5300,
+sa_build,doubling,2mb,2000082,,0,,5,1.774586,0,5300,
+sa_build,radix,2mb,2000082,,0,,1,10.641655,0,5300,
+sa_build,radix,2mb,2000082,,0,,2,8.762229,0,5300,
+sa_build,radix,2mb,2000082,,0,,3,7.690474,0,5300,
+sa_build,radix,2mb,2000082,,0,,4,9.870021,0,5300,
+sa_build,radix,2mb,2000082,,0,,5,9.790374,0,5300,
+sa_build,dc3,2mb,2000082,,0,,1,11.893018,0,5300,
+sa_build,dc3,2mb,2000082,,0,,2,11.759971,0,5300,
+sa_build,dc3,2mb,2000082,,0,,3,9.614595,0,5300,
+sa_build,dc3,2mb,2000082,,0,,4,12.902228,0,5300,
+sa_build,dc3,2mb,2000082,,0,,5,10.300370,0,5300,
+fm_build,suffix_array,2mb,2000082,,0,16,1,1.775266,0,5300,
+fm_build,suffix_array,2mb,2000082,,0,16,2,1.761546,0,5300,
+fm_build,suffix_array,2mb,2000082,,0,16,3,1.776823,0,5300,
+fm_build,suffix_array,2mb,2000082,,0,16,4,2.769608,0,5300,
+fm_build,suffix_array,2mb,2000082,,0,16,5,2.765243,0,5300,
+fm_build,bwt,2mb,2000082,,0,16,1,0.011487,0,5300,
+fm_build,bwt,2mb,2000082,,0,16,2,0.009825,0,5300,
+fm_build,bwt,2mb,2000082,,0,16,3,0.010049,0,5300,
+fm_build,bwt,2mb,2000082,,0,16,4,0.014149,0,5300,
+fm_build,bwt,2mb,2000082,,0,16,5,0.012953,0,5300,
+fm_build,wavelet,2mb,2000082,,0,16,1,0.097033,0,5300,
+fm_build,wavelet,2mb,2000082,,0,16,2,0.081867,0,5300,
+fm_build,wavelet,2mb,2000082,,0,16,3,0.082380,0,5300,
+fm_build,wavelet,2mb,2000082,,0,16,4,0.112398,0,5300,
+fm_build,wavelet,2mb,2000082,,0,16,5,0.096764,0,5300,
+fm_build,samples,2mb,2000082,,0,16,1,0.155089,0,5300,
+fm_build,samples,2mb,2000082,,0,16,2,0.154370,0,5300,
+fm_build,samples,2mb,2000082,,0,16,3,0.204994,0,5300,
+fm_build,samples,2mb,2000082,,0,16,4,0.256735,0,5300,
+fm_build,samples,2mb,2000082,,0,16,5,0.237262,0,5300,
+fm_build,total,2mb,2000082,,0,16,1,2.044452,0,5300,
+fm_build,total,2mb,2000082,,0,16,2,2.013167,0,5300,
+fm_build,total,2mb,2000082,,0,16,3,2.079981,0,5300,
+fm_build,total,2mb,2000082,,0,16,4,3.159076,0,5300,
+fm_build,total,2mb,2000082,,0,16,5,3.120322,0,5300,
+count,fm,2mb,2000082,zzqxvnotpresent,15,16,1,0.000036,0,5300,absent
+count,fm,2mb,2000082,zzqxvnotpresent,15,16,2,0.000034,0,5300,absent
+count,fm,2mb,2000082,zzqxvnotpresent,15,16,3,0.000033,0,5300,absent
+count,fm,2mb,2000082,zzqxvnotpresent,15,16,4,0.000034,0,5300,absent
+count,fm,2mb,2000082,zzqxvnotpresent,15,16,5,0.000033,0,5300,absent
+count,sa,2mb,2000082,zzqxvnotpresent,15,16,1,0.000012,0,5300,absent
+count,sa,2mb,2000082,zzqxvnotpresent,15,16,2,0.000011,0,5300,absent
+count,sa,2mb,2000082,zzqxvnotpresent,15,16,3,0.000009,0,5300,absent
+count,sa,2mb,2000082,zzqxvnotpresent,15,16,4,0.000010,0,5300,absent
+count,sa,2mb,2000082,zzqxvnotpresent,15,16,5,0.000010,0,5300,absent
+count,find,2mb,2000082,zzqxvnotpresent,15,16,1,0.000505,0,5300,absent
+count,find,2mb,2000082,zzqxvnotpresent,15,16,2,0.000502,0,5300,absent
+count,find,2mb,2000082,zzqxvnotpresent,15,16,3,0.000512,0,5300,absent
+count,find,2mb,2000082,zzqxvnotpresent,15,16,4,0.000512,0,5300,absent
+count,find,2mb,2000082,zzqxvnotpresent,15,16,5,0.000503,0,5300,absent
+count,naive,2mb,2000082,zzqxvnotpresent,15,16,1,0.000169,0,5300,absent
+count,naive,2mb,2000082,zzqxvnotpresent,15,16,2,0.000161,0,5300,absent
+count,naive,2mb,2000082,zzqxvnotpresent,15,16,3,0.000160,0,5300,absent
+count,naive,2mb,2000082,zzqxvnotpresent,15,16,4,0.000158,0,5300,absent
+count,naive,2mb,2000082,zzqxvnotpresent,15,16,5,0.000170,0,5300,absent
+count,kmp,2mb,2000082,zzqxvnotpresent,15,16,1,0.105643,0,5300,absent
+count,kmp,2mb,2000082,zzqxvnotpresent,15,16,2,0.115843,0,5300,absent
+count,kmp,2mb,2000082,zzqxvnotpresent,15,16,3,0.081314,0,5300,absent
+count,kmp,2mb,2000082,zzqxvnotpresent,15,16,4,0.123244,0,5300,absent
+count,kmp,2mb,2000082,zzqxvnotpresent,15,16,5,0.096610,0,5300,absent
+count,fm,2mb,2000082,Failed password,15,16,1,0.000133,5379,5300,analyst
+count,fm,2mb,2000082,Failed password,15,16,2,0.000227,5379,5300,analyst
+count,fm,2mb,2000082,Failed password,15,16,3,0.000334,5379,5300,analyst
+count,fm,2mb,2000082,Failed password,15,16,4,0.000323,5379,5300,analyst
+count,fm,2mb,2000082,Failed password,15,16,5,0.000316,5379,5300,analyst
+count,sa,2mb,2000082,Failed password,15,16,1,0.000021,5379,5300,analyst
+count,sa,2mb,2000082,Failed password,15,16,2,0.000019,5379,5300,analyst
+count,sa,2mb,2000082,Failed password,15,16,3,0.000020,5379,5300,analyst
+count,sa,2mb,2000082,Failed password,15,16,4,0.000020,5379,5300,analyst
+count,sa,2mb,2000082,Failed password,15,16,5,0.000020,5379,5300,analyst
+count,find,2mb,2000082,Failed password,15,16,1,0.001028,5379,5300,analyst
+count,find,2mb,2000082,Failed password,15,16,2,0.001035,5379,5300,analyst
+count,find,2mb,2000082,Failed password,15,16,3,0.001025,5379,5300,analyst
+count,find,2mb,2000082,Failed password,15,16,4,0.001059,5379,5300,analyst
+count,find,2mb,2000082,Failed password,15,16,5,0.001185,5379,5300,analyst
+count,naive,2mb,2000082,Failed password,15,16,1,0.001208,5379,5300,analyst
+count,naive,2mb,2000082,Failed password,15,16,2,0.000793,5379,5300,analyst
+count,naive,2mb,2000082,Failed password,15,16,3,0.000785,5379,5300,analyst
+count,naive,2mb,2000082,Failed password,15,16,4,0.000797,5379,5300,analyst
+count,naive,2mb,2000082,Failed password,15,16,5,0.000799,5379,5300,analyst
+count,kmp,2mb,2000082,Failed password,15,16,1,0.116827,5379,5300,analyst
+count,kmp,2mb,2000082,Failed password,15,16,2,0.124927,5379,5300,analyst
+count,kmp,2mb,2000082,Failed password,15,16,3,0.090632,5379,5300,analyst
+count,kmp,2mb,2000082,Failed password,15,16,4,0.119251,5379,5300,analyst
+count,kmp,2mb,2000082,Failed password,15,16,5,0.110043,5379,5300,analyst
+count,fm,2mb,2000082,Invalid user,12,16,1,0.000106,572,5300,analyst
+count,fm,2mb,2000082,Invalid user,12,16,2,0.000105,572,5300,analyst
+count,fm,2mb,2000082,Invalid user,12,16,3,0.000103,572,5300,analyst
+count,fm,2mb,2000082,Invalid user,12,16,4,0.000103,572,5300,analyst
+count,fm,2mb,2000082,Invalid user,12,16,5,0.000103,572,5300,analyst
+count,sa,2mb,2000082,Invalid user,12,16,1,0.000010,572,5300,analyst
+count,sa,2mb,2000082,Invalid user,12,16,2,0.000008,572,5300,analyst
+count,sa,2mb,2000082,Invalid user,12,16,3,0.000008,572,5300,analyst
+count,sa,2mb,2000082,Invalid user,12,16,4,0.000008,572,5300,analyst
+count,sa,2mb,2000082,Invalid user,12,16,5,0.000008,572,5300,analyst
+count,find,2mb,2000082,Invalid user,12,16,1,0.001052,572,5300,analyst
+count,find,2mb,2000082,Invalid user,12,16,2,0.001022,572,5300,analyst
+count,find,2mb,2000082,Invalid user,12,16,3,0.001461,572,5300,analyst
+count,find,2mb,2000082,Invalid user,12,16,4,0.000867,572,5300,analyst
+count,find,2mb,2000082,Invalid user,12,16,5,0.000766,572,5300,analyst
+count,naive,2mb,2000082,Invalid user,12,16,1,0.000159,572,5300,analyst
+count,naive,2mb,2000082,Invalid user,12,16,2,0.000156,572,5300,analyst
+count,naive,2mb,2000082,Invalid user,12,16,3,0.000153,572,5300,analyst
+count,naive,2mb,2000082,Invalid user,12,16,4,0.000152,572,5300,analyst
+count,naive,2mb,2000082,Invalid user,12,16,5,0.000148,572,5300,analyst
+count,kmp,2mb,2000082,Invalid user,12,16,1,0.131466,572,5300,analyst
+count,kmp,2mb,2000082,Invalid user,12,16,2,0.109470,572,5300,analyst
+count,kmp,2mb,2000082,Invalid user,12,16,3,0.084067,572,5300,analyst
+count,kmp,2mb,2000082,Invalid user,12,16,4,0.087608,572,5300,analyst
+count,kmp,2mb,2000082,Invalid user,12,16,5,0.117169,572,5300,analyst
+count,fm,2mb,2000082,authentication failure,22,16,1,0.000508,5358,5300,analyst
+count,fm,2mb,2000082,authentication failure,22,16,2,0.000488,5358,5300,analyst
+count,fm,2mb,2000082,authentication failure,22,16,3,0.000492,5358,5300,analyst
+count,fm,2mb,2000082,authentication failure,22,16,4,0.000507,5358,5300,analyst
+count,fm,2mb,2000082,authentication failure,22,16,5,0.000491,5358,5300,analyst
+count,sa,2mb,2000082,authentication failure,22,16,1,0.000022,5358,5300,analyst
+count,sa,2mb,2000082,authentication failure,22,16,2,0.000020,5358,5300,analyst
+count,sa,2mb,2000082,authentication failure,22,16,3,0.000022,5358,5300,analyst
+count,sa,2mb,2000082,authentication failure,22,16,4,0.000018,5358,5300,analyst
+count,sa,2mb,2000082,authentication failure,22,16,5,0.000021,5358,5300,analyst
+count,find,2mb,2000082,authentication failure,22,16,1,0.002044,5358,5300,analyst
+count,find,2mb,2000082,authentication failure,22,16,2,0.002043,5358,5300,analyst
+count,find,2mb,2000082,authentication failure,22,16,3,0.002018,5358,5300,analyst
+count,find,2mb,2000082,authentication failure,22,16,4,0.002008,5358,5300,analyst
+count,find,2mb,2000082,authentication failure,22,16,5,0.001990,5358,5300,analyst
+count,naive,2mb,2000082,authentication failure,22,16,1,0.013655,5358,5300,analyst
+count,naive,2mb,2000082,authentication failure,22,16,2,0.010570,5358,5300,analyst
+count,naive,2mb,2000082,authentication failure,22,16,3,0.010618,5358,5300,analyst
+count,naive,2mb,2000082,authentication failure,22,16,4,0.013824,5358,5300,analyst
+count,naive,2mb,2000082,authentication failure,22,16,5,0.019784,5358,5300,analyst
+count,kmp,2mb,2000082,authentication failure,22,16,1,0.144587,5358,5300,analyst
+count,kmp,2mb,2000082,authentication failure,22,16,2,0.084608,5358,5300,analyst
+count,kmp,2mb,2000082,authentication failure,22,16,3,0.128644,5358,5300,analyst
+count,kmp,2mb,2000082,authentication failure,22,16,4,0.115772,5358,5300,analyst
+count,kmp,2mb,2000082,authentication failure,22,16,5,0.102982,5358,5300,analyst
+count,fm,2mb,2000082,error,5,16,1,0.000149,62,5300,analyst
+count,fm,2mb,2000082,error,5,16,2,0.000117,62,5300,analyst
+count,fm,2mb,2000082,error,5,16,3,0.000112,62,5300,analyst
+count,fm,2mb,2000082,error,5,16,4,0.000096,62,5300,analyst
+count,fm,2mb,2000082,error,5,16,5,0.000060,62,5300,analyst
+count,sa,2mb,2000082,error,5,16,1,0.000022,62,5300,analyst
+count,sa,2mb,2000082,error,5,16,2,0.000020,62,5300,analyst
+count,sa,2mb,2000082,error,5,16,3,0.000020,62,5300,analyst
+count,sa,2mb,2000082,error,5,16,4,0.000020,62,5300,analyst
+count,sa,2mb,2000082,error,5,16,5,0.000021,62,5300,analyst
+count,find,2mb,2000082,error,5,16,1,0.000646,62,5300,analyst
+count,find,2mb,2000082,error,5,16,2,0.000649,62,5300,analyst
+count,find,2mb,2000082,error,5,16,3,0.000661,62,5300,analyst
+count,find,2mb,2000082,error,5,16,4,0.000636,62,5300,analyst
+count,find,2mb,2000082,error,5,16,5,0.000645,62,5300,analyst
+count,naive,2mb,2000082,error,5,16,1,0.025727,62,5300,analyst
+count,naive,2mb,2000082,error,5,16,2,0.026832,62,5300,analyst
+count,naive,2mb,2000082,error,5,16,3,0.024957,62,5300,analyst
+count,naive,2mb,2000082,error,5,16,4,0.025013,62,5300,analyst
+count,naive,2mb,2000082,error,5,16,5,0.033427,62,5300,analyst
+count,kmp,2mb,2000082,error,5,16,1,0.109839,62,5300,analyst
+count,kmp,2mb,2000082,error,5,16,2,0.108454,62,5300,analyst
+count,kmp,2mb,2000082,error,5,16,3,0.103075,62,5300,analyst
+count,kmp,2mb,2000082,error,5,16,4,0.091317,62,5300,analyst
+count,kmp,2mb,2000082,error,5,16,5,0.120233,62,5300,analyst
+count,fm,2mb,2000082,Accepted,8,16,1,0.000158,2,5300,analyst
+count,fm,2mb,2000082,Accepted,8,16,2,0.000069,2,5300,analyst
+count,fm,2mb,2000082,Accepted,8,16,3,0.000069,2,5300,analyst
+count,fm,2mb,2000082,Accepted,8,16,4,0.000068,2,5300,analyst
+count,fm,2mb,2000082,Accepted,8,16,5,0.000068,2,5300,analyst
+count,sa,2mb,2000082,Accepted,8,16,1,0.000023,2,5300,analyst
+count,sa,2mb,2000082,Accepted,8,16,2,0.000021,2,5300,analyst
+count,sa,2mb,2000082,Accepted,8,16,3,0.000020,2,5300,analyst
+count,sa,2mb,2000082,Accepted,8,16,4,0.000021,2,5300,analyst
+count,sa,2mb,2000082,Accepted,8,16,5,0.000021,2,5300,analyst
+count,find,2mb,2000082,Accepted,8,16,1,0.000981,2,5300,analyst
+count,find,2mb,2000082,Accepted,8,16,2,0.000981,2,5300,analyst
+count,find,2mb,2000082,Accepted,8,16,3,0.000968,2,5300,analyst
+count,find,2mb,2000082,Accepted,8,16,4,0.000976,2,5300,analyst
+count,find,2mb,2000082,Accepted,8,16,5,0.000964,2,5300,analyst
+count,naive,2mb,2000082,Accepted,8,16,1,0.000150,2,5300,analyst
+count,naive,2mb,2000082,Accepted,8,16,2,0.000148,2,5300,analyst
+count,naive,2mb,2000082,Accepted,8,16,3,0.000152,2,5300,analyst
+count,naive,2mb,2000082,Accepted,8,16,4,0.000150,2,5300,analyst
+count,naive,2mb,2000082,Accepted,8,16,5,0.000167,2,5300,analyst
+count,kmp,2mb,2000082,Accepted,8,16,1,0.098504,2,5300,analyst
+count,kmp,2mb,2000082,Accepted,8,16,2,0.099863,2,5300,analyst
+count,kmp,2mb,2000082,Accepted,8,16,3,0.081101,2,5300,analyst
+count,kmp,2mb,2000082,Accepted,8,16,4,0.083591,2,5300,analyst
+count,kmp,2mb,2000082,Accepted,8,16,5,0.087500,2,5300,analyst
+count,fm,2mb,2000082,173.234.31.186,14,16,1,0.000126,10,5300,ip
+count,fm,2mb,2000082,173.234.31.186,14,16,2,0.000131,10,5300,ip
+count,fm,2mb,2000082,173.234.31.186,14,16,3,0.000121,10,5300,ip
+count,fm,2mb,2000082,173.234.31.186,14,16,4,0.000130,10,5300,ip
+count,fm,2mb,2000082,173.234.31.186,14,16,5,0.000121,10,5300,ip
+count,sa,2mb,2000082,173.234.31.186,14,16,1,0.000017,10,5300,ip
+count,sa,2mb,2000082,173.234.31.186,14,16,2,0.000015,10,5300,ip
+count,sa,2mb,2000082,173.234.31.186,14,16,3,0.000015,10,5300,ip
+count,sa,2mb,2000082,173.234.31.186,14,16,4,0.000015,10,5300,ip
+count,sa,2mb,2000082,173.234.31.186,14,16,5,0.000015,10,5300,ip
+count,find,2mb,2000082,173.234.31.186,14,16,1,0.000479,10,5300,ip
+count,find,2mb,2000082,173.234.31.186,14,16,2,0.000472,10,5300,ip
+count,find,2mb,2000082,173.234.31.186,14,16,3,0.000480,10,5300,ip
+count,find,2mb,2000082,173.234.31.186,14,16,4,0.000471,10,5300,ip
+count,find,2mb,2000082,173.234.31.186,14,16,5,0.000471,10,5300,ip
+count,naive,2mb,2000082,173.234.31.186,14,16,1,0.021615,10,5300,ip
+count,naive,2mb,2000082,173.234.31.186,14,16,2,0.034457,10,5300,ip
+count,naive,2mb,2000082,173.234.31.186,14,16,3,0.034507,10,5300,ip
+count,naive,2mb,2000082,173.234.31.186,14,16,4,0.030014,10,5300,ip
+count,naive,2mb,2000082,173.234.31.186,14,16,5,0.029879,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.186,14,16,1,0.115048,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.186,14,16,2,0.111571,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.186,14,16,3,0.096051,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.186,14,16,4,0.089679,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.186,14,16,5,0.084485,10,5300,ip
+count,fm,2mb,2000082,173.234.31.,11,16,1,0.000308,10,5300,ip
+count,fm,2mb,2000082,173.234.31.,11,16,2,0.000367,10,5300,ip
+count,fm,2mb,2000082,173.234.31.,11,16,3,0.000360,10,5300,ip
+count,fm,2mb,2000082,173.234.31.,11,16,4,0.000353,10,5300,ip
+count,fm,2mb,2000082,173.234.31.,11,16,5,0.000350,10,5300,ip
+count,sa,2mb,2000082,173.234.31.,11,16,1,0.000010,10,5300,ip
+count,sa,2mb,2000082,173.234.31.,11,16,2,0.000009,10,5300,ip
+count,sa,2mb,2000082,173.234.31.,11,16,3,0.000009,10,5300,ip
+count,sa,2mb,2000082,173.234.31.,11,16,4,0.000009,10,5300,ip
+count,sa,2mb,2000082,173.234.31.,11,16,5,0.000008,10,5300,ip
+count,find,2mb,2000082,173.234.31.,11,16,1,0.000649,10,5300,ip
+count,find,2mb,2000082,173.234.31.,11,16,2,0.000630,10,5300,ip
+count,find,2mb,2000082,173.234.31.,11,16,3,0.000660,10,5300,ip
+count,find,2mb,2000082,173.234.31.,11,16,4,0.000679,10,5300,ip
+count,find,2mb,2000082,173.234.31.,11,16,5,0.000655,10,5300,ip
+count,naive,2mb,2000082,173.234.31.,11,16,1,0.016428,10,5300,ip
+count,naive,2mb,2000082,173.234.31.,11,16,2,0.017269,10,5300,ip
+count,naive,2mb,2000082,173.234.31.,11,16,3,0.018088,10,5300,ip
+count,naive,2mb,2000082,173.234.31.,11,16,4,0.017669,10,5300,ip
+count,naive,2mb,2000082,173.234.31.,11,16,5,0.016583,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.,11,16,1,0.084459,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.,11,16,2,0.084978,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.,11,16,3,0.085601,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.,11,16,4,0.089846,10,5300,ip
+count,kmp,2mb,2000082,173.234.31.,11,16,5,0.084652,10,5300,ip
+count,fm,2mb,2000082,sshd,4,16,1,0.000059,23949,5300,random
+count,fm,2mb,2000082,sshd,4,16,2,0.000056,23949,5300,random
+count,fm,2mb,2000082,sshd,4,16,3,0.000058,23949,5300,random
+count,fm,2mb,2000082,sshd,4,16,4,0.000057,23949,5300,random
+count,fm,2mb,2000082,sshd,4,16,5,0.000061,23949,5300,random
+count,sa,2mb,2000082,sshd,4,16,1,0.000009,23949,5300,random
+count,sa,2mb,2000082,sshd,4,16,2,0.000008,23949,5300,random
+count,sa,2mb,2000082,sshd,4,16,3,0.000008,23949,5300,random
+count,sa,2mb,2000082,sshd,4,16,4,0.000008,23949,5300,random
+count,sa,2mb,2000082,sshd,4,16,5,0.000007,23949,5300,random
+count,find,2mb,2000082,sshd,4,16,1,0.002060,23949,5300,random
+count,find,2mb,2000082,sshd,4,16,2,0.001984,23949,5300,random
+count,find,2mb,2000082,sshd,4,16,3,0.002435,23949,5300,random
+count,find,2mb,2000082,sshd,4,16,4,0.002543,23949,5300,random
+count,find,2mb,2000082,sshd,4,16,5,0.002110,23949,5300,random
+count,naive,2mb,2000082,sshd,4,16,1,0.019825,23949,5300,random
+count,naive,2mb,2000082,sshd,4,16,2,0.018969,23949,5300,random
+count,naive,2mb,2000082,sshd,4,16,3,0.020250,23949,5300,random
+count,naive,2mb,2000082,sshd,4,16,4,0.018413,23949,5300,random
+count,naive,2mb,2000082,sshd,4,16,5,0.016784,23949,5300,random
+count,kmp,2mb,2000082,sshd,4,16,1,0.078488,23949,5300,random
+count,kmp,2mb,2000082,sshd,4,16,2,0.078314,23949,5300,random
+count,kmp,2mb,2000082,sshd,4,16,3,0.074751,23949,5300,random
+count,kmp,2mb,2000082,sshd,4,16,4,0.075188,23949,5300,random
+count,kmp,2mb,2000082,sshd,4,16,5,0.077844,23949,5300,random
+count,fm,2mb,2000082,62.140.2,8,16,1,0.000068,14202,5300,random
+count,fm,2mb,2000082,62.140.2,8,16,2,0.000066,14202,5300,random
+count,fm,2mb,2000082,62.140.2,8,16,3,0.000065,14202,5300,random
+count,fm,2mb,2000082,62.140.2,8,16,4,0.000066,14202,5300,random
+count,fm,2mb,2000082,62.140.2,8,16,5,0.000065,14202,5300,random
+count,sa,2mb,2000082,62.140.2,8,16,1,0.000010,14202,5300,random
+count,sa,2mb,2000082,62.140.2,8,16,2,0.000009,14202,5300,random
+count,sa,2mb,2000082,62.140.2,8,16,3,0.000008,14202,5300,random
+count,sa,2mb,2000082,62.140.2,8,16,4,0.000008,14202,5300,random
+count,sa,2mb,2000082,62.140.2,8,16,5,0.000008,14202,5300,random
+count,find,2mb,2000082,62.140.2,8,16,1,0.001987,14202,5300,random
+count,find,2mb,2000082,62.140.2,8,16,2,0.002001,14202,5300,random
+count,find,2mb,2000082,62.140.2,8,16,3,0.002004,14202,5300,random
+count,find,2mb,2000082,62.140.2,8,16,4,0.002161,14202,5300,random
+count,find,2mb,2000082,62.140.2,8,16,5,0.002075,14202,5300,random
+count,naive,2mb,2000082,62.140.2,8,16,1,0.004322,14202,5300,random
+count,naive,2mb,2000082,62.140.2,8,16,2,0.004326,14202,5300,random
+count,naive,2mb,2000082,62.140.2,8,16,3,0.004695,14202,5300,random
+count,naive,2mb,2000082,62.140.2,8,16,4,0.004256,14202,5300,random
+count,naive,2mb,2000082,62.140.2,8,16,5,0.004361,14202,5300,random
+count,kmp,2mb,2000082,62.140.2,8,16,1,0.076768,14202,5300,random
+count,kmp,2mb,2000082,62.140.2,8,16,2,0.075666,14202,5300,random
+count,kmp,2mb,2000082,62.140.2,8,16,3,0.077051,14202,5300,random
+count,kmp,2mb,2000082,62.140.2,8,16,4,0.077977,14202,5300,random
+count,kmp,2mb,2000082,62.140.2,8,16,5,0.076527,14202,5300,random
+count,fm,2mb,2000082,h): authenticati,16,16,1,0.000140,5332,5300,random
+count,fm,2mb,2000082,h): authenticati,16,16,2,0.000274,5332,5300,random
+count,fm,2mb,2000082,h): authenticati,16,16,3,0.000179,5332,5300,random
+count,fm,2mb,2000082,h): authenticati,16,16,4,0.000141,5332,5300,random
+count,fm,2mb,2000082,h): authenticati,16,16,5,0.000139,5332,5300,random
+count,sa,2mb,2000082,h): authenticati,16,16,1,0.000010,5332,5300,random
+count,sa,2mb,2000082,h): authenticati,16,16,2,0.000008,5332,5300,random
+count,sa,2mb,2000082,h): authenticati,16,16,3,0.000007,5332,5300,random
+count,sa,2mb,2000082,h): authenticati,16,16,4,0.000008,5332,5300,random
+count,sa,2mb,2000082,h): authenticati,16,16,5,0.000007,5332,5300,random
+count,find,2mb,2000082,h): authenticati,16,16,1,0.000927,5332,5300,random
+count,find,2mb,2000082,h): authenticati,16,16,2,0.000926,5332,5300,random
+count,find,2mb,2000082,h): authenticati,16,16,3,0.000943,5332,5300,random
+count,find,2mb,2000082,h): authenticati,16,16,4,0.000939,5332,5300,random
+count,find,2mb,2000082,h): authenticati,16,16,5,0.001001,5332,5300,random
+count,naive,2mb,2000082,h): authenticati,16,16,1,0.008847,5332,5300,random
+count,naive,2mb,2000082,h): authenticati,16,16,2,0.008619,5332,5300,random
+count,naive,2mb,2000082,h): authenticati,16,16,3,0.008877,5332,5300,random
+count,naive,2mb,2000082,h): authenticati,16,16,4,0.008485,5332,5300,random
+count,naive,2mb,2000082,h): authenticati,16,16,5,0.008899,5332,5300,random
+count,kmp,2mb,2000082,h): authenticati,16,16,1,0.077053,5332,5300,random
+count,kmp,2mb,2000082,h): authenticati,16,16,2,0.077473,5332,5300,random
+count,kmp,2mb,2000082,h): authenticati,16,16,3,0.076685,5332,5300,random
+count,kmp,2mb,2000082,h): authenticati,16,16,4,0.077395,5332,5300,random
+count,kmp,2mb,2000082,h): authenticati,16,16,5,0.080087,5332,5300,random
+count,fm,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,1,0.000272,1,5300,random
+count,fm,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,2,0.000267,1,5300,random
+count,fm,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,3,0.000265,1,5300,random
+count,fm,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,4,0.000271,1,5300,random
+count,fm,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,5,0.000266,1,5300,random
+count,sa,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,1,0.000010,1,5300,random
+count,sa,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,2,0.000008,1,5300,random
+count,sa,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,3,0.000008,1,5300,random
+count,sa,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,4,0.000008,1,5300,random
+count,sa,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,5,0.000008,1,5300,random
+count,find,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,1,0.000348,1,5300,random
+count,find,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,2,0.000333,1,5300,random
+count,find,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,3,0.000685,1,5300,random
+count,find,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,4,0.000429,1,5300,random
+count,find,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,5,0.000336,1,5300,random
+count,naive,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,1,0.005601,1,5300,random
+count,naive,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,2,0.005115,1,5300,random
+count,naive,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,3,0.004563,1,5300,random
+count,naive,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,4,0.004618,1,5300,random
+count,naive,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,5,0.004701,1,5300,random
+count,kmp,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,1,0.075075,1,5300,random
+count,kmp,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,2,0.075541,1,5300,random
+count,kmp,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,3,0.077548,1,5300,random
+count,kmp,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,4,0.077974,1,5300,random
+count,kmp,2mb,2000082,8 LabSZ sshd[27692]: Invalid use,32,16,5,0.075320,1,5300,random
+count,fm,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,1,0.000542,1,5300,random
+count,fm,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,2,0.000534,1,5300,random
+count,fm,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,3,0.000542,1,5300,random
+count,fm,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,4,0.000542,1,5300,random
+count,fm,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,5,0.000539,1,5300,random
+count,sa,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,1,0.000009,1,5300,random
+count,sa,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,2,0.000009,1,5300,random
+count,sa,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,3,0.000008,1,5300,random
+count,sa,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,4,0.000008,1,5300,random
+count,sa,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,5,0.000008,1,5300,random
+count,find,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,1,0.000221,1,5300,random
+count,find,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,2,0.000206,1,5300,random
+count,find,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,3,0.000201,1,5300,random
+count,find,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,4,0.000206,1,5300,random
+count,find,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,5,0.000199,1,5300,random
+count,naive,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,1,0.002404,1,5300,random
+count,naive,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,2,0.002986,1,5300,random
+count,naive,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,3,0.002741,1,5300,random
+count,naive,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,4,0.002552,1,5300,random
+count,naive,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,5,0.002557,1,5300,random
+count,kmp,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,1,0.092437,1,5300,random
+count,kmp,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,2,0.097625,1,5300,random
+count,kmp,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,3,0.077409,1,5300,random
+count,kmp,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,4,0.081945,1,5300,random
+count,kmp,2mb,2000082,LabSZ sshd[813]: Received disconnect from 183.62.140.253: 11: By,64,16,5,0.105323,1,5300,random
+sa_build,doubling,5mb,5000068,,0,,1,6.338877,0,5300,
+sa_build,doubling,5mb,5000068,,0,,2,8.115131,0,5300,
+sa_build,doubling,5mb,5000068,,0,,3,7.990769,0,5300,
+sa_build,doubling,5mb,5000068,,0,,4,6.023529,0,5300,
+sa_build,doubling,5mb,5000068,,0,,5,6.010677,0,5300,
+sa_build,radix,5mb,5000068,,0,,1,25.026000,0,5300,
+sa_build,radix,5mb,5000068,,0,,2,27.311355,0,5300,
+sa_build,radix,5mb,5000068,,0,,3,26.376826,0,5300,
+sa_build,radix,5mb,5000068,,0,,4,24.300451,0,5300,
+sa_build,radix,5mb,5000068,,0,,5,21.207256,0,5300,
+sa_build,dc3,5mb,5000068,,0,,1,28.207474,0,5300,
+sa_build,dc3,5mb,5000068,,0,,2,26.420747,0,5300,
+sa_build,dc3,5mb,5000068,,0,,3,27.202561,0,5300,
+sa_build,dc3,5mb,5000068,,0,,4,26.401414,0,5300,
+sa_build,dc3,5mb,5000068,,0,,5,26.826189,0,5300,
+fm_build,suffix_array,5mb,5000068,,0,16,1,6.022159,0,5300,
+fm_build,suffix_array,5mb,5000068,,0,16,2,6.000473,0,5300,
+fm_build,suffix_array,5mb,5000068,,0,16,3,6.124544,0,5300,
+fm_build,suffix_array,5mb,5000068,,0,16,4,6.990642,0,5300,
+fm_build,suffix_array,5mb,5000068,,0,16,5,7.088522,0,5300,
+fm_build,bwt,5mb,5000068,,0,16,1,0.025806,0,5300,
+fm_build,bwt,5mb,5000068,,0,16,2,0.026056,0,5300,
+fm_build,bwt,5mb,5000068,,0,16,3,0.027446,0,5300,
+fm_build,bwt,5mb,5000068,,0,16,4,0.029288,0,5300,
+fm_build,bwt,5mb,5000068,,0,16,5,0.034348,0,5300,
+fm_build,wavelet,5mb,5000068,,0,16,1,0.218564,0,5300,
+fm_build,wavelet,5mb,5000068,,0,16,2,0.210711,0,5300,
+fm_build,wavelet,5mb,5000068,,0,16,3,0.232417,0,5300,
+fm_build,wavelet,5mb,5000068,,0,16,4,0.258570,0,5300,
+fm_build,wavelet,5mb,5000068,,0,16,5,0.347156,0,5300,
+fm_build,samples,5mb,5000068,,0,16,1,0.396967,0,5300,
+fm_build,samples,5mb,5000068,,0,16,2,0.400825,0,5300,
+fm_build,samples,5mb,5000068,,0,16,3,0.394320,0,5300,
+fm_build,samples,5mb,5000068,,0,16,4,0.672999,0,5300,
+fm_build,samples,5mb,5000068,,0,16,5,0.689739,0,5300,
+fm_build,total,5mb,5000068,,0,16,1,6.676926,0,5300,
+fm_build,total,5mb,5000068,,0,16,2,6.651342,0,5300,
+fm_build,total,5mb,5000068,,0,16,3,6.793445,0,5300,
+fm_build,total,5mb,5000068,,0,16,4,7.967900,0,5300,
+fm_build,total,5mb,5000068,,0,16,5,8.178549,0,5300,
+count,fm,5mb,5000068,zzqxvnotpresent,15,16,1,0.000048,0,5300,absent
+count,fm,5mb,5000068,zzqxvnotpresent,15,16,2,0.000047,0,5300,absent
+count,fm,5mb,5000068,zzqxvnotpresent,15,16,3,0.000045,0,5300,absent
+count,fm,5mb,5000068,zzqxvnotpresent,15,16,4,0.000046,0,5300,absent
+count,fm,5mb,5000068,zzqxvnotpresent,15,16,5,0.000056,0,5300,absent
+count,sa,5mb,5000068,zzqxvnotpresent,15,16,1,0.000007,0,5300,absent
+count,sa,5mb,5000068,zzqxvnotpresent,15,16,2,0.000006,0,5300,absent
+count,sa,5mb,5000068,zzqxvnotpresent,15,16,3,0.000006,0,5300,absent
+count,sa,5mb,5000068,zzqxvnotpresent,15,16,4,0.000005,0,5300,absent
+count,sa,5mb,5000068,zzqxvnotpresent,15,16,5,0.000005,0,5300,absent
+count,find,5mb,5000068,zzqxvnotpresent,15,16,1,0.001674,0,5300,absent
+count,find,5mb,5000068,zzqxvnotpresent,15,16,2,0.001644,0,5300,absent
+count,find,5mb,5000068,zzqxvnotpresent,15,16,3,0.001629,0,5300,absent
+count,find,5mb,5000068,zzqxvnotpresent,15,16,4,0.001624,0,5300,absent
+count,find,5mb,5000068,zzqxvnotpresent,15,16,5,0.001620,0,5300,absent
+count,naive,5mb,5000068,zzqxvnotpresent,15,16,1,0.000218,0,5300,absent
+count,naive,5mb,5000068,zzqxvnotpresent,15,16,2,0.000202,0,5300,absent
+count,naive,5mb,5000068,zzqxvnotpresent,15,16,3,0.000198,0,5300,absent
+count,naive,5mb,5000068,zzqxvnotpresent,15,16,4,0.000196,0,5300,absent
+count,naive,5mb,5000068,zzqxvnotpresent,15,16,5,0.000197,0,5300,absent
+count,kmp,5mb,5000068,zzqxvnotpresent,15,16,1,0.224283,0,5300,absent
+count,kmp,5mb,5000068,zzqxvnotpresent,15,16,2,0.210048,0,5300,absent
+count,kmp,5mb,5000068,zzqxvnotpresent,15,16,3,0.212699,0,5300,absent
+count,kmp,5mb,5000068,zzqxvnotpresent,15,16,4,0.211820,0,5300,absent
+count,kmp,5mb,5000068,zzqxvnotpresent,15,16,5,0.209892,0,5300,absent
+count,fm,5mb,5000068,Failed password,15,16,1,0.000179,13705,5300,analyst
+count,fm,5mb,5000068,Failed password,15,16,2,0.000177,13705,5300,analyst
+count,fm,5mb,5000068,Failed password,15,16,3,0.000174,13705,5300,analyst
+count,fm,5mb,5000068,Failed password,15,16,4,0.000176,13705,5300,analyst
+count,fm,5mb,5000068,Failed password,15,16,5,0.000174,13705,5300,analyst
+count,sa,5mb,5000068,Failed password,15,16,1,0.000013,13705,5300,analyst
+count,sa,5mb,5000068,Failed password,15,16,2,0.000011,13705,5300,analyst
+count,sa,5mb,5000068,Failed password,15,16,3,0.000011,13705,5300,analyst
+count,sa,5mb,5000068,Failed password,15,16,4,0.000011,13705,5300,analyst
+count,sa,5mb,5000068,Failed password,15,16,5,0.000011,13705,5300,analyst
+count,find,5mb,5000068,Failed password,15,16,1,0.003444,13705,5300,analyst
+count,find,5mb,5000068,Failed password,15,16,2,0.003827,13705,5300,analyst
+count,find,5mb,5000068,Failed password,15,16,3,0.003935,13705,5300,analyst
+count,find,5mb,5000068,Failed password,15,16,4,0.003466,13705,5300,analyst
+count,find,5mb,5000068,Failed password,15,16,5,0.003481,13705,5300,analyst
+count,naive,5mb,5000068,Failed password,15,16,1,0.002765,13705,5300,analyst
+count,naive,5mb,5000068,Failed password,15,16,2,0.002714,13705,5300,analyst
+count,naive,5mb,5000068,Failed password,15,16,3,0.003552,13705,5300,analyst
+count,naive,5mb,5000068,Failed password,15,16,4,0.002781,13705,5300,analyst
+count,naive,5mb,5000068,Failed password,15,16,5,0.003062,13705,5300,analyst
+count,kmp,5mb,5000068,Failed password,15,16,1,0.233902,13705,5300,analyst
+count,kmp,5mb,5000068,Failed password,15,16,2,0.226176,13705,5300,analyst
+count,kmp,5mb,5000068,Failed password,15,16,3,0.228206,13705,5300,analyst
+count,kmp,5mb,5000068,Failed password,15,16,4,0.228497,13705,5300,analyst
+count,kmp,5mb,5000068,Failed password,15,16,5,0.234859,13705,5300,analyst
+count,fm,5mb,5000068,Invalid user,12,16,1,0.000144,1115,5300,analyst
+count,fm,5mb,5000068,Invalid user,12,16,2,0.000141,1115,5300,analyst
+count,fm,5mb,5000068,Invalid user,12,16,3,0.000138,1115,5300,analyst
+count,fm,5mb,5000068,Invalid user,12,16,4,0.000139,1115,5300,analyst
+count,fm,5mb,5000068,Invalid user,12,16,5,0.000143,1115,5300,analyst
+count,sa,5mb,5000068,Invalid user,12,16,1,0.000015,1115,5300,analyst
+count,sa,5mb,5000068,Invalid user,12,16,2,0.000013,1115,5300,analyst
+count,sa,5mb,5000068,Invalid user,12,16,3,0.000012,1115,5300,analyst
+count,sa,5mb,5000068,Invalid user,12,16,4,0.000012,1115,5300,analyst
+count,sa,5mb,5000068,Invalid user,12,16,5,0.000012,1115,5300,analyst
+count,find,5mb,5000068,Invalid user,12,16,1,0.002286,1115,5300,analyst
+count,find,5mb,5000068,Invalid user,12,16,2,0.002276,1115,5300,analyst
+count,find,5mb,5000068,Invalid user,12,16,3,0.002249,1115,5300,analyst
+count,find,5mb,5000068,Invalid user,12,16,4,0.002244,1115,5300,analyst
+count,find,5mb,5000068,Invalid user,12,16,5,0.002240,1115,5300,analyst
+count,naive,5mb,5000068,Invalid user,12,16,1,0.000441,1115,5300,analyst
+count,naive,5mb,5000068,Invalid user,12,16,2,0.000436,1115,5300,analyst
+count,naive,5mb,5000068,Invalid user,12,16,3,0.000420,1115,5300,analyst
+count,naive,5mb,5000068,Invalid user,12,16,4,0.000425,1115,5300,analyst
+count,naive,5mb,5000068,Invalid user,12,16,5,0.000406,1115,5300,analyst
+count,kmp,5mb,5000068,Invalid user,12,16,1,0.221263,1115,5300,analyst
+count,kmp,5mb,5000068,Invalid user,12,16,2,0.220917,1115,5300,analyst
+count,kmp,5mb,5000068,Invalid user,12,16,3,0.226558,1115,5300,analyst
+count,kmp,5mb,5000068,Invalid user,12,16,4,0.221411,1115,5300,analyst
+count,kmp,5mb,5000068,Invalid user,12,16,5,0.221695,1115,5300,analyst
+count,fm,5mb,5000068,authentication failure,22,16,1,0.000264,13646,5300,analyst
+count,fm,5mb,5000068,authentication failure,22,16,2,0.000262,13646,5300,analyst
+count,fm,5mb,5000068,authentication failure,22,16,3,0.000257,13646,5300,analyst
+count,fm,5mb,5000068,authentication failure,22,16,4,0.000268,13646,5300,analyst
+count,fm,5mb,5000068,authentication failure,22,16,5,0.000256,13646,5300,analyst
+count,sa,5mb,5000068,authentication failure,22,16,1,0.000013,13646,5300,analyst
+count,sa,5mb,5000068,authentication failure,22,16,2,0.000012,13646,5300,analyst
+count,sa,5mb,5000068,authentication failure,22,16,3,0.000012,13646,5300,analyst
+count,sa,5mb,5000068,authentication failure,22,16,4,0.000012,13646,5300,analyst
+count,sa,5mb,5000068,authentication failure,22,16,5,0.000012,13646,5300,analyst
+count,find,5mb,5000068,authentication failure,22,16,1,0.003265,13646,5300,analyst
+count,find,5mb,5000068,authentication failure,22,16,2,0.003214,13646,5300,analyst
+count,find,5mb,5000068,authentication failure,22,16,3,0.003178,13646,5300,analyst
+count,find,5mb,5000068,authentication failure,22,16,4,0.003189,13646,5300,analyst
+count,find,5mb,5000068,authentication failure,22,16,5,0.003184,13646,5300,analyst
+count,naive,5mb,5000068,authentication failure,22,16,1,0.032206,13646,5300,analyst
+count,naive,5mb,5000068,authentication failure,22,16,2,0.033325,13646,5300,analyst
+count,naive,5mb,5000068,authentication failure,22,16,3,0.034361,13646,5300,analyst
+count,naive,5mb,5000068,authentication failure,22,16,4,0.032779,13646,5300,analyst
+count,naive,5mb,5000068,authentication failure,22,16,5,0.031908,13646,5300,analyst
+count,kmp,5mb,5000068,authentication failure,22,16,1,0.238952,13646,5300,analyst
+count,kmp,5mb,5000068,authentication failure,22,16,2,0.243550,13646,5300,analyst
+count,kmp,5mb,5000068,authentication failure,22,16,3,0.242881,13646,5300,analyst
+count,kmp,5mb,5000068,authentication failure,22,16,4,0.242317,13646,5300,analyst
+count,kmp,5mb,5000068,authentication failure,22,16,5,0.245518,13646,5300,analyst
+count,fm,5mb,5000068,error,5,16,1,0.000059,101,5300,analyst
+count,fm,5mb,5000068,error,5,16,2,0.000059,101,5300,analyst
+count,fm,5mb,5000068,error,5,16,3,0.000058,101,5300,analyst
+count,fm,5mb,5000068,error,5,16,4,0.000056,101,5300,analyst
+count,fm,5mb,5000068,error,5,16,5,0.000056,101,5300,analyst
+count,sa,5mb,5000068,error,5,16,1,0.000013,101,5300,analyst
+count,sa,5mb,5000068,error,5,16,2,0.000012,101,5300,analyst
+count,sa,5mb,5000068,error,5,16,3,0.000012,101,5300,analyst
+count,sa,5mb,5000068,error,5,16,4,0.000012,101,5300,analyst
+count,sa,5mb,5000068,error,5,16,5,0.000011,101,5300,analyst
+count,find,5mb,5000068,error,5,16,1,0.000804,101,5300,analyst
+count,find,5mb,5000068,error,5,16,2,0.000784,101,5300,analyst
+count,find,5mb,5000068,error,5,16,3,0.000782,101,5300,analyst
+count,find,5mb,5000068,error,5,16,4,0.000772,101,5300,analyst
+count,find,5mb,5000068,error,5,16,5,0.000775,101,5300,analyst
+count,naive,5mb,5000068,error,5,16,1,0.044615,101,5300,analyst
+count,naive,5mb,5000068,error,5,16,2,0.044875,101,5300,analyst
+count,naive,5mb,5000068,error,5,16,3,0.044506,101,5300,analyst
+count,naive,5mb,5000068,error,5,16,4,0.044737,101,5300,analyst
+count,naive,5mb,5000068,error,5,16,5,0.045327,101,5300,analyst
+count,kmp,5mb,5000068,error,5,16,1,0.245928,101,5300,analyst
+count,kmp,5mb,5000068,error,5,16,2,0.246815,101,5300,analyst
+count,kmp,5mb,5000068,error,5,16,3,0.246160,101,5300,analyst
+count,kmp,5mb,5000068,error,5,16,4,0.241959,101,5300,analyst
+count,kmp,5mb,5000068,error,5,16,5,0.244226,101,5300,analyst
+count,fm,5mb,5000068,Accepted,8,16,1,0.000090,12,5300,analyst
+count,fm,5mb,5000068,Accepted,8,16,2,0.000138,12,5300,analyst
+count,fm,5mb,5000068,Accepted,8,16,3,0.000111,12,5300,analyst
+count,fm,5mb,5000068,Accepted,8,16,4,0.000148,12,5300,analyst
+count,fm,5mb,5000068,Accepted,8,16,5,0.000102,12,5300,analyst
+count,sa,5mb,5000068,Accepted,8,16,1,0.000014,12,5300,analyst
+count,sa,5mb,5000068,Accepted,8,16,2,0.000013,12,5300,analyst
+count,sa,5mb,5000068,Accepted,8,16,3,0.000012,12,5300,analyst
+count,sa,5mb,5000068,Accepted,8,16,4,0.000012,12,5300,analyst
+count,sa,5mb,5000068,Accepted,8,16,5,0.000012,12,5300,analyst
+count,find,5mb,5000068,Accepted,8,16,1,0.002396,12,5300,analyst
+count,find,5mb,5000068,Accepted,8,16,2,0.002431,12,5300,analyst
+count,find,5mb,5000068,Accepted,8,16,3,0.002386,12,5300,analyst
+count,find,5mb,5000068,Accepted,8,16,4,0.002380,12,5300,analyst
+count,find,5mb,5000068,Accepted,8,16,5,0.002381,12,5300,analyst
+count,naive,5mb,5000068,Accepted,8,16,1,0.000421,12,5300,analyst
+count,naive,5mb,5000068,Accepted,8,16,2,0.000304,12,5300,analyst
+count,naive,5mb,5000068,Accepted,8,16,3,0.000216,12,5300,analyst
+count,naive,5mb,5000068,Accepted,8,16,4,0.000213,12,5300,analyst
+count,naive,5mb,5000068,Accepted,8,16,5,0.000224,12,5300,analyst
+count,kmp,5mb,5000068,Accepted,8,16,1,0.218680,12,5300,analyst
+count,kmp,5mb,5000068,Accepted,8,16,2,0.217366,12,5300,analyst
+count,kmp,5mb,5000068,Accepted,8,16,3,0.223128,12,5300,analyst
+count,kmp,5mb,5000068,Accepted,8,16,4,0.224736,12,5300,analyst
+count,kmp,5mb,5000068,Accepted,8,16,5,0.220018,12,5300,analyst
+count,fm,5mb,5000068,173.234.31.186,14,16,1,0.000164,10,5300,ip
+count,fm,5mb,5000068,173.234.31.186,14,16,2,0.000163,10,5300,ip
+count,fm,5mb,5000068,173.234.31.186,14,16,3,0.000162,10,5300,ip
+count,fm,5mb,5000068,173.234.31.186,14,16,4,0.000160,10,5300,ip
+count,fm,5mb,5000068,173.234.31.186,14,16,5,0.000170,10,5300,ip
+count,sa,5mb,5000068,173.234.31.186,14,16,1,0.000013,10,5300,ip
+count,sa,5mb,5000068,173.234.31.186,14,16,2,0.000012,10,5300,ip
+count,sa,5mb,5000068,173.234.31.186,14,16,3,0.000012,10,5300,ip
+count,sa,5mb,5000068,173.234.31.186,14,16,4,0.000011,10,5300,ip
+count,sa,5mb,5000068,173.234.31.186,14,16,5,0.000011,10,5300,ip
+count,find,5mb,5000068,173.234.31.186,14,16,1,0.002081,10,5300,ip
+count,find,5mb,5000068,173.234.31.186,14,16,2,0.001590,10,5300,ip
+count,find,5mb,5000068,173.234.31.186,14,16,3,0.001573,10,5300,ip
+count,find,5mb,5000068,173.234.31.186,14,16,4,0.001547,10,5300,ip
+count,find,5mb,5000068,173.234.31.186,14,16,5,0.001540,10,5300,ip
+count,naive,5mb,5000068,173.234.31.186,14,16,1,0.048885,10,5300,ip
+count,naive,5mb,5000068,173.234.31.186,14,16,2,0.050152,10,5300,ip
+count,naive,5mb,5000068,173.234.31.186,14,16,3,0.050428,10,5300,ip
+count,naive,5mb,5000068,173.234.31.186,14,16,4,0.053453,10,5300,ip
+count,naive,5mb,5000068,173.234.31.186,14,16,5,0.050102,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.186,14,16,1,0.238494,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.186,14,16,2,0.241200,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.186,14,16,3,0.243837,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.186,14,16,4,0.250021,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.186,14,16,5,0.238145,10,5300,ip
+count,fm,5mb,5000068,173.234.31.,11,16,1,0.000263,10,5300,ip
+count,fm,5mb,5000068,173.234.31.,11,16,2,0.000256,10,5300,ip
+count,fm,5mb,5000068,173.234.31.,11,16,3,0.000133,10,5300,ip
+count,fm,5mb,5000068,173.234.31.,11,16,4,0.000125,10,5300,ip
+count,fm,5mb,5000068,173.234.31.,11,16,5,0.000124,10,5300,ip
+count,sa,5mb,5000068,173.234.31.,11,16,1,0.000014,10,5300,ip
+count,sa,5mb,5000068,173.234.31.,11,16,2,0.000011,10,5300,ip
+count,sa,5mb,5000068,173.234.31.,11,16,3,0.000011,10,5300,ip
+count,sa,5mb,5000068,173.234.31.,11,16,4,0.000011,10,5300,ip
+count,sa,5mb,5000068,173.234.31.,11,16,5,0.000011,10,5300,ip
+count,find,5mb,5000068,173.234.31.,11,16,1,0.002147,10,5300,ip
+count,find,5mb,5000068,173.234.31.,11,16,2,0.002128,10,5300,ip
+count,find,5mb,5000068,173.234.31.,11,16,3,0.002122,10,5300,ip
+count,find,5mb,5000068,173.234.31.,11,16,4,0.002106,10,5300,ip
+count,find,5mb,5000068,173.234.31.,11,16,5,0.002103,10,5300,ip
+count,naive,5mb,5000068,173.234.31.,11,16,1,0.054842,10,5300,ip
+count,naive,5mb,5000068,173.234.31.,11,16,2,0.049877,10,5300,ip
+count,naive,5mb,5000068,173.234.31.,11,16,3,0.049881,10,5300,ip
+count,naive,5mb,5000068,173.234.31.,11,16,4,0.051095,10,5300,ip
+count,naive,5mb,5000068,173.234.31.,11,16,5,0.050018,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.,11,16,1,0.239096,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.,11,16,2,0.239115,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.,11,16,3,0.243198,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.,11,16,4,0.241483,10,5300,ip
+count,kmp,5mb,5000068,173.234.31.,11,16,5,0.241582,10,5300,ip
+count,fm,5mb,5000068, Lab,4,16,1,0.000041,44787,5300,random
+count,fm,5mb,5000068, Lab,4,16,2,0.000039,44787,5300,random
+count,fm,5mb,5000068, Lab,4,16,3,0.000039,44787,5300,random
+count,fm,5mb,5000068, Lab,4,16,4,0.000038,44787,5300,random
+count,fm,5mb,5000068, Lab,4,16,5,0.000037,44787,5300,random
+count,sa,5mb,5000068, Lab,4,16,1,0.000014,44787,5300,random
+count,sa,5mb,5000068, Lab,4,16,2,0.000012,44787,5300,random
+count,sa,5mb,5000068, Lab,4,16,3,0.000012,44787,5300,random
+count,sa,5mb,5000068, Lab,4,16,4,0.000011,44787,5300,random
+count,sa,5mb,5000068, Lab,4,16,5,0.000011,44787,5300,random
+count,find,5mb,5000068, Lab,4,16,1,0.004976,44787,5300,random
+count,find,5mb,5000068, Lab,4,16,2,0.004996,44787,5300,random
+count,find,5mb,5000068, Lab,4,16,3,0.005014,44787,5300,random
+count,find,5mb,5000068, Lab,4,16,4,0.005005,44787,5300,random
+count,find,5mb,5000068, Lab,4,16,5,0.005054,44787,5300,random
+count,naive,5mb,5000068, Lab,4,16,1,0.119318,44787,5300,random
+count,naive,5mb,5000068, Lab,4,16,2,0.103655,44787,5300,random
+count,naive,5mb,5000068, Lab,4,16,3,0.101773,44787,5300,random
+count,naive,5mb,5000068, Lab,4,16,4,0.105180,44787,5300,random
+count,naive,5mb,5000068, Lab,4,16,5,0.102588,44787,5300,random
+count,kmp,5mb,5000068, Lab,4,16,1,0.253884,44787,5300,random
+count,kmp,5mb,5000068, Lab,4,16,2,0.256402,44787,5300,random
+count,kmp,5mb,5000068, Lab,4,16,3,0.261944,44787,5300,random
+count,kmp,5mb,5000068, Lab,4,16,4,0.256061,44787,5300,random
+count,kmp,5mb,5000068, Lab,4,16,5,0.253383,44787,5300,random
+count,fm,5mb,5000068,0 16:26:,8,16,1,0.000088,88,5300,random
+count,fm,5mb,5000068,0 16:26:,8,16,2,0.000087,88,5300,random
+count,fm,5mb,5000068,0 16:26:,8,16,3,0.000096,88,5300,random
+count,fm,5mb,5000068,0 16:26:,8,16,4,0.000098,88,5300,random
+count,fm,5mb,5000068,0 16:26:,8,16,5,0.000085,88,5300,random
+count,sa,5mb,5000068,0 16:26:,8,16,1,0.000013,88,5300,random
+count,sa,5mb,5000068,0 16:26:,8,16,2,0.000012,88,5300,random
+count,sa,5mb,5000068,0 16:26:,8,16,3,0.000011,88,5300,random
+count,sa,5mb,5000068,0 16:26:,8,16,4,0.000012,88,5300,random
+count,sa,5mb,5000068,0 16:26:,8,16,5,0.000011,88,5300,random
+count,find,5mb,5000068,0 16:26:,8,16,1,0.002624,88,5300,random
+count,find,5mb,5000068,0 16:26:,8,16,2,0.002623,88,5300,random
+count,find,5mb,5000068,0 16:26:,8,16,3,0.002594,88,5300,random
+count,find,5mb,5000068,0 16:26:,8,16,4,0.002582,88,5300,random
+count,find,5mb,5000068,0 16:26:,8,16,5,0.002674,88,5300,random
+count,naive,5mb,5000068,0 16:26:,8,16,1,0.029255,88,5300,random
+count,naive,5mb,5000068,0 16:26:,8,16,2,0.029895,88,5300,random
+count,naive,5mb,5000068,0 16:26:,8,16,3,0.029280,88,5300,random
+count,naive,5mb,5000068,0 16:26:,8,16,4,0.029389,88,5300,random
+count,naive,5mb,5000068,0 16:26:,8,16,5,0.032231,88,5300,random
+count,kmp,5mb,5000068,0 16:26:,8,16,1,0.231023,88,5300,random
+count,kmp,5mb,5000068,0 16:26:,8,16,2,0.234285,88,5300,random
+count,kmp,5mb,5000068,0 16:26:,8,16,3,0.229659,88,5300,random
+count,kmp,5mb,5000068,0 16:26:,8,16,4,0.237881,88,5300,random
+count,kmp,5mb,5000068,0 16:26:,8,16,5,0.233174,88,5300,random
+count,fm,5mb,5000068,m 183.62.140.253,16,16,1,0.000182,22101,5300,random
+count,fm,5mb,5000068,m 183.62.140.253,16,16,2,0.000178,22101,5300,random
+count,fm,5mb,5000068,m 183.62.140.253,16,16,3,0.000177,22101,5300,random
+count,fm,5mb,5000068,m 183.62.140.253,16,16,4,0.000176,22101,5300,random
+count,fm,5mb,5000068,m 183.62.140.253,16,16,5,0.000179,22101,5300,random
+count,sa,5mb,5000068,m 183.62.140.253,16,16,1,0.000012,22101,5300,random
+count,sa,5mb,5000068,m 183.62.140.253,16,16,2,0.000011,22101,5300,random
+count,sa,5mb,5000068,m 183.62.140.253,16,16,3,0.000010,22101,5300,random
+count,sa,5mb,5000068,m 183.62.140.253,16,16,4,0.000011,22101,5300,random
+count,sa,5mb,5000068,m 183.62.140.253,16,16,5,0.000011,22101,5300,random
+count,find,5mb,5000068,m 183.62.140.253,16,16,1,0.004654,22101,5300,random
+count,find,5mb,5000068,m 183.62.140.253,16,16,2,0.004606,22101,5300,random
+count,find,5mb,5000068,m 183.62.140.253,16,16,3,0.004611,22101,5300,random
+count,find,5mb,5000068,m 183.62.140.253,16,16,4,0.004619,22101,5300,random
+count,find,5mb,5000068,m 183.62.140.253,16,16,5,0.004606,22101,5300,random
+count,naive,5mb,5000068,m 183.62.140.253,16,16,1,0.011254,22101,5300,random
+count,naive,5mb,5000068,m 183.62.140.253,16,16,2,0.011189,22101,5300,random
+count,naive,5mb,5000068,m 183.62.140.253,16,16,3,0.011655,22101,5300,random
+count,naive,5mb,5000068,m 183.62.140.253,16,16,4,0.011855,22101,5300,random
+count,naive,5mb,5000068,m 183.62.140.253,16,16,5,0.011572,22101,5300,random
+count,kmp,5mb,5000068,m 183.62.140.253,16,16,1,0.240267,22101,5300,random
+count,kmp,5mb,5000068,m 183.62.140.253,16,16,2,0.234755,22101,5300,random
+count,kmp,5mb,5000068,m 183.62.140.253,16,16,3,0.233672,22101,5300,random
+count,kmp,5mb,5000068,m 183.62.140.253,16,16,4,0.237316,22101,5300,random
+count,kmp,5mb,5000068,m 183.62.140.253,16,16,5,0.236369,22101,5300,random
+count,fm,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,1,0.000381,1,5300,random
+count,fm,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,2,0.000368,1,5300,random
+count,fm,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,3,0.000368,1,5300,random
+count,fm,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,4,0.000366,1,5300,random
+count,fm,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,5,0.000367,1,5300,random
+count,sa,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,1,0.000014,1,5300,random
+count,sa,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,2,0.000012,1,5300,random
+count,sa,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,3,0.000011,1,5300,random
+count,sa,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,4,0.000011,1,5300,random
+count,sa,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,5,0.000011,1,5300,random
+count,find,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,1,0.000906,1,5300,random
+count,find,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,2,0.000895,1,5300,random
+count,find,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,3,0.000899,1,5300,random
+count,find,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,4,0.000895,1,5300,random
+count,find,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,5,0.000894,1,5300,random
+count,naive,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,1,0.032053,1,5300,random
+count,naive,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,2,0.029602,1,5300,random
+count,naive,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,3,0.029989,1,5300,random
+count,naive,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,4,0.029107,1,5300,random
+count,naive,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,5,0.031578,1,5300,random
+count,kmp,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,1,0.222714,1,5300,random
+count,kmp,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,2,0.228169,1,5300,random
+count,kmp,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,3,0.226901,1,5300,random
+count,kmp,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,4,0.225200,1,5300,random
+count,kmp,5mb,5000068,031]: pam_unix(sshd:auth): check,32,16,5,0.224286,1,5300,random
+count,fm,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,1,0.000722,1,5300,random
+count,fm,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,2,0.000729,1,5300,random
+count,fm,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,3,0.000718,1,5300,random
+count,fm,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,4,0.000722,1,5300,random
+count,fm,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,5,0.000718,1,5300,random
+count,sa,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,1,0.000014,1,5300,random
+count,sa,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,2,0.000013,1,5300,random
+count,sa,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,3,0.000013,1,5300,random
+count,sa,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,4,0.000012,1,5300,random
+count,sa,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,5,0.000013,1,5300,random
+count,find,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,1,0.000679,1,5300,random
+count,find,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,2,0.000661,1,5300,random
+count,find,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,3,0.000657,1,5300,random
+count,find,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,4,0.000647,1,5300,random
+count,find,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,5,0.000644,1,5300,random
+count,naive,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,1,0.031053,1,5300,random
+count,naive,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,2,0.030015,1,5300,random
+count,naive,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,3,0.030547,1,5300,random
+count,naive,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,4,0.030815,1,5300,random
+count,naive,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,5,0.033848,1,5300,random
+count,kmp,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,1,0.246940,1,5300,random
+count,kmp,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,2,0.242857,1,5300,random
+count,kmp,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,3,0.246381,1,5300,random
+count,kmp,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,4,0.244244,1,5300,random
+count,kmp,5mb,5000068,"2.140.253: 11: Bye Bye [preauth]
+Dec 10 13:35:26 LabSZ sshd[3766",64,16,5,0.241236,1,5300,random
+sa_build,doubling,10mb,10000051,,0,,1,15.735099,0,5300,
+sa_build,doubling,10mb,10000051,,0,,2,16.712557,0,5300,
+sa_build,doubling,10mb,10000051,,0,,3,14.305331,0,5300,
+sa_build,doubling,10mb,10000051,,0,,4,13.994231,0,5300,
+sa_build,doubling,10mb,10000051,,0,,5,15.825295,0,5300,
+sa_build,radix,10mb,10000051,,0,,1,43.526053,0,5300,
+sa_build,radix,10mb,10000051,,0,,2,46.629374,0,5300,
+sa_build,radix,10mb,10000051,,0,,3,46.519876,0,5300,
+sa_build,radix,10mb,10000051,,0,,4,46.280015,0,5300,
+sa_build,radix,10mb,10000051,,0,,5,45.766896,0,5300,
+sa_build,dc3,10mb,10000051,,0,,1,63.366434,0,5300,
+sa_build,dc3,10mb,10000051,,0,,2,64.818498,0,5300,
+sa_build,dc3,10mb,10000051,,0,,3,75.914645,0,5300,
+sa_build,dc3,10mb,10000051,,0,,4,71.298687,0,5300,
+sa_build,dc3,10mb,10000051,,0,,5,68.270843,0,5300,
+fm_build,suffix_array,10mb,10000051,,0,16,1,15.278202,0,5300,
+fm_build,suffix_array,10mb,10000051,,0,16,2,18.235727,0,5300,
+fm_build,suffix_array,10mb,10000051,,0,16,3,15.890219,0,5300,
+fm_build,suffix_array,10mb,10000051,,0,16,4,15.576205,0,5300,
+fm_build,suffix_array,10mb,10000051,,0,16,5,13.929665,0,5300,
+fm_build,bwt,10mb,10000051,,0,16,1,0.094077,0,5300,
+fm_build,bwt,10mb,10000051,,0,16,2,0.087957,0,5300,
+fm_build,bwt,10mb,10000051,,0,16,3,0.084108,0,5300,
+fm_build,bwt,10mb,10000051,,0,16,4,0.095521,0,5300,
+fm_build,bwt,10mb,10000051,,0,16,5,0.083075,0,5300,
+fm_build,wavelet,10mb,10000051,,0,16,1,0.527366,0,5300,
+fm_build,wavelet,10mb,10000051,,0,16,2,0.506398,0,5300,
+fm_build,wavelet,10mb,10000051,,0,16,3,0.519487,0,5300,
+fm_build,wavelet,10mb,10000051,,0,16,4,0.568706,0,5300,
+fm_build,wavelet,10mb,10000051,,0,16,5,0.439119,0,5300,
+fm_build,samples,10mb,10000051,,0,16,1,0.994059,0,5300,
+fm_build,samples,10mb,10000051,,0,16,2,0.912893,0,5300,
+fm_build,samples,10mb,10000051,,0,16,3,0.914820,0,5300,
+fm_build,samples,10mb,10000051,,0,16,4,0.758872,0,5300,
+fm_build,samples,10mb,10000051,,0,16,5,0.768770,0,5300,
+fm_build,total,10mb,10000051,,0,16,1,16.926454,0,5300,
+fm_build,total,10mb,10000051,,0,16,2,19.775945,0,5300,
+fm_build,total,10mb,10000051,,0,16,3,17.442423,0,5300,
+fm_build,total,10mb,10000051,,0,16,4,17.029233,0,5300,
+fm_build,total,10mb,10000051,,0,16,5,15.247901,0,5300,
+count,fm,10mb,10000051,zzqxvnotpresent,15,16,1,0.000036,0,5300,absent
+count,fm,10mb,10000051,zzqxvnotpresent,15,16,2,0.000035,0,5300,absent
+count,fm,10mb,10000051,zzqxvnotpresent,15,16,3,0.000040,0,5300,absent
+count,fm,10mb,10000051,zzqxvnotpresent,15,16,4,0.000035,0,5300,absent
+count,fm,10mb,10000051,zzqxvnotpresent,15,16,5,0.000035,0,5300,absent
+count,sa,10mb,10000051,zzqxvnotpresent,15,16,1,0.000013,0,5300,absent
+count,sa,10mb,10000051,zzqxvnotpresent,15,16,2,0.000012,0,5300,absent
+count,sa,10mb,10000051,zzqxvnotpresent,15,16,3,0.000011,0,5300,absent
+count,sa,10mb,10000051,zzqxvnotpresent,15,16,4,0.000011,0,5300,absent
+count,sa,10mb,10000051,zzqxvnotpresent,15,16,5,0.000011,0,5300,absent
+count,find,10mb,10000051,zzqxvnotpresent,15,16,1,0.002465,0,5300,absent
+count,find,10mb,10000051,zzqxvnotpresent,15,16,2,0.003229,0,5300,absent
+count,find,10mb,10000051,zzqxvnotpresent,15,16,3,0.002477,0,5300,absent
+count,find,10mb,10000051,zzqxvnotpresent,15,16,4,0.002457,0,5300,absent
+count,find,10mb,10000051,zzqxvnotpresent,15,16,5,0.002450,0,5300,absent
+count,fm,10mb,10000051,Failed password,15,16,1,0.000129,28577,5300,analyst
+count,fm,10mb,10000051,Failed password,15,16,2,0.000127,28577,5300,analyst
+count,fm,10mb,10000051,Failed password,15,16,3,0.000126,28577,5300,analyst
+count,fm,10mb,10000051,Failed password,15,16,4,0.000126,28577,5300,analyst
+count,fm,10mb,10000051,Failed password,15,16,5,0.000136,28577,5300,analyst
+count,sa,10mb,10000051,Failed password,15,16,1,0.000009,28577,5300,analyst
+count,sa,10mb,10000051,Failed password,15,16,2,0.000008,28577,5300,analyst
+count,sa,10mb,10000051,Failed password,15,16,3,0.000008,28577,5300,analyst
+count,sa,10mb,10000051,Failed password,15,16,4,0.000008,28577,5300,analyst
+count,sa,10mb,10000051,Failed password,15,16,5,0.000008,28577,5300,analyst
+count,find,10mb,10000051,Failed password,15,16,1,0.005280,28577,5300,analyst
+count,find,10mb,10000051,Failed password,15,16,2,0.005513,28577,5300,analyst
+count,find,10mb,10000051,Failed password,15,16,3,0.006170,28577,5300,analyst
+count,find,10mb,10000051,Failed password,15,16,4,0.005335,28577,5300,analyst
+count,find,10mb,10000051,Failed password,15,16,5,0.005634,28577,5300,analyst
+count,fm,10mb,10000051,Invalid user,12,16,1,0.000102,1727,5300,analyst
+count,fm,10mb,10000051,Invalid user,12,16,2,0.000101,1727,5300,analyst
+count,fm,10mb,10000051,Invalid user,12,16,3,0.000099,1727,5300,analyst
+count,fm,10mb,10000051,Invalid user,12,16,4,0.000099,1727,5300,analyst
+count,fm,10mb,10000051,Invalid user,12,16,5,0.000098,1727,5300,analyst
+count,sa,10mb,10000051,Invalid user,12,16,1,0.000011,1727,5300,analyst
+count,sa,10mb,10000051,Invalid user,12,16,2,0.000010,1727,5300,analyst
+count,sa,10mb,10000051,Invalid user,12,16,3,0.000010,1727,5300,analyst
+count,sa,10mb,10000051,Invalid user,12,16,4,0.000009,1727,5300,analyst
+count,sa,10mb,10000051,Invalid user,12,16,5,0.000009,1727,5300,analyst
+count,find,10mb,10000051,Invalid user,12,16,1,0.003230,1727,5300,analyst
+count,find,10mb,10000051,Invalid user,12,16,2,0.003233,1727,5300,analyst
+count,find,10mb,10000051,Invalid user,12,16,3,0.004437,1727,5300,analyst
+count,find,10mb,10000051,Invalid user,12,16,4,0.004305,1727,5300,analyst
+count,find,10mb,10000051,Invalid user,12,16,5,0.003211,1727,5300,analyst
+count,fm,10mb,10000051,authentication failure,22,16,1,0.000191,28329,5300,analyst
+count,fm,10mb,10000051,authentication failure,22,16,2,0.000193,28329,5300,analyst
+count,fm,10mb,10000051,authentication failure,22,16,3,0.000187,28329,5300,analyst
+count,fm,10mb,10000051,authentication failure,22,16,4,0.000186,28329,5300,analyst
+count,fm,10mb,10000051,authentication failure,22,16,5,0.000193,28329,5300,analyst
+count,sa,10mb,10000051,authentication failure,22,16,1,0.000015,28329,5300,analyst
+count,sa,10mb,10000051,authentication failure,22,16,2,0.000009,28329,5300,analyst
+count,sa,10mb,10000051,authentication failure,22,16,3,0.000009,28329,5300,analyst
+count,sa,10mb,10000051,authentication failure,22,16,4,0.000009,28329,5300,analyst
+count,sa,10mb,10000051,authentication failure,22,16,5,0.000009,28329,5300,analyst
+count,find,10mb,10000051,authentication failure,22,16,1,0.004813,28329,5300,analyst
+count,find,10mb,10000051,authentication failure,22,16,2,0.008158,28329,5300,analyst
+count,find,10mb,10000051,authentication failure,22,16,3,0.007530,28329,5300,analyst
+count,find,10mb,10000051,authentication failure,22,16,4,0.005047,28329,5300,analyst
+count,find,10mb,10000051,authentication failure,22,16,5,0.005309,28329,5300,analyst
+count,fm,10mb,10000051,error,5,16,1,0.000043,140,5300,analyst
+count,fm,10mb,10000051,error,5,16,2,0.000042,140,5300,analyst
+count,fm,10mb,10000051,error,5,16,3,0.000043,140,5300,analyst
+count,fm,10mb,10000051,error,5,16,4,0.000042,140,5300,analyst
+count,fm,10mb,10000051,error,5,16,5,0.000041,140,5300,analyst
+count,sa,10mb,10000051,error,5,16,1,0.000010,140,5300,analyst
+count,sa,10mb,10000051,error,5,16,2,0.000009,140,5300,analyst
+count,sa,10mb,10000051,error,5,16,3,0.000008,140,5300,analyst
+count,sa,10mb,10000051,error,5,16,4,0.000008,140,5300,analyst
+count,sa,10mb,10000051,error,5,16,5,0.000008,140,5300,analyst
+count,find,10mb,10000051,error,5,16,1,0.001343,140,5300,analyst
+count,find,10mb,10000051,error,5,16,2,0.001225,140,5300,analyst
+count,find,10mb,10000051,error,5,16,3,0.001202,140,5300,analyst
+count,find,10mb,10000051,error,5,16,4,0.001293,140,5300,analyst
+count,find,10mb,10000051,error,5,16,5,0.001215,140,5300,analyst
+count,fm,10mb,10000051,Accepted,8,16,1,0.000065,13,5300,analyst
+count,fm,10mb,10000051,Accepted,8,16,2,0.000063,13,5300,analyst
+count,fm,10mb,10000051,Accepted,8,16,3,0.000063,13,5300,analyst
+count,fm,10mb,10000051,Accepted,8,16,4,0.000063,13,5300,analyst
+count,fm,10mb,10000051,Accepted,8,16,5,0.000062,13,5300,analyst
+count,sa,10mb,10000051,Accepted,8,16,1,0.000010,13,5300,analyst
+count,sa,10mb,10000051,Accepted,8,16,2,0.000009,13,5300,analyst
+count,sa,10mb,10000051,Accepted,8,16,3,0.000009,13,5300,analyst
+count,sa,10mb,10000051,Accepted,8,16,4,0.000015,13,5300,analyst
+count,sa,10mb,10000051,Accepted,8,16,5,0.000009,13,5300,analyst
+count,find,10mb,10000051,Accepted,8,16,1,0.003526,13,5300,analyst
+count,find,10mb,10000051,Accepted,8,16,2,0.003512,13,5300,analyst
+count,find,10mb,10000051,Accepted,8,16,3,0.003511,13,5300,analyst
+count,find,10mb,10000051,Accepted,8,16,4,0.004122,13,5300,analyst
+count,find,10mb,10000051,Accepted,8,16,5,0.003536,13,5300,analyst
+count,fm,10mb,10000051,173.234.31.186,14,16,1,0.000126,10,5300,ip
+count,fm,10mb,10000051,173.234.31.186,14,16,2,0.000123,10,5300,ip
+count,fm,10mb,10000051,173.234.31.186,14,16,3,0.000114,10,5300,ip
+count,fm,10mb,10000051,173.234.31.186,14,16,4,0.000114,10,5300,ip
+count,fm,10mb,10000051,173.234.31.186,14,16,5,0.000118,10,5300,ip
+count,sa,10mb,10000051,173.234.31.186,14,16,1,0.000016,10,5300,ip
+count,sa,10mb,10000051,173.234.31.186,14,16,2,0.000010,10,5300,ip
+count,sa,10mb,10000051,173.234.31.186,14,16,3,0.000009,10,5300,ip
+count,sa,10mb,10000051,173.234.31.186,14,16,4,0.000010,10,5300,ip
+count,sa,10mb,10000051,173.234.31.186,14,16,5,0.000010,10,5300,ip
+count,find,10mb,10000051,173.234.31.186,14,16,1,0.002394,10,5300,ip
+count,find,10mb,10000051,173.234.31.186,14,16,2,0.002725,10,5300,ip
+count,find,10mb,10000051,173.234.31.186,14,16,3,0.002379,10,5300,ip
+count,find,10mb,10000051,173.234.31.186,14,16,4,0.002833,10,5300,ip
+count,find,10mb,10000051,173.234.31.186,14,16,5,0.002382,10,5300,ip
+count,fm,10mb,10000051,173.234.31.,11,16,1,0.000099,10,5300,ip
+count,fm,10mb,10000051,173.234.31.,11,16,2,0.000091,10,5300,ip
+count,fm,10mb,10000051,173.234.31.,11,16,3,0.000090,10,5300,ip
+count,fm,10mb,10000051,173.234.31.,11,16,4,0.000096,10,5300,ip
+count,fm,10mb,10000051,173.234.31.,11,16,5,0.000090,10,5300,ip
+count,sa,10mb,10000051,173.234.31.,11,16,1,0.000010,10,5300,ip
+count,sa,10mb,10000051,173.234.31.,11,16,2,0.000009,10,5300,ip
+count,sa,10mb,10000051,173.234.31.,11,16,3,0.000009,10,5300,ip
+count,sa,10mb,10000051,173.234.31.,11,16,4,0.000009,10,5300,ip
+count,sa,10mb,10000051,173.234.31.,11,16,5,0.000008,10,5300,ip
+count,find,10mb,10000051,173.234.31.,11,16,1,0.003237,10,5300,ip
+count,find,10mb,10000051,173.234.31.,11,16,2,0.003236,10,5300,ip
+count,find,10mb,10000051,173.234.31.,11,16,3,0.004007,10,5300,ip
+count,find,10mb,10000051,173.234.31.,11,16,4,0.003098,10,5300,ip
+count,find,10mb,10000051,173.234.31.,11,16,5,0.003158,10,5300,ip
+count,fm,10mb,10000051,]: p,4,16,1,0.000032,30287,5300,random
+count,fm,10mb,10000051,]: p,4,16,2,0.000030,30287,5300,random
+count,fm,10mb,10000051,]: p,4,16,3,0.000030,30287,5300,random
+count,fm,10mb,10000051,]: p,4,16,4,0.000030,30287,5300,random
+count,fm,10mb,10000051,]: p,4,16,5,0.000031,30287,5300,random
+count,sa,10mb,10000051,]: p,4,16,1,0.000010,30287,5300,random
+count,sa,10mb,10000051,]: p,4,16,2,0.000010,30287,5300,random
+count,sa,10mb,10000051,]: p,4,16,3,0.000010,30287,5300,random
+count,sa,10mb,10000051,]: p,4,16,4,0.000009,30287,5300,random
+count,sa,10mb,10000051,]: p,4,16,5,0.000009,30287,5300,random
+count,find,10mb,10000051,]: p,4,16,1,0.003837,30287,5300,random
+count,find,10mb,10000051,]: p,4,16,2,0.003880,30287,5300,random
+count,find,10mb,10000051,]: p,4,16,3,0.003903,30287,5300,random
+count,find,10mb,10000051,]: p,4,16,4,0.003987,30287,5300,random
+count,find,10mb,10000051,]: p,4,16,5,0.003885,30287,5300,random
+count,fm,10mb,10000051,uid=0 eu,8,16,1,0.000068,28221,5300,random
+count,fm,10mb,10000051,uid=0 eu,8,16,2,0.000066,28221,5300,random
+count,fm,10mb,10000051,uid=0 eu,8,16,3,0.000066,28221,5300,random
+count,fm,10mb,10000051,uid=0 eu,8,16,4,0.000066,28221,5300,random
+count,fm,10mb,10000051,uid=0 eu,8,16,5,0.000067,28221,5300,random
+count,sa,10mb,10000051,uid=0 eu,8,16,1,0.000009,28221,5300,random
+count,sa,10mb,10000051,uid=0 eu,8,16,2,0.000008,28221,5300,random
+count,sa,10mb,10000051,uid=0 eu,8,16,3,0.000008,28221,5300,random
+count,sa,10mb,10000051,uid=0 eu,8,16,4,0.000008,28221,5300,random
+count,sa,10mb,10000051,uid=0 eu,8,16,5,0.000008,28221,5300,random
+count,find,10mb,10000051,uid=0 eu,8,16,1,0.006311,28221,5300,random
+count,find,10mb,10000051,uid=0 eu,8,16,2,0.006229,28221,5300,random
+count,find,10mb,10000051,uid=0 eu,8,16,3,0.006456,28221,5300,random
+count,find,10mb,10000051,uid=0 eu,8,16,4,0.006120,28221,5300,random
+count,find,10mb,10000051,uid=0 eu,8,16,5,0.006273,28221,5300,random
+count,fm,10mb,10000051,rhost=60.2.12.12,16,16,1,0.000134,113,5300,random
+count,fm,10mb,10000051,rhost=60.2.12.12,16,16,2,0.000137,113,5300,random
+count,fm,10mb,10000051,rhost=60.2.12.12,16,16,3,0.000132,113,5300,random
+count,fm,10mb,10000051,rhost=60.2.12.12,16,16,4,0.000131,113,5300,random
+count,fm,10mb,10000051,rhost=60.2.12.12,16,16,5,0.000132,113,5300,random
+count,sa,10mb,10000051,rhost=60.2.12.12,16,16,1,0.000010,113,5300,random
+count,sa,10mb,10000051,rhost=60.2.12.12,16,16,2,0.000009,113,5300,random
+count,sa,10mb,10000051,rhost=60.2.12.12,16,16,3,0.000009,113,5300,random
+count,sa,10mb,10000051,rhost=60.2.12.12,16,16,4,0.000009,113,5300,random
+count,sa,10mb,10000051,rhost=60.2.12.12,16,16,5,0.000009,113,5300,random
+count,find,10mb,10000051,rhost=60.2.12.12,16,16,1,0.002099,113,5300,random
+count,find,10mb,10000051,rhost=60.2.12.12,16,16,2,0.002187,113,5300,random
+count,find,10mb,10000051,rhost=60.2.12.12,16,16,3,0.002110,113,5300,random
+count,find,10mb,10000051,rhost=60.2.12.12,16,16,4,0.002075,113,5300,random
+count,find,10mb,10000051,rhost=60.2.12.12,16,16,5,0.002067,113,5300,random
+count,fm,10mb,10000051,ssword for root from 183.62.140.,32,16,1,0.000279,10409,5300,random
+count,fm,10mb,10000051,ssword for root from 183.62.140.,32,16,2,0.000275,10409,5300,random
+count,fm,10mb,10000051,ssword for root from 183.62.140.,32,16,3,0.000268,10409,5300,random
+count,fm,10mb,10000051,ssword for root from 183.62.140.,32,16,4,0.000268,10409,5300,random
+count,fm,10mb,10000051,ssword for root from 183.62.140.,32,16,5,0.000272,10409,5300,random
+count,sa,10mb,10000051,ssword for root from 183.62.140.,32,16,1,0.000010,10409,5300,random
+count,sa,10mb,10000051,ssword for root from 183.62.140.,32,16,2,0.000011,10409,5300,random
+count,sa,10mb,10000051,ssword for root from 183.62.140.,32,16,3,0.000009,10409,5300,random
+count,sa,10mb,10000051,ssword for root from 183.62.140.,32,16,4,0.000009,10409,5300,random
+count,sa,10mb,10000051,ssword for root from 183.62.140.,32,16,5,0.000008,10409,5300,random
+count,find,10mb,10000051,ssword for root from 183.62.140.,32,16,1,0.003120,10409,5300,random
+count,find,10mb,10000051,ssword for root from 183.62.140.,32,16,2,0.003125,10409,5300,random
+count,find,10mb,10000051,ssword for root from 183.62.140.,32,16,3,0.003152,10409,5300,random
+count,find,10mb,10000051,ssword for root from 183.62.140.,32,16,4,0.003856,10409,5300,random
+count,find,10mb,10000051,ssword for root from 183.62.140.,32,16,5,0.003102,10409,5300,random
+count,fm,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,1,0.000526,1,5300,random
+count,fm,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,2,0.000533,1,5300,random
+count,fm,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,3,0.000524,1,5300,random
+count,fm,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,4,0.000530,1,5300,random
+count,fm,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,5,0.000610,1,5300,random
+count,sa,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,1,0.000010,1,5300,random
+count,sa,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,2,0.000010,1,5300,random
+count,sa,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,3,0.000010,1,5300,random
+count,sa,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,4,0.000010,1,5300,random
+count,sa,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,5,0.000010,1,5300,random
+count,find,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,1,0.001065,1,5300,random
+count,find,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,2,0.001042,1,5300,random
+count,find,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,3,0.001127,1,5300,random
+count,find,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,4,0.001429,1,5300,random
+count,find,10mb,10000051,"83.62.140.253  user=root
+Dec 10 12:36:12 LabSZ sshd[31592]: Fail",64,16,5,0.001071,1,5300,random
+sa_build,doubling,20mb,20000003,,0,,1,32.060849,0,5300,
+sa_build,doubling,20mb,20000003,,0,,2,30.413614,0,5300,
+sa_build,doubling,20mb,20000003,,0,,3,32.932013,0,5300,
+sa_build,doubling,20mb,20000003,,0,,4,34.580411,0,5300,
+sa_build,doubling,20mb,20000003,,0,,5,37.561349,0,5300,
+sa_build,radix,20mb,20000003,,0,,1,97.354723,0,5300,
+sa_build,radix,20mb,20000003,,0,,2,99.494248,0,5300,
+sa_build,radix,20mb,20000003,,0,,3,87.937160,0,5300,
+sa_build,radix,20mb,20000003,,0,,4,88.966951,0,5300,
+sa_build,radix,20mb,20000003,,0,,5,84.277375,0,5300,
+sa_build,dc3,20mb,20000003,,0,,1,121.371447,0,5300,
+sa_build,dc3,20mb,20000003,,0,,2,119.356149,0,5300,
+sa_build,dc3,20mb,20000003,,0,,3,115.806531,0,5300,
+sa_build,dc3,20mb,20000003,,0,,4,107.891589,0,5300,
+sa_build,dc3,20mb,20000003,,0,,5,108.901490,0,5300,
+fm_build,suffix_array,20mb,20000003,,0,16,1,33.923794,0,5300,
+fm_build,suffix_array,20mb,20000003,,0,16,2,34.057784,0,5300,
+fm_build,suffix_array,20mb,20000003,,0,16,3,34.106519,0,5300,
+fm_build,suffix_array,20mb,20000003,,0,16,4,34.450487,0,5300,
+fm_build,suffix_array,20mb,20000003,,0,16,5,34.080565,0,5300,
+fm_build,bwt,20mb,20000003,,0,16,1,0.194583,0,5300,
+fm_build,bwt,20mb,20000003,,0,16,2,0.195839,0,5300,
+fm_build,bwt,20mb,20000003,,0,16,3,0.197908,0,5300,
+fm_build,bwt,20mb,20000003,,0,16,4,0.200981,0,5300,
+fm_build,bwt,20mb,20000003,,0,16,5,0.196591,0,5300,
+fm_build,wavelet,20mb,20000003,,0,16,1,1.058720,0,5300,
+fm_build,wavelet,20mb,20000003,,0,16,2,1.074375,0,5300,
+fm_build,wavelet,20mb,20000003,,0,16,3,1.066422,0,5300,
+fm_build,wavelet,20mb,20000003,,0,16,4,1.048670,0,5300,
+fm_build,wavelet,20mb,20000003,,0,16,5,1.062513,0,5300,
+fm_build,samples,20mb,20000003,,0,16,1,1.835912,0,5300,
+fm_build,samples,20mb,20000003,,0,16,2,1.852392,0,5300,
+fm_build,samples,20mb,20000003,,0,16,3,1.855263,0,5300,
+fm_build,samples,20mb,20000003,,0,16,4,1.840267,0,5300,
+fm_build,samples,20mb,20000003,,0,16,5,1.862907,0,5300,
+fm_build,total,20mb,20000003,,0,16,1,37.078405,0,5300,
+fm_build,total,20mb,20000003,,0,16,2,37.246263,0,5300,
+fm_build,total,20mb,20000003,,0,16,3,37.293055,0,5300,
+fm_build,total,20mb,20000003,,0,16,4,37.606079,0,5300,
+fm_build,total,20mb,20000003,,0,16,5,37.269753,0,5300,
+count,fm,20mb,20000003,zzqxvnotpresent,15,16,1,0.000047,0,5300,absent
+count,fm,20mb,20000003,zzqxvnotpresent,15,16,2,0.000044,0,5300,absent
+count,fm,20mb,20000003,zzqxvnotpresent,15,16,3,0.000045,0,5300,absent
+count,fm,20mb,20000003,zzqxvnotpresent,15,16,4,0.000044,0,5300,absent
+count,fm,20mb,20000003,zzqxvnotpresent,15,16,5,0.000044,0,5300,absent
+count,sa,20mb,20000003,zzqxvnotpresent,15,16,1,0.000008,0,5300,absent
+count,sa,20mb,20000003,zzqxvnotpresent,15,16,2,0.000006,0,5300,absent
+count,sa,20mb,20000003,zzqxvnotpresent,15,16,3,0.000006,0,5300,absent
+count,sa,20mb,20000003,zzqxvnotpresent,15,16,4,0.000006,0,5300,absent
+count,sa,20mb,20000003,zzqxvnotpresent,15,16,5,0.000006,0,5300,absent
+count,find,20mb,20000003,zzqxvnotpresent,15,16,1,0.006847,0,5300,absent
+count,find,20mb,20000003,zzqxvnotpresent,15,16,2,0.006728,0,5300,absent
+count,find,20mb,20000003,zzqxvnotpresent,15,16,3,0.006717,0,5300,absent
+count,find,20mb,20000003,zzqxvnotpresent,15,16,4,0.007147,0,5300,absent
+count,find,20mb,20000003,zzqxvnotpresent,15,16,5,0.006808,0,5300,absent
+count,fm,20mb,20000003,Failed password,15,16,1,0.000181,56674,5300,analyst
+count,fm,20mb,20000003,Failed password,15,16,2,0.000179,56674,5300,analyst
+count,fm,20mb,20000003,Failed password,15,16,3,0.000176,56674,5300,analyst
+count,fm,20mb,20000003,Failed password,15,16,4,0.000176,56674,5300,analyst
+count,fm,20mb,20000003,Failed password,15,16,5,0.000176,56674,5300,analyst
+count,sa,20mb,20000003,Failed password,15,16,1,0.000015,56674,5300,analyst
+count,sa,20mb,20000003,Failed password,15,16,2,0.000013,56674,5300,analyst
+count,sa,20mb,20000003,Failed password,15,16,3,0.000012,56674,5300,analyst
+count,sa,20mb,20000003,Failed password,15,16,4,0.000012,56674,5300,analyst
+count,sa,20mb,20000003,Failed password,15,16,5,0.000012,56674,5300,analyst
+count,find,20mb,20000003,Failed password,15,16,1,0.014558,56674,5300,analyst
+count,find,20mb,20000003,Failed password,15,16,2,0.014556,56674,5300,analyst
+count,find,20mb,20000003,Failed password,15,16,3,0.014570,56674,5300,analyst
+count,find,20mb,20000003,Failed password,15,16,4,0.015122,56674,5300,analyst
+count,find,20mb,20000003,Failed password,15,16,5,0.014226,56674,5300,analyst
+count,fm,20mb,20000003,Invalid user,12,16,1,0.000140,4102,5300,analyst
+count,fm,20mb,20000003,Invalid user,12,16,2,0.000138,4102,5300,analyst
+count,fm,20mb,20000003,Invalid user,12,16,3,0.000138,4102,5300,analyst
+count,fm,20mb,20000003,Invalid user,12,16,4,0.000136,4102,5300,analyst
+count,fm,20mb,20000003,Invalid user,12,16,5,0.000136,4102,5300,analyst
+count,sa,20mb,20000003,Invalid user,12,16,1,0.000014,4102,5300,analyst
+count,sa,20mb,20000003,Invalid user,12,16,2,0.000013,4102,5300,analyst
+count,sa,20mb,20000003,Invalid user,12,16,3,0.000013,4102,5300,analyst
+count,sa,20mb,20000003,Invalid user,12,16,4,0.000013,4102,5300,analyst
+count,sa,20mb,20000003,Invalid user,12,16,5,0.000012,4102,5300,analyst
+count,find,20mb,20000003,Invalid user,12,16,1,0.008850,4102,5300,analyst
+count,find,20mb,20000003,Invalid user,12,16,2,0.009874,4102,5300,analyst
+count,find,20mb,20000003,Invalid user,12,16,3,0.008861,4102,5300,analyst
+count,find,20mb,20000003,Invalid user,12,16,4,0.008758,4102,5300,analyst
+count,find,20mb,20000003,Invalid user,12,16,5,0.009079,4102,5300,analyst
+count,fm,20mb,20000003,authentication failure,22,16,1,0.000261,55839,5300,analyst
+count,fm,20mb,20000003,authentication failure,22,16,2,0.000303,55839,5300,analyst
+count,fm,20mb,20000003,authentication failure,22,16,3,0.000682,55839,5300,analyst
+count,fm,20mb,20000003,authentication failure,22,16,4,0.000265,55839,5300,analyst
+count,fm,20mb,20000003,authentication failure,22,16,5,0.000307,55839,5300,analyst
+count,sa,20mb,20000003,authentication failure,22,16,1,0.000014,55839,5300,analyst
+count,sa,20mb,20000003,authentication failure,22,16,2,0.000012,55839,5300,analyst
+count,sa,20mb,20000003,authentication failure,22,16,3,0.000012,55839,5300,analyst
+count,sa,20mb,20000003,authentication failure,22,16,4,0.000012,55839,5300,analyst
+count,sa,20mb,20000003,authentication failure,22,16,5,0.000014,55839,5300,analyst
+count,find,20mb,20000003,authentication failure,22,16,1,0.013146,55839,5300,analyst
+count,find,20mb,20000003,authentication failure,22,16,2,0.012966,55839,5300,analyst
+count,find,20mb,20000003,authentication failure,22,16,3,0.013569,55839,5300,analyst
+count,find,20mb,20000003,authentication failure,22,16,4,0.012965,55839,5300,analyst
+count,find,20mb,20000003,authentication failure,22,16,5,0.013016,55839,5300,analyst
+count,fm,20mb,20000003,error,5,16,1,0.000061,401,5300,analyst
+count,fm,20mb,20000003,error,5,16,2,0.000059,401,5300,analyst
+count,fm,20mb,20000003,error,5,16,3,0.000056,401,5300,analyst
+count,fm,20mb,20000003,error,5,16,4,0.000056,401,5300,analyst
+count,fm,20mb,20000003,error,5,16,5,0.000056,401,5300,analyst
+count,sa,20mb,20000003,error,5,16,1,0.000014,401,5300,analyst
+count,sa,20mb,20000003,error,5,16,2,0.000012,401,5300,analyst
+count,sa,20mb,20000003,error,5,16,3,0.000012,401,5300,analyst
+count,sa,20mb,20000003,error,5,16,4,0.000012,401,5300,analyst
+count,sa,20mb,20000003,error,5,16,5,0.000012,401,5300,analyst
+count,find,20mb,20000003,error,5,16,1,0.003490,401,5300,analyst
+count,find,20mb,20000003,error,5,16,2,0.003467,401,5300,analyst
+count,find,20mb,20000003,error,5,16,3,0.003465,401,5300,analyst
+count,find,20mb,20000003,error,5,16,4,0.003542,401,5300,analyst
+count,find,20mb,20000003,error,5,16,5,0.003555,401,5300,analyst
+count,fm,20mb,20000003,Accepted,8,16,1,0.000093,44,5300,analyst
+count,fm,20mb,20000003,Accepted,8,16,2,0.000091,44,5300,analyst
+count,fm,20mb,20000003,Accepted,8,16,3,0.000089,44,5300,analyst
+count,fm,20mb,20000003,Accepted,8,16,4,0.000093,44,5300,analyst
+count,fm,20mb,20000003,Accepted,8,16,5,0.000225,44,5300,analyst
+count,sa,20mb,20000003,Accepted,8,16,1,0.000015,44,5300,analyst
+count,sa,20mb,20000003,Accepted,8,16,2,0.000014,44,5300,analyst
+count,sa,20mb,20000003,Accepted,8,16,3,0.000014,44,5300,analyst
+count,sa,20mb,20000003,Accepted,8,16,4,0.000014,44,5300,analyst
+count,sa,20mb,20000003,Accepted,8,16,5,0.000012,44,5300,analyst
+count,find,20mb,20000003,Accepted,8,16,1,0.010412,44,5300,analyst
+count,find,20mb,20000003,Accepted,8,16,2,0.009678,44,5300,analyst
+count,find,20mb,20000003,Accepted,8,16,3,0.009593,44,5300,analyst
+count,find,20mb,20000003,Accepted,8,16,4,0.010494,44,5300,analyst
+count,find,20mb,20000003,Accepted,8,16,5,0.009660,44,5300,analyst
+count,fm,20mb,20000003,173.234.31.186,14,16,1,0.000205,10,5300,ip
+count,fm,20mb,20000003,173.234.31.186,14,16,2,0.000179,10,5300,ip
+count,fm,20mb,20000003,173.234.31.186,14,16,3,0.000160,10,5300,ip
+count,fm,20mb,20000003,173.234.31.186,14,16,4,0.000168,10,5300,ip
+count,fm,20mb,20000003,173.234.31.186,14,16,5,0.000158,10,5300,ip
+count,sa,20mb,20000003,173.234.31.186,14,16,1,0.000015,10,5300,ip
+count,sa,20mb,20000003,173.234.31.186,14,16,2,0.000014,10,5300,ip
+count,sa,20mb,20000003,173.234.31.186,14,16,3,0.000013,10,5300,ip
+count,sa,20mb,20000003,173.234.31.186,14,16,4,0.000014,10,5300,ip
+count,sa,20mb,20000003,173.234.31.186,14,16,5,0.000013,10,5300,ip
+count,find,20mb,20000003,173.234.31.186,14,16,1,0.006562,10,5300,ip
+count,find,20mb,20000003,173.234.31.186,14,16,2,0.006465,10,5300,ip
+count,find,20mb,20000003,173.234.31.186,14,16,3,0.006640,10,5300,ip
+count,find,20mb,20000003,173.234.31.186,14,16,4,0.006563,10,5300,ip
+count,find,20mb,20000003,173.234.31.186,14,16,5,0.006823,10,5300,ip
+count,fm,20mb,20000003,173.234.31.,11,16,1,0.000123,10,5300,ip
+count,fm,20mb,20000003,173.234.31.,11,16,2,0.000121,10,5300,ip
+count,fm,20mb,20000003,173.234.31.,11,16,3,0.000120,10,5300,ip
+count,fm,20mb,20000003,173.234.31.,11,16,4,0.000120,10,5300,ip
+count,fm,20mb,20000003,173.234.31.,11,16,5,0.000127,10,5300,ip
+count,sa,20mb,20000003,173.234.31.,11,16,1,0.000015,10,5300,ip
+count,sa,20mb,20000003,173.234.31.,11,16,2,0.000013,10,5300,ip
+count,sa,20mb,20000003,173.234.31.,11,16,3,0.000013,10,5300,ip
+count,sa,20mb,20000003,173.234.31.,11,16,4,0.000013,10,5300,ip
+count,sa,20mb,20000003,173.234.31.,11,16,5,0.000013,10,5300,ip
+count,find,20mb,20000003,173.234.31.,11,16,1,0.008487,10,5300,ip
+count,find,20mb,20000003,173.234.31.,11,16,2,0.008406,10,5300,ip
+count,find,20mb,20000003,173.234.31.,11,16,3,0.008687,10,5300,ip
+count,find,20mb,20000003,173.234.31.,11,16,4,0.008406,10,5300,ip
+count,find,20mb,20000003,173.234.31.,11,16,5,0.008711,10,5300,ip
+count,fm,20mb,20000003,led ,4,16,1,0.000043,57965,5300,random
+count,fm,20mb,20000003,led ,4,16,2,0.000041,57965,5300,random
+count,fm,20mb,20000003,led ,4,16,3,0.000041,57965,5300,random
+count,fm,20mb,20000003,led ,4,16,4,0.000040,57965,5300,random
+count,fm,20mb,20000003,led ,4,16,5,0.000040,57965,5300,random
+count,sa,20mb,20000003,led ,4,16,1,0.000013,57965,5300,random
+count,sa,20mb,20000003,led ,4,16,2,0.000012,57965,5300,random
+count,sa,20mb,20000003,led ,4,16,3,0.000012,57965,5300,random
+count,sa,20mb,20000003,led ,4,16,4,0.000013,57965,5300,random
+count,sa,20mb,20000003,led ,4,16,5,0.000012,57965,5300,random
+count,find,20mb,20000003,led ,4,16,1,0.008829,57965,5300,random
+count,find,20mb,20000003,led ,4,16,2,0.008673,57965,5300,random
+count,find,20mb,20000003,led ,4,16,3,0.009204,57965,5300,random
+count,find,20mb,20000003,led ,4,16,4,0.008721,57965,5300,random
+count,find,20mb,20000003,led ,4,16,5,0.008654,57965,5300,random
+count,fm,20mb,20000003,220.177.,8,16,1,0.000088,64,5300,random
+count,fm,20mb,20000003,220.177.,8,16,2,0.000086,64,5300,random
+count,fm,20mb,20000003,220.177.,8,16,3,0.000085,64,5300,random
+count,fm,20mb,20000003,220.177.,8,16,4,0.000087,64,5300,random
+count,fm,20mb,20000003,220.177.,8,16,5,0.000084,64,5300,random
+count,sa,20mb,20000003,220.177.,8,16,1,0.000015,64,5300,random
+count,sa,20mb,20000003,220.177.,8,16,2,0.000012,64,5300,random
+count,sa,20mb,20000003,220.177.,8,16,3,0.000012,64,5300,random
+count,sa,20mb,20000003,220.177.,8,16,4,0.000012,64,5300,random
+count,sa,20mb,20000003,220.177.,8,16,5,0.000012,64,5300,random
+count,find,20mb,20000003,220.177.,8,16,1,0.010202,64,5300,random
+count,find,20mb,20000003,220.177.,8,16,2,0.010177,64,5300,random
+count,find,20mb,20000003,220.177.,8,16,3,0.010448,64,5300,random
+count,find,20mb,20000003,220.177.,8,16,4,0.010115,64,5300,random
+count,find,20mb,20000003,220.177.,8,16,5,0.010075,64,5300,random
+count,fm,20mb,20000003,id user ubuntu [,16,16,1,0.000202,44,5300,random
+count,fm,20mb,20000003,id user ubuntu [,16,16,2,0.000202,44,5300,random
+count,fm,20mb,20000003,id user ubuntu [,16,16,3,0.000200,44,5300,random
+count,fm,20mb,20000003,id user ubuntu [,16,16,4,0.000207,44,5300,random
+count,fm,20mb,20000003,id user ubuntu [,16,16,5,0.000209,44,5300,random
+count,sa,20mb,20000003,id user ubuntu [,16,16,1,0.000014,44,5300,random
+count,sa,20mb,20000003,id user ubuntu [,16,16,2,0.000012,44,5300,random
+count,sa,20mb,20000003,id user ubuntu [,16,16,3,0.000012,44,5300,random
+count,sa,20mb,20000003,id user ubuntu [,16,16,4,0.000012,44,5300,random
+count,sa,20mb,20000003,id user ubuntu [,16,16,5,0.000012,44,5300,random
+count,find,20mb,20000003,id user ubuntu [,16,16,1,0.005992,44,5300,random
+count,find,20mb,20000003,id user ubuntu [,16,16,2,0.006044,44,5300,random
+count,find,20mb,20000003,id user ubuntu [,16,16,3,0.006006,44,5300,random
+count,find,20mb,20000003,id user ubuntu [,16,16,4,0.006014,44,5300,random
+count,find,20mb,20000003,id user ubuntu [,16,16,5,0.006297,44,5300,random
+count,fm,20mb,20000003,): authentication failure; logna,32,16,1,0.000401,55023,5300,random
+count,fm,20mb,20000003,): authentication failure; logna,32,16,2,0.000379,55023,5300,random
+count,fm,20mb,20000003,): authentication failure; logna,32,16,3,0.000379,55023,5300,random
+count,fm,20mb,20000003,): authentication failure; logna,32,16,4,0.000377,55023,5300,random
+count,fm,20mb,20000003,): authentication failure; logna,32,16,5,0.000417,55023,5300,random
+count,sa,20mb,20000003,): authentication failure; logna,32,16,1,0.000014,55023,5300,random
+count,sa,20mb,20000003,): authentication failure; logna,32,16,2,0.000013,55023,5300,random
+count,sa,20mb,20000003,): authentication failure; logna,32,16,3,0.000012,55023,5300,random
+count,sa,20mb,20000003,): authentication failure; logna,32,16,4,0.000012,55023,5300,random
+count,sa,20mb,20000003,): authentication failure; logna,32,16,5,0.000012,55023,5300,random
+count,find,20mb,20000003,): authentication failure; logna,32,16,1,0.013287,55023,5300,random
+count,find,20mb,20000003,): authentication failure; logna,32,16,2,0.014391,55023,5300,random
+count,find,20mb,20000003,): authentication failure; logna,32,16,3,0.013330,55023,5300,random
+count,find,20mb,20000003,): authentication failure; logna,32,16,4,0.013333,55023,5300,random
+count,find,20mb,20000003,): authentication failure; logna,32,16,5,0.014238,55023,5300,random
+count,fm,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,1,0.000750,1,5300,random
+count,fm,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,2,0.000753,1,5300,random
+count,fm,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,3,0.000742,1,5300,random
+count,fm,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,4,0.000742,1,5300,random
+count,fm,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,5,0.000750,1,5300,random
+count,sa,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,1,0.000015,1,5300,random
+count,sa,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,2,0.000013,1,5300,random
+count,sa,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,3,0.000014,1,5300,random
+count,sa,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,4,0.000013,1,5300,random
+count,sa,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,5,0.000014,1,5300,random
+count,find,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,1,0.002574,1,5300,random
+count,find,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,2,0.002337,1,5300,random
+count,find,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,3,0.002275,1,5300,random
+count,find,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,4,0.002254,1,5300,random
+count,find,20mb,20000003,"): check pass; user unknown
+Dec 11 17:23:49 LabSZ sshd[23743]: p",64,16,5,0.002276,1,5300,random
+locate,fm_locate,5mb,5000068,Accepted,8,4,1,0.067604,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,4,2,0.069866,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,4,3,0.068862,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,4,4,0.068095,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,4,5,0.067256,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,8,1,0.057255,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,8,2,0.057668,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,8,3,0.056884,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,8,4,0.058200,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,8,5,0.057278,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,16,1,0.057466,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,16,2,0.056162,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,16,3,0.056471,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,16,4,0.057919,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,16,5,0.056759,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,32,1,0.058235,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,32,2,0.058537,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,32,3,0.058481,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,32,4,0.058863,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,32,5,0.058131,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,64,1,0.016910,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,64,2,0.017588,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,64,3,0.016818,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,64,4,0.016903,12,5300,
+locate,fm_locate,5mb,5000068,Accepted,8,64,5,0.017798,12,5300,
+watch,aho,1mb,1000024,10 patterns,11,16,1,0.101734,10,5300,
+watch,aho,1mb,1000024,10 patterns,11,16,2,0.101917,10,5300,
+watch,aho,1mb,1000024,10 patterns,11,16,3,0.105776,10,5300,
+watch,aho,1mb,1000024,10 patterns,11,16,4,0.103803,10,5300,
+watch,aho,1mb,1000024,10 patterns,11,16,5,0.104719,10,5300,
+watch,fm,1mb,1000024,10 patterns,11,16,1,0.000883,10,5300,
+watch,fm,1mb,1000024,10 patterns,11,16,2,0.000870,10,5300,
+watch,fm,1mb,1000024,10 patterns,11,16,3,0.000871,10,5300,
+watch,fm,1mb,1000024,10 patterns,11,16,4,0.000885,10,5300,
+watch,fm,1mb,1000024,10 patterns,11,16,5,0.000873,10,5300,
+watch,kmp,1mb,1000024,10 patterns,11,16,1,0.490989,10,5300,
+watch,kmp,1mb,1000024,10 patterns,11,16,2,0.476407,10,5300,
+watch,kmp,1mb,1000024,10 patterns,11,16,3,0.486702,10,5300,
+watch,kmp,1mb,1000024,10 patterns,11,16,4,0.480081,10,5300,
+watch,kmp,1mb,1000024,10 patterns,11,16,5,0.486542,10,5300,
+watch,aho,1mb,1000024,50 patterns,11,16,1,0.144077,50,5300,
+watch,aho,1mb,1000024,50 patterns,11,16,2,0.141714,50,5300,
+watch,aho,1mb,1000024,50 patterns,11,16,3,0.139604,50,5300,
+watch,aho,1mb,1000024,50 patterns,11,16,4,0.141850,50,5300,
+watch,aho,1mb,1000024,50 patterns,11,16,5,0.143147,50,5300,
+watch,fm,1mb,1000024,50 patterns,11,16,1,0.004663,50,5300,
+watch,fm,1mb,1000024,50 patterns,11,16,2,0.004433,50,5300,
+watch,fm,1mb,1000024,50 patterns,11,16,3,0.004372,50,5300,
+watch,fm,1mb,1000024,50 patterns,11,16,4,0.004575,50,5300,
+watch,fm,1mb,1000024,50 patterns,11,16,5,0.004417,50,5300,
+watch,kmp,1mb,1000024,50 patterns,11,16,1,2.425602,50,5300,
+watch,kmp,1mb,1000024,50 patterns,11,16,2,2.623325,50,5300,
+watch,kmp,1mb,1000024,50 patterns,11,16,3,2.407554,50,5300,
+watch,kmp,1mb,1000024,50 patterns,11,16,4,2.585531,50,5300,
+watch,kmp,1mb,1000024,50 patterns,11,16,5,2.751946,50,5300,
+watch,aho,1mb,1000024,100 patterns,12,16,1,0.158677,100,5300,
+watch,aho,1mb,1000024,100 patterns,12,16,2,0.157524,100,5300,
+watch,aho,1mb,1000024,100 patterns,12,16,3,0.160666,100,5300,
+watch,aho,1mb,1000024,100 patterns,12,16,4,0.230858,100,5300,
+watch,aho,1mb,1000024,100 patterns,12,16,5,0.165094,100,5300,
+watch,fm,1mb,1000024,100 patterns,12,16,1,0.009176,100,5300,
+watch,fm,1mb,1000024,100 patterns,12,16,2,0.008909,100,5300,
+watch,fm,1mb,1000024,100 patterns,12,16,3,0.009207,100,5300,
+watch,fm,1mb,1000024,100 patterns,12,16,4,0.008942,100,5300,
+watch,fm,1mb,1000024,100 patterns,12,16,5,0.010042,100,5300,
+watch,aho,1mb,1000024,500 patterns,12,16,1,0.246263,500,5300,
+watch,aho,1mb,1000024,500 patterns,12,16,2,0.247462,500,5300,
+watch,aho,1mb,1000024,500 patterns,12,16,3,0.293900,500,5300,
+watch,aho,1mb,1000024,500 patterns,12,16,4,0.273674,500,5300,
+watch,aho,1mb,1000024,500 patterns,12,16,5,0.272653,500,5300,
+watch,fm,1mb,1000024,500 patterns,12,16,1,0.071124,500,5300,
+watch,fm,1mb,1000024,500 patterns,12,16,2,0.059097,500,5300,
+watch,fm,1mb,1000024,500 patterns,12,16,3,0.049671,500,5300,
+watch,fm,1mb,1000024,500 patterns,12,16,4,0.048262,500,5300,
+watch,fm,1mb,1000024,500 patterns,12,16,5,0.045696,500,5300,
+watch,aho,5mb,5000068,10 patterns,11,16,1,0.544974,10,5300,
+watch,aho,5mb,5000068,10 patterns,11,16,2,0.546421,10,5300,
+watch,aho,5mb,5000068,10 patterns,11,16,3,0.545400,10,5300,
+watch,aho,5mb,5000068,10 patterns,11,16,4,0.548304,10,5300,
+watch,aho,5mb,5000068,10 patterns,11,16,5,0.555838,10,5300,
+watch,fm,5mb,5000068,10 patterns,11,16,1,0.000907,10,5300,
+watch,fm,5mb,5000068,10 patterns,11,16,2,0.001085,10,5300,
+watch,fm,5mb,5000068,10 patterns,11,16,3,0.000902,10,5300,
+watch,fm,5mb,5000068,10 patterns,11,16,4,0.000904,10,5300,
+watch,fm,5mb,5000068,10 patterns,11,16,5,0.000897,10,5300,
+watch,kmp,5mb,5000068,10 patterns,11,16,1,2.411204,10,5300,
+watch,kmp,5mb,5000068,10 patterns,11,16,2,2.436894,10,5300,
+watch,kmp,5mb,5000068,10 patterns,11,16,3,2.403422,10,5300,
+watch,kmp,5mb,5000068,10 patterns,11,16,4,2.443284,10,5300,
+watch,kmp,5mb,5000068,10 patterns,11,16,5,2.506538,10,5300,
+watch,aho,5mb,5000068,50 patterns,11,16,1,0.710366,50,5300,
+watch,aho,5mb,5000068,50 patterns,11,16,2,0.700109,50,5300,
+watch,aho,5mb,5000068,50 patterns,11,16,3,0.708834,50,5300,
+watch,aho,5mb,5000068,50 patterns,11,16,4,0.701359,50,5300,
+watch,aho,5mb,5000068,50 patterns,11,16,5,0.708528,50,5300,
+watch,fm,5mb,5000068,50 patterns,11,16,1,0.005422,50,5300,
+watch,fm,5mb,5000068,50 patterns,11,16,2,0.005077,50,5300,
+watch,fm,5mb,5000068,50 patterns,11,16,3,0.004421,50,5300,
+watch,fm,5mb,5000068,50 patterns,11,16,4,0.004764,50,5300,
+watch,fm,5mb,5000068,50 patterns,11,16,5,0.004463,50,5300,
+watch,kmp,5mb,5000068,50 patterns,11,16,1,12.221657,50,5300,
+watch,kmp,5mb,5000068,50 patterns,11,16,2,12.774278,50,5300,
+watch,kmp,5mb,5000068,50 patterns,11,16,3,11.989706,50,5300,
+watch,kmp,5mb,5000068,50 patterns,11,16,4,12.032150,50,5300,
+watch,kmp,5mb,5000068,50 patterns,11,16,5,12.020540,50,5300,
+watch,aho,5mb,5000068,100 patterns,12,16,1,0.830509,100,5300,
+watch,aho,5mb,5000068,100 patterns,12,16,2,0.835186,100,5300,
+watch,aho,5mb,5000068,100 patterns,12,16,3,0.830956,100,5300,
+watch,aho,5mb,5000068,100 patterns,12,16,4,0.848778,100,5300,
+watch,aho,5mb,5000068,100 patterns,12,16,5,0.839517,100,5300,
+watch,fm,5mb,5000068,100 patterns,12,16,1,0.009209,100,5300,
+watch,fm,5mb,5000068,100 patterns,12,16,2,0.009561,100,5300,
+watch,fm,5mb,5000068,100 patterns,12,16,3,0.008948,100,5300,
+watch,fm,5mb,5000068,100 patterns,12,16,4,0.009407,100,5300,
+watch,fm,5mb,5000068,100 patterns,12,16,5,0.008820,100,5300,
+watch,aho,5mb,5000068,500 patterns,12,16,1,1.227912,500,5300,
+watch,aho,5mb,5000068,500 patterns,12,16,2,1.229745,500,5300,
+watch,aho,5mb,5000068,500 patterns,12,16,3,1.239425,500,5300,
+watch,aho,5mb,5000068,500 patterns,12,16,4,1.202977,500,5300,
+watch,aho,5mb,5000068,500 patterns,12,16,5,1.209692,500,5300,
+watch,fm,5mb,5000068,500 patterns,12,16,1,0.047798,500,5300,
+watch,fm,5mb,5000068,500 patterns,12,16,2,0.045739,500,5300,
+watch,fm,5mb,5000068,500 patterns,12,16,3,0.046835,500,5300,
+watch,fm,5mb,5000068,500 patterns,12,16,4,0.045812,500,5300,
+watch,fm,5mb,5000068,500 patterns,12,16,5,0.045838,500,5300,
+blocks,build,5mb,5000068,,0,262144,1,4.704849,20,5300,
+blocks,build,5mb,5000068,,0,262144,2,4.731343,20,5300,
+blocks,build,5mb,5000068,,0,262144,3,4.734443,20,5300,
+blocks,build,5mb,5000068,,0,262144,4,4.703481,20,5300,
+blocks,build,5mb,5000068,,0,262144,5,4.702045,20,5300,
+blocks,build,5mb,5000068,,0,1048576,1,5.319569,5,5300,
+blocks,build,5mb,5000068,,0,1048576,2,5.632820,5,5300,
+blocks,build,5mb,5000068,,0,1048576,3,5.336131,5,5300,
+blocks,build,5mb,5000068,,0,1048576,4,5.303764,5,5300,
+blocks,build,5mb,5000068,,0,1048576,5,5.266409,5,5300,
+blocks,build,5mb,5000068,,0,4194304,1,7.218627,2,5300,
+blocks,build,5mb,5000068,,0,4194304,2,7.495987,2,5300,
+blocks,build,5mb,5000068,,0,4194304,3,7.575495,2,5300,
+blocks,build,5mb,5000068,,0,4194304,4,7.160936,2,5300,
+blocks,build,5mb,5000068,,0,4194304,5,7.203600,2,5300,
+blocks,build,5mb,5000068,,0,5000068,1,7.873659,1,5300,
+blocks,build,5mb,5000068,,0,5000068,2,7.910897,1,5300,
+blocks,build,5mb,5000068,,0,5000068,3,7.815733,1,5300,
+blocks,build,5mb,5000068,,0,5000068,4,7.792427,1,5300,
+blocks,build,5mb,5000068,,0,5000068,5,7.824711,1,5300,
