@@ -629,7 +629,8 @@ def _charts(
             ax2.set_ylabel("suffix array sample bytes")
             lines_a, labels_a = ax.get_legend_handles_labels()
             lines_b, labels_b = ax2.get_legend_handles_labels()
-            ax.legend(lines_a + lines_b, labels_a + labels_b, loc="best")
+            # Both lines are clear of the right middle, so the legend sits there.
+            ax2.legend(lines_a + lines_b, labels_a + labels_b, loc="center right")
         else:
             ax.legend()
         ax.set_title("E4 locate time and sample bytes versus k")
