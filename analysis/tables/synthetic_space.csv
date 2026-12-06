@@ -1,0 +1,3 @@
+label,dataset,text_bytes,sa_numpy_bytes,fm_index_bytes,bits_per_char,distinct_symbols
+1mb,synthetic,1000024,4000096,2850000,6.0248264041663,41
+5mb,synthetic,5000068,20000272,14239276,6.025057059223995,41

@@ -2,11 +2,11 @@
 
 The Week 14 numbers below are from my Windows 11 PC and stay as they are. The Week 15 numbers are from the same PC, Python 3.14.7.
 
-Seed {{RESULT:seed}}. Trials {{RESULT:repeats}}. Warmup {{RESULT:warmup}}. Scale {{RESULT:scale}}.
+Seed 5300. Trials 5. Warmup 1. Scale full.
 
-Dataset: {{RESULT:dataset_path}}.
+Dataset: data/raw/SSH.log, relative to the repository root.
 
-Machine recorded by the run: my Windows 11 PC, {{RESULT:os_platform}}, Python {{RESULT:python_version}}, {{RESULT:cpu_count}} logical CPUs, processor "{{RESULT:processor}}", numpy {{RESULT:numpy_version}}.
+Machine recorded by the run: my Windows 11 PC, Windows-11-10.0.26200-SP0, Python 3.14.7, 12 logical CPUs, processor "AMD64 Family 26 Model 104 Stepping 0, AuthenticAMD", numpy 2.5.5.
 
 ## Week 14, preliminary
 
@@ -14,52 +14,52 @@ On the 50,000 line OpenSSH prefix (5,561,038 bytes) the Ferragina-Manzini index 
 
 ## Suffix array build
 
-The 20 MB target used {{RESULT:sa_doubling_20mb_actual_bytes}} bytes ({{RESULT:size_20mb_status}}).
+The 20 MB target used 20,000,003 bytes (ok).
 
 | Builder | Median (s) | Mean (s) | standard deviation (s) | Min (s) | Max (s) |
 | --- | --- | --- | --- | --- | --- |
-| Doubling | {{RESULT:s3:sa_doubling_20mb_median_s}} | {{RESULT:s3:sa_doubling_20mb_mean_s}} | {{RESULT:s3:sa_doubling_20mb_std_s}} | {{RESULT:s3:sa_doubling_20mb_min_s}} | {{RESULT:s3:sa_doubling_20mb_max_s}} |
-| Radix | {{RESULT:s3:sa_radix_20mb_median_s}} | {{RESULT:s3:sa_radix_20mb_mean_s}} | {{RESULT:s3:sa_radix_20mb_std_s}} | {{RESULT:s3:sa_radix_20mb_min_s}} | {{RESULT:s3:sa_radix_20mb_max_s}} |
-| DC3 (difference cover modulo 3) | {{RESULT:s3:sa_dc3_20mb_median_s}} | {{RESULT:s3:sa_dc3_20mb_mean_s}} | {{RESULT:s3:sa_dc3_20mb_std_s}} | {{RESULT:s3:sa_dc3_20mb_min_s}} | {{RESULT:s3:sa_dc3_20mb_max_s}} |
+| Doubling | 32.932 | 33.510 | 2.719 | 30.414 | 37.561 |
+| Radix | 88.967 | 91.606 | 6.508 | 84.277 | 99.494 |
+| DC3 (difference cover modulo 3) | 115.800 | 114.700 | 6.070 | 107.900 | 121.400 |
 
-Log log slopes: doubling {{RESULT:sa_doubling_loglog_slope}}, radix {{RESULT:sa_radix_loglog_slope}}, DC3 {{RESULT:sa_dc3_loglog_slope}}, FM-index total {{RESULT:fm_loglog_slope}}.
+Log log slopes: doubling 1.1495, radix 0.9649, DC3 0.9804, FM-index total 1.1851.
 
-Doubling sorts pairs with numpy, so the heavy work is in C, while radix doubling and DC3 do their counting in Python loops. That is why doubling's median of not recorded at 20 MB beat radix at not recorded and DC3 at not recorded, even though DC3 is the linear algorithm on paper. The space side of the choice goes the other way. The FM-index is not recorded bytes at 20 MB, against not recorded bytes for the int32 suffix array, which is the compression I wanted, but that smaller index is the slower count (not recorded against not recorded). The watch list makes the same point once the index exists: repeated FM-index counts of 500 patterns took not recorded, and one Aho-Corasick pass took not recorded, so the index wins on the query and the automaton is what I want when I have not paid for the build.
+Doubling sorts pairs with numpy, so the heavy work is in C, while radix doubling and DC3 do their counting in Python loops. That is why doubling's median of 32.932 seconds at 20 MB beat radix at 88.967 seconds and DC3 at 115.8 seconds, even though DC3 is the linear algorithm on paper. The space side of the choice goes the other way. The FM-index is 59,386,947 bytes at 20 MB, against 80,000,012 bytes for the int32 suffix array, which is the compression I wanted, but that smaller index is the slower count (138 microseconds against 12 microseconds). The watch list makes the same point once the index exists: repeated FM-index counts of 500 patterns took 0.0458 seconds, and one Aho-Corasick pass took 1.228 seconds, so the index wins on the query and the automaton is what I want when I have not paid for the build.
 
-{{RESULT:chart:e1_sa_build_time}}
+![e1_sa_build_time](../analysis/charts/e1_sa_build_time.png)
 
-{{RESULT:chart:e1_fm_phases}}
+![e1_fm_phases](../analysis/charts/e1_fm_phases.png)
 
 ## Space
 
-At 20 MB the text is {{RESULT:space_20mb_text_bytes}} bytes, the int32 suffix array is {{RESULT:space_20mb_sa_numpy_bytes}} bytes, the Python list is {{RESULT:space_20mb_sa_python_bytes}}, and the FM-index is {{RESULT:space_20mb_fm_bytes}} bytes ({{RESULT:space_20mb_bits_per_char}} wavelet bits per character).
+At 20 MB the text is 20,000,003 bytes, the int32 suffix array is 80,000,012 bytes, the Python list is not measured, and the FM-index is 59,386,947 bytes (6.892 wavelet bits per character).
 
-{{RESULT:chart:e2_space}}
+![e2_space](../analysis/charts/e2_space.png)
 
 ## Count, locate, watch list, sketch, blocks
 
-On the 20 MB prefix the workload median count is {{RESULT:cp:count_fm_20mb_workload_median_s}} for the FM-index, {{RESULT:cp:count_sa_20mb_workload_median_s}} for the suffix array, and {{RESULT:cp:count_find_20mb_workload_median_s}} for `str.find`.
+On the 20 MB prefix the workload median count is 138 microseconds for the FM-index, 12 microseconds for the suffix array, and 8,700 microseconds (0.0087 seconds) for `str.find`.
 
-{{RESULT:chart:e3_count_vs_size}}
+![e3_count_vs_size](../analysis/charts/e3_count_vs_size.png)
 
-{{RESULT:chart:e3_count_vs_length}}
+![e3_count_vs_length](../analysis/charts/e3_count_vs_length.png)
 
-Locate for "{{RESULT:locate_pattern}}" ({{RESULT:locate_hits}} hits) at k = 16 has a median of {{RESULT:locate_k16_median_s}} (standard deviation {{RESULT:locate_k16_std_s}}) and the samples are {{RESULT:locate_k16_sample_bytes}} bytes.
+Locate for "Accepted" (12 hits) at k = 16 has a median of 0.0568 seconds (standard deviation 723 microseconds) and the samples are 5,000,096 bytes.
 
-At 5 MB that locate time fell as k grew, from {{RESULT:locate_k4_median_s}} at k = 4 to {{RESULT:locate_k64_median_s}} at k = 64, which is the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause.
+At 5 MB that locate time fell as k grew, from 0.0681 seconds at k = 4 to 0.0169 seconds at k = 64, which is the opposite of the Week 14 curve. I did not expect this and I have not isolated the cause.
 
-{{RESULT:chart:e4_sample_tradeoff}}
+![e4_sample_tradeoff](../analysis/charts/e4_sample_tradeoff.png)
 
-On the 5 MB watch list, 500 patterns, one Aho-Corasick pass took {{RESULT:watch_5mb_aho_500_median_s}} (standard deviation {{RESULT:watch_5mb_aho_500_std_s}}) and repeated FM-index counts took {{RESULT:watch_5mb_fm_500_median_s}} (standard deviation {{RESULT:watch_5mb_fm_500_std_s}}).
+On the 5 MB watch list, 500 patterns, one Aho-Corasick pass took 1.228 seconds (standard deviation 0.0151 seconds) and repeated FM-index counts took 0.0458 seconds (standard deviation 900 microseconds).
 
-{{RESULT:chart:e5_watch}}
+![e5_watch](../analysis/charts/e5_watch.png)
 
-Sketch width 64: max overestimate {{RESULT:sketch_w64_max_overestimate}}, recall {{RESULT:sketch_w64_recall}}, table bytes {{RESULT:sketch_w64_bytes}}. Exact counter {{RESULT:sketch_exact_bytes}} bytes, {{RESULT:sketch_distinct}} distinct addresses, {{RESULT:sketch_updates}} updates, mean overestimate {{RESULT:sketch_w64_mean_overestimate}}.
+Sketch width 64: max overestimate 43,627, recall 1.0, table bytes 2,048. Exact counter 54,270 bytes, 480 distinct addresses, 172,606 updates, mean overestimate 2,217.5.
 
-{{RESULT:chart:e6_sketch}}
+![e6_sketch](../analysis/charts/e6_sketch.png)
 
-Count on the block index locates every hit so an overlap copy is dropped. One block locates every hit of the first analyst pattern in the whole prefix and took {{RESULT:block_single_query_median_s}}, while the smaller split took {{RESULT:block_small_query_median_s}}. The small-split build median was {{RESULT:block_small_build_median_s}} (standard deviation {{RESULT:block_small_build_std_s}}) and the one-block build median was {{RESULT:block_single_build_median_s}} (standard deviation {{RESULT:block_single_build_std_s}}). The gap on the query was more than I expected.
+Count on the block index locates every hit so an overlap copy is dropped. One block locates every hit of the first analyst pattern in the whole prefix and took 56.955 seconds, while the smaller split took 1.72 seconds. The small-split build median was 4.705 seconds (standard deviation 0.0162 seconds) and the one-block build median was 7.825 seconds (standard deviation 0.0479 seconds). The gap on the query was more than I expected.
 
-{{RESULT:chart:e8_blocks}}
+![e8_blocks](../analysis/charts/e8_blocks.png)
 
 The CSV files and the Markdown tables with every row are in `analysis/tables/` and `results/processed/`. Raw trials are in `results/raw/trials.csv`.
