@@ -38,6 +38,24 @@ _REL_MASTER = (
     "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster"
 )
 _REL_THEME = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+_REL_PRES_PROPS = (
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps"
+)
+_REL_VIEW_PROPS = (
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps"
+)
+_REL_TABLE_STYLES = (
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/tableStyles"
+)
+_TYPE_PRES_PROPS = (
+    "application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"
+)
+_TYPE_VIEW_PROPS = (
+    "application/vnd.openxmlformats-officedocument.presentationml.viewProps+xml"
+)
+_TYPE_TABLE_STYLES = (
+    "application/vnd.openxmlformats-officedocument.presentationml.tableStyles+xml"
+)
 _REL_IMAGE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"
 
 
@@ -176,6 +194,9 @@ def write_pptx(path: Path, slides: list[Slide]) -> None:
         "docProps/app.xml": _app_props(len(slides)),
         "ppt/presentation.xml": _presentation(len(slides)),
         "ppt/_rels/presentation.xml.rels": _presentation_rels(len(slides)),
+        "ppt/presProps.xml": _PRES_PROPS,
+        "ppt/viewProps.xml": _VIEW_PROPS,
+        "ppt/tableStyles.xml": _TABLE_STYLES,
         "ppt/theme/theme1.xml": _THEME,
         "ppt/slideMasters/slideMaster1.xml": _MASTER,
         "ppt/slideMasters/_rels/slideMaster1.xml.rels": _MASTER_RELS,
@@ -324,6 +345,10 @@ def _content_types(slide_count: int) -> str:
         '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="%s"/>'
         % _TYPE_LAYOUT,
         '<Override PartName="/ppt/theme/theme1.xml" ContentType="%s"/>' % _TYPE_THEME,
+        '<Override PartName="/ppt/presProps.xml" ContentType="%s"/>' % _TYPE_PRES_PROPS,
+        '<Override PartName="/ppt/viewProps.xml" ContentType="%s"/>' % _TYPE_VIEW_PROPS,
+        '<Override PartName="/ppt/tableStyles.xml" ContentType="%s"/>'
+        % _TYPE_TABLE_STYLES,
         '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>',
         '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>',
     ]
@@ -365,7 +390,7 @@ def _presentation(slide_count: int) -> str:
         'saveSubsetFonts="1">'
         '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>'
         "<p:sldIdLst>%s</p:sldIdLst>"
-        '<p:sldSz cx="%d" cy="%d" type="widescreen"/>'
+        '<p:sldSz cx="%d" cy="%d"/>'
         '<p:notesSz cx="6858000" cy="9144000"/>'
         "</p:presentation>" % ("".join(ids), _SLIDE_CX, _SLIDE_CY)
     )
@@ -381,6 +406,23 @@ def _presentation_rels(slide_count: int) -> str:
             '<Relationship Id="rId%d" Type="%s" Target="slides/slide%d.xml"/>'
             % (index + 1, _REL_SLIDE, index)
         )
+    base = slide_count + 2
+    rels.append(
+        '<Relationship Id="rId%d" Type="%s" Target="presProps.xml"/>'
+        % (base, _REL_PRES_PROPS)
+    )
+    rels.append(
+        '<Relationship Id="rId%d" Type="%s" Target="viewProps.xml"/>'
+        % (base + 1, _REL_VIEW_PROPS)
+    )
+    rels.append(
+        '<Relationship Id="rId%d" Type="%s" Target="theme/theme1.xml"/>'
+        % (base + 2, _REL_THEME)
+    )
+    rels.append(
+        '<Relationship Id="rId%d" Type="%s" Target="tableStyles.xml"/>'
+        % (base + 3, _REL_TABLE_STYLES)
+    )
     return (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<Relationships xmlns="%s">%s</Relationships>' % (_NS_REL, "".join(rels))
@@ -411,6 +453,65 @@ def _app_props(slide_count: int) -> str:
         "<Slides>%d</Slides>"
         "<Company>Concordia University Texas</Company>"
         "</Properties>" % slide_count
+    )
+
+
+def _text_styles() -> str:
+    """Master text styles: title, body, and other, nine levels each."""
+
+    run = (
+        '<a:defRPr sz="%d" kern="1200"><a:solidFill><a:schemeClr val="tx1"/>'
+        '</a:solidFill><a:latin typeface="+%s-lt"/><a:ea typeface="+%s-ea"/>'
+        '<a:cs typeface="+%s-cs"/></a:defRPr>'
+    )
+    flags = 'defTabSz="457200" rtl="0" eaLnBrk="1" latinLnBrk="0" hangingPunct="1"'
+    title = (
+        '<a:lvl1pPr algn="ctr" %s><a:spcBef><a:spcPct val="0"/></a:spcBef>'
+        "<a:buNone/>%s</a:lvl1pPr>" % (flags, run % (4400, "mj", "mj", "mj"))
+    )
+    body_levels = [
+        (342900, -342900, 3200, "\u2022"),
+        (742950, -285750, 2800, "\u2013"),
+        (1143000, -228600, 2400, "\u2022"),
+        (1600200, -228600, 2000, "\u2013"),
+        (2057400, -228600, 2000, "\u00bb"),
+        (2514600, -228600, 2000, "\u2022"),
+        (2971800, -228600, 2000, "\u2022"),
+        (3429000, -228600, 2000, "\u2022"),
+        (3886200, -228600, 2000, "\u2022"),
+    ]
+    body = []
+    for level, (left, indent, size, bullet) in enumerate(body_levels, start=1):
+        body.append(
+            '<a:lvl%dpPr marL="%d" indent="%d" algn="l" %s>'
+            '<a:spcBef><a:spcPct val="20000"/></a:spcBef>'
+            '<a:buFont typeface="Arial"/><a:buChar char="%s"/>%s</a:lvl%dpPr>'
+            % (
+                level,
+                left,
+                indent,
+                flags,
+                bullet,
+                run % (size, "mn", "mn", "mn"),
+                level,
+            )
+        )
+    other = ['<a:defPPr><a:defRPr lang="en-US"/></a:defPPr>']
+    for level in range(1, 10):
+        other.append(
+            '<a:lvl%dpPr marL="%d" algn="l" %s>%s</a:lvl%dpPr>'
+            % (
+                level,
+                (level - 1) * 457200,
+                flags,
+                run % (1800, "mn", "mn", "mn"),
+                level,
+            )
+        )
+    return (
+        "<p:txStyles><p:titleStyle>%s</p:titleStyle><p:bodyStyle>%s</p:bodyStyle>"
+        "<p:otherStyle>%s</p:otherStyle></p:txStyles>"
+        % (title, "".join(body), "".join(other))
     )
 
 
@@ -447,8 +548,9 @@ _MASTER = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   </p:spTree></p:cSld>
   <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
   <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+  %s
 </p:sldMaster>
-"""
+""" % _text_styles()
 
 _THEME = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="LogSieve">
@@ -471,30 +573,18 @@ _THEME = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
       <a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
       <a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
     </a:fontScheme>
-    <a:fmtScheme name="LogSieve">
-      <a:fillStyleLst>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-      </a:fillStyleLst>
-      <a:lnStyleLst>
-        <a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
-        <a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
-        <a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>
-      </a:lnStyleLst>
-      <a:effectStyleLst>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-        <a:effectStyle><a:effectLst/></a:effectStyle>
-      </a:effectStyleLst>
-      <a:bgFillStyleLst>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-        <a:solidFill><a:schemeClr val="phClr"/></a:solidFill>
-      </a:bgFillStyleLst>
-    </a:fmtScheme>
+    <a:fmtScheme name="LogSieve"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="50000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="35000"><a:schemeClr val="phClr"><a:tint val="37000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:tint val="15000"/><a:satMod val="350000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="16200000" scaled="1"/></a:gradFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="100000"/><a:shade val="100000"/><a:satMod val="130000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:tint val="50000"/><a:shade val="100000"/><a:satMod val="350000"/></a:schemeClr></a:gs></a:gsLst><a:lin ang="16200000" scaled="0"/></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"><a:shade val="95000"/><a:satMod val="105000"/></a:schemeClr></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="25400" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="38100" cap="flat" cmpd="sng" algn="ctr"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="20000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="38000"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="23000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="35000"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad="40000" dist="23000" dir="5400000" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="35000"/></a:srgbClr></a:outerShdw></a:effectLst><a:scene3d><a:camera prst="orthographicFront"><a:rot lat="0" lon="0" rev="0"/></a:camera><a:lightRig rig="threePt" dir="t"><a:rot lat="0" lon="0" rev="1200000"/></a:lightRig></a:scene3d><a:sp3d><a:bevelT w="63500" h="25400"/></a:sp3d></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="40000"/><a:satMod val="350000"/></a:schemeClr></a:gs><a:gs pos="40000"><a:schemeClr val="phClr"><a:tint val="45000"/><a:shade val="99000"/><a:satMod val="350000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="20000"/><a:satMod val="255000"/></a:schemeClr></a:gs></a:gsLst><a:path path="circle"><a:fillToRect l="50000" t="-80000" r="50000" b="180000"/></a:path></a:gradFill><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:schemeClr val="phClr"><a:tint val="80000"/><a:satMod val="300000"/></a:schemeClr></a:gs><a:gs pos="100000"><a:schemeClr val="phClr"><a:shade val="30000"/><a:satMod val="200000"/></a:schemeClr></a:gs></a:gsLst><a:path path="circle"><a:fillToRect l="50000" t="50000" r="50000" b="50000"/></a:path></a:gradFill></a:bgFillStyleLst></a:fmtScheme>
   </a:themeElements>
   <a:objectDefaults/>
   <a:extraClrSchemeLst/>
 </a:theme>
 """
+
+_PRES_PROPS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:extLst><p:ext uri="{E76CE94A-603C-4142-B9EB-6D1370010A27}"><p14:discardImageEditData xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="0"/></p:ext><p:ext uri="{D31A062A-798A-4329-ABDD-BBA856620510}"><p14:defaultImageDpi xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" val="0"/></p:ext></p:extLst></p:presentationPr>"""
+
+_VIEW_PROPS = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:viewPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" lastView="sldThumbnailView"><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:slideViewPr><p:cSldViewPr snapToGrid="0" snapToObjects="1"><p:cViewPr varScale="1"><p:scale><a:sx n="124" d="100"/><a:sy n="124" d="100"/></p:scale><p:origin x="-1512" y="-112"/></p:cViewPr><p:guideLst><p:guide orient="horz" pos="2160"/><p:guide pos="2880"/></p:guideLst></p:cSldViewPr></p:slideViewPr><p:notesTextViewPr><p:cViewPr><p:scale><a:sx n="100" d="100"/><a:sy n="100" d="100"/></p:scale><p:origin x="0" y="0"/></p:cViewPr></p:notesTextViewPr><p:gridSpacing cx="76200" cy="76200"/></p:viewPr>"""
+
+_TABLE_STYLES = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>"""
