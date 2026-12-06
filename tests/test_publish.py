@@ -207,7 +207,7 @@ def test_sources_drop_stale_lines():
     assert "Until that command runs" not in summary
     assert "{{RESULT:hostname}}" not in summary
     assert "Executive summary" in report
-    assert "In my work, a lot of the day is logs." in report
+    assert "A lot of my workday starts with a simple question about a log." in report
     assert "Week 15 draft" not in report
     assert "still does not beat" not in report
     assert "filled from the saved metrics" not in report

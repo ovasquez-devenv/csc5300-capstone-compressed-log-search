@@ -421,6 +421,48 @@ def _refresh_watch_chart(output_root: Path, metrics: dict[str, str]) -> None:
     )
 
 
+def _refresh_sketch_chart(output_root: Path, metrics: dict[str, str]) -> None:
+    """Redraw the Count-Min chart from the saved CSV, without timing."""
+
+    csv_path = output_root / "results" / "processed" / "sketch.csv"
+    if not csv_path.is_file():
+        csv_path = output_root / "analysis" / "tables" / "sketch.csv"
+    if not csv_path.is_file():
+        return
+    import csv
+
+    from logsieve.charts import chart_sketch
+
+    with csv_path.open(encoding="utf-8", newline="") as handle:
+        loaded = list(csv.DictReader(handle))
+    parsed = []
+    for row in loaded:
+        if not row.get("width"):
+            continue
+        parsed.append(
+            {
+                "width": int(float(row["width"])),
+                "max_overestimate": float(row["max_overestimate"]),
+                "recall": float(row["recall"]),
+            }
+        )
+    if not parsed:
+        return
+    seed_text = str(metrics.get("seed", "5300")).replace(",", "")
+    repeat_text = str(metrics.get("repeats", "5")).replace(",", "")
+    try:
+        seed = int(float(seed_text))
+        repeats = int(float(repeat_text))
+    except ValueError:
+        seed, repeats = 5300, 5
+    chart_sketch(
+        output_root / "analysis" / "charts" / "e6_sketch.png",
+        parsed,
+        seed,
+        repeats,
+    )
+
+
 def publish(
     repo: Path, output_root: Path, metrics: dict[str, str], chart_dir: Path
 ) -> dict[str, str]:
@@ -433,6 +475,7 @@ def publish(
     metrics = dict(metrics)
     metrics.update(narrative_metrics(metrics))
     _refresh_watch_chart(output_root, metrics)
+    _refresh_sketch_chart(output_root, metrics)
     summary_template = (repo / "analysis" / "templates" / "summary.md").read_text(
         encoding="utf-8"
     )
