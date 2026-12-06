@@ -228,3 +228,19 @@ def test_watch_chart_keeps_prefix_sizes_apart():
     assert "kmp (1mb)" in names
     assert "kmp (5mb)" in names
     assert len([name for name in names if name.startswith("kmp")]) == 2
+
+
+def test_watch_chart_draws_one_and_two_prefix_sizes(tmp_path):
+    from logsieve.charts import chart_watch
+
+    one = [
+        {"method": "aho", "label": "5mb", "patterns": n, "median_seconds": 0.1 * n, "std_seconds": 0.01}
+        for n in (10, 100, 500)
+    ]
+    two = one + [
+        {"method": "aho", "label": "1mb", "patterns": n, "median_seconds": 0.05 * n, "std_seconds": 0.0}
+        for n in (10, 100, 500)
+    ]
+    assert chart_watch(tmp_path / "one.png", one, 5300, 5)
+    assert chart_watch(tmp_path / "two.png", two, 5300, 5)
+    assert (tmp_path / "one.png").exists() and (tmp_path / "two.png").exists()
