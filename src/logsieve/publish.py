@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from logsieve.office_pptx import Deck
+from logsieve.office_pptx import Deck, fit_in_frame, png_pixel_size
 
 _TOKEN = re.compile(r"\{\{RESULT:([^{}]+)\}\}")
 _IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
@@ -952,6 +952,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         name = token.split(":")[-1]
         path = chart_dir / ("%s.png" % name)
         if path.is_file():
+            x, y, w, h = fit_in_frame(x, y, w, h, *png_pixel_size(path.read_bytes()))
             slide.picture(str(path), x, y, w, h)
             return
         slide.rect(x, y, w, h, WHITE, line=TEAL, rounded=True)

@@ -8,6 +8,7 @@ Coordinates passed to ``Slide`` are inches. The slide size is widescreen
 
 from __future__ import annotations
 
+import struct
 import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -65,6 +66,43 @@ def _emu(inches: float) -> int:
 
 def _xml(text: str) -> str:
     return escape(text, {"'": "&apos;", '"': "&quot;"})
+
+
+def png_pixel_size(data: bytes) -> tuple[int, int]:
+    """Return the width and height from a PNG IHDR chunk."""
+
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError("not a PNG image")
+    width, height = struct.unpack(">II", data[16:24])
+    if width < 1 or height < 1:
+        raise ValueError("PNG has no width or height")
+    return width, height
+
+
+def fit_in_frame(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    pixel_width: int,
+    pixel_height: int,
+) -> tuple[float, float, float, float]:
+    """Fit ``pixel_width`` by ``pixel_height`` inside the frame, centered."""
+
+    scale = min(w / pixel_width, h / pixel_height)
+    width = pixel_width * scale
+    height = pixel_height * scale
+    return x + (w - width) / 2, y + (h - height) / 2, width, height
+
+
+def _fitted_picture(shape: dict, data: bytes) -> dict:
+    width, height = png_pixel_size(data)
+    x, y, w, h = fit_in_frame(
+        shape["x"], shape["y"], shape["w"], shape["h"], width, height
+    )
+    placed = dict(shape)
+    placed.update(x=x, y=y, w=w, h=h)
+    return placed
 
 
 class Slide:
@@ -228,13 +266,14 @@ def _slide_parts(
     for shape in slide.shapes:
         if shape["kind"] == "picture":
             raw = Path(shape["path"]).read_bytes()
+            placed = _fitted_picture(shape, raw)
             media_name = "image%d.png" % image_index
             media.append(("ppt/media/" + media_name, raw))
             rels.append(
                 '<Relationship Id="rId%d" Type="%s" Target="../media/%s"/>'
                 % (rel_id, _REL_IMAGE, media_name)
             )
-            body.append(_picture_xml(shape_id, shape, "rId%d" % rel_id))
+            body.append(_picture_xml(shape_id, placed, "rId%d" % rel_id))
             image_index += 1
             rel_id += 1
         elif shape["kind"] == "rect":

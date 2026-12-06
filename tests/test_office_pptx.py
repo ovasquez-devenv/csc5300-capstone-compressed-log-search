@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
-from logsieve.office_pptx import Deck
+from logsieve.office_pptx import Deck, fit_in_frame, png_pixel_size
 
 _P = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
 _CT = "{http://schemas.openxmlformats.org/package/2006/content-types}"
@@ -82,3 +82,41 @@ def test_every_relationship_target_and_content_type_resolves(tmp_path: Path):
                 assert target in names
         first = bundle.namelist()[0]
     assert first == "[Content_Types].xml"
+
+
+_A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+_EMU = 914400
+
+
+def _png(path: Path, width: int, height: int) -> None:
+    from PIL import Image
+
+    Image.new("RGB", (width, height), "white").save(path)
+
+
+def test_png_pixel_size_reads_the_ihdr_header(tmp_path: Path):
+    path = tmp_path / "wide.png"
+    _png(path, 16, 8)
+    assert png_pixel_size(path.read_bytes()) == (16, 8)
+
+
+def test_picture_fits_inside_the_frame_and_keeps_its_shape(tmp_path: Path):
+    image = tmp_path / "wide.png"
+    _png(image, 16, 8)
+    assert fit_in_frame(1, 1, 4, 4, 16, 8) == (1.0, 2.0, 4.0, 2.0)
+    deck = Deck()
+    slide = deck.add_slide()
+    slide.text(0.5, 0.3, 9, 0.6, "Title", size=30, bold=True)
+    slide.picture(str(image), 1, 1, 4, 4)
+    out = tmp_path / "fit.pptx"
+    deck.save(out)
+    with zipfile.ZipFile(out) as bundle:
+        root = ElementTree.fromstring(bundle.read("ppt/slides/slide1.xml"))
+        text = root.find(".//" + _A + "t")
+        off = root.find(".//" + _P + "pic/" + _P + "spPr/" + _A + "xfrm/" + _A + "off")
+        ext = root.find(".//" + _P + "pic/" + _P + "spPr/" + _A + "xfrm/" + _A + "ext")
+    assert text is not None and text.text == "Title"
+    assert off.get("x") == str(int(round(1.0 * _EMU)))
+    assert off.get("y") == str(int(round(2.0 * _EMU)))
+    assert ext.get("cx") == str(int(round(4.0 * _EMU)))
+    assert ext.get("cy") == str(int(round(2.0 * _EMU)))
