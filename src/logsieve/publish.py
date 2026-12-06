@@ -1005,11 +1005,11 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "In my work, a lot of the day is logs. The questions are exact.",
-            "Did this address show up? Did this user fail a password? Is this short token anywhere in yesterday's record?",
-            "The strings are pieces of a line, not whole words an inverted index would have stored.",
-            "A full scan answers the question, and it rereads the file for the next question.",
-            "LogSieve builds an index once, then counts and locates those pieces without scanning the log again.",
+            "A big part of my day at work is reading logs, and the questions I ask them are exact.",
+            "Did this address show up? Did this user fail a password? Is this short token anywhere in yesterday's log?",
+            "Those strings are usually pieces of a line, so an index built on whole words cannot find them.",
+            "That leaves a full scan, which works, but it rereads the whole file every time I ask a new question.",
+            "LogSieve fixes that by building the index once, so every question after that is answered from the index instead of the log.",
         ],
         size=22,
     )
@@ -1023,6 +1023,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
+            "To see whether building the index once is worth it, I measured four things.",
             "1. How does Ferragina-Manzini index (FM-index) count time compare with a scan and with a plain suffix array as the log grows?",
             "2. How much space does the compressed index save against a suffix array, once real bytes are counted?",
             "3. How does the suffix array sample rate trade locate speed for memory?",
@@ -1040,7 +1041,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         7.3,
         5.5,
         [
-            "Ingest joins the lines and appends one sentinel byte.",
+            "Here is how LogSieve turns a log file into something it can search. Ingest joins the lines and appends one sentinel byte.",
             "A suffix array is built by doubling, by radix doubling, or by DC3.",
             "The Burrows-Wheeler Transform is stored in a wavelet tree.",
             "Backward search counts. A sampled suffix array locates.",
@@ -1068,7 +1069,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "Prefix doubling (Manber and Myers; Amakobe section 10.5) is the Week 14 builder. One pass is a comparison sort, so the build is O(n log squared n).",
+            "Everything starts with the suffix array, and I built it three ways. Prefix doubling (Manber and Myers; Amakobe section 10.5) is the Week 14 builder. One pass is a comparison sort, so the build is O(n log squared n).",
             "Radix doubling uses a counting sort on each rank. There are O(log n) passes, so the build is O(n log n).",
             "DC3 (difference cover modulo 3; Kärkkäinen, Sanders, and Burkhardt, 2006) sorts suffixes in linear time by recursing on two of every three positions.",
             "The Burrows-Wheeler Transform is one pass over the suffix array. The inverse is the LF map, kept so a round trip test can fail loudly.",
@@ -1086,7 +1087,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "Ferragina and Manzini count a pattern from the right. Each step is a rank on the BWT.",
+            "The suffix array is too big to keep, so the FM-index replaces it. Ferragina and Manzini count a pattern from the right. Each step is a rank on the BWT.",
             "The wavelet tree answers that rank in O(log sigma). A pattern of length m therefore counts in O(m log sigma).",
             "Locate walks the LF map until it hits a sampled suffix array row. With sample rate k, one hit is O(k log sigma).",
             "The rank directory samples the 1-bit count every 512 bits (Amakobe section 12.5.2 and section 12.5.3).",
@@ -1104,7 +1105,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "The naive scan, Knuth-Morris-Pratt (KMP; Amakobe section 10.3), str.find, and Aho-Corasick answer the same count.",
+            "To know whether the index is really faster, I kept the tools it replaces as controls. The naive scan, Knuth-Morris-Pratt (KMP; Amakobe section 10.3), str.find, and Aho-Corasick answer the same count.",
             "Aho-Corasick reads the text once for a whole watch list. That is the right comparison when there is no index yet.",
             "The Count-Min sketch (Amakobe section 13.4.2) estimates address frequencies. It now keeps a candidate list while the stream is read.",
             "A block index splits a long text into FM-indexes with an overlap, for the case where one index does not fit.",
@@ -1122,7 +1123,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.5,
         [
-            "These numbers are from my Windows 11 PC, CPython 3.14.7, seed 5300, five trials.",
+            "The Week 14 run was a first look on a smaller prefix. These numbers are from my Windows 11 PC, CPython 3.14.7, seed 5300, five trials.",
             "On the 50,000 line OpenSSH prefix (5,561,038 bytes) the FM-index build median is 7.855 seconds. The mean is 7.948 seconds, the standard deviation is 0.205 seconds, and the interquartile range (IQR) is 0.329 seconds.",
             "Count, median across the workload: suffix array 0.0092 ms, FM-index 0.103 ms, str.find 1.957 ms, naive scan 30.44 ms, KMP 236.6 ms.",
             "Space on that prefix: FM-index 16,296,974 bytes, int32 suffix array 22,244,152 bytes, Python list of the same array 200,197,424 bytes.",
@@ -1131,6 +1132,25 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         size=18,
     )
     footer(slide, 8)
+
+    slide = add_slide()
+    header(slide, "What the full run recorded")
+    slide.bullets(
+        0.55,
+        1.2,
+        6.3,
+        5.5,
+        [
+            "After that first look, the full run scaled up to the whole test plan. It used prefixes near 1, 2, 5, 10, and 20 MB of the OpenSSH log, five trials after one warmup, seed 5300.",
+            "Every timed series stores the mean, the sample standard deviation, the median, the minimum, and the maximum.",
+            "Sample rates 4, 8, 16, 32, and 64 on the 5 MB target. Watch lists through 500 patterns. Sketch widths 64, 256, 1024, and 4096.",
+            "Block sizes 256 KB, 1 MB, and 4 MB, plus one block for the whole prefix.",
+            "Counts were checked against the scan before a timing was kept.",
+        ],
+        size=16,
+    )
+    chart_or_token(slide, "chart:e2_space", 6.9, 1.2, 6.0, 5.4)
+    footer(slide, 9)
 
     slide = add_slide()
     header(slide, "Week 15 results")
@@ -1146,28 +1166,28 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         6.3,
         5.6,
         [
-            "Build at 20 MB. Doubling %s, radix %s, DC3 %s. Doubling is fastest."
+            "At 20 MB, doubling built the suffix array in %s, radix in %s, and DC3 in %s, so doubling was fastest."
             % (
                 value("sa_doubling_20mb_median_s"),
                 value("sa_radix_20mb_median_s"),
                 value("sa_dc3_20mb_median_s"),
             ),
-            "Count at 20 MB. FM-index %s, suffix array %s, str.find %s."
+            "Counting at 20 MB took %s with the FM-index, %s with the suffix array, and %s with str.find."
             % (
                 count_value("count_fm_20mb_workload_median_s"),
                 count_value("count_sa_20mb_workload_median_s"),
                 count_value("count_find_20mb_workload_median_s"),
             ),
-            "Space at 20 MB. FM-index %s bytes. Int32 suffix array %s bytes."
+            "For space at 20 MB, the FM-index used %s bytes against %s bytes for the int32 suffix array."
             % (value("space_20mb_fm_bytes"), value("space_20mb_sa_numpy_bytes")),
-            "Locate at 5 MB fell from %s at k = 4 to %s at k = 64. I did not expect that."
+            "Locate at 5 MB fell from %s at k = 4 to %s at k = 64, which I did not expect."
             % (value("locate_k4_median_s"), value("locate_k64_median_s")),
-            "500 patterns. Aho-Corasick %s. FM-index %s."
+            "For a 500 pattern watch list, Aho-Corasick took %s and the FM-index took %s."
             % (
                 value("watch_5mb_aho_500_median_s"),
                 value("watch_5mb_fm_500_median_s"),
             ),
-            "One block query %s. Smaller split %s."
+            "One block answered a query in %s, and the smaller split took %s."
             % (
                 value("block_single_query_median_s"),
                 value("block_small_query_median_s"),
@@ -1177,25 +1197,6 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
     )
     chart_or_token(slide, "chart:e1_sa_build_time", 6.9, 1.15, 6.0, 2.7)
     chart_or_token(slide, "chart:e3_count_vs_size", 6.9, 4.0, 6.0, 2.55)
-    footer(slide, 9)
-
-    slide = add_slide()
-    header(slide, "What the full run recorded")
-    slide.bullets(
-        0.55,
-        1.2,
-        6.3,
-        5.5,
-        [
-            "Prefixes near 1, 2, 5, 10, and 20 MB of the OpenSSH log, five trials after one warmup, seed 5300.",
-            "Every timed series stores the mean, the sample standard deviation, the median, the minimum, and the maximum.",
-            "Sample rates 4, 8, 16, 32, and 64 on the 5 MB target. Watch lists through 500 patterns. Sketch widths 64, 256, 1024, and 4096.",
-            "Block sizes 256 KB, 1 MB, and 4 MB, plus one block for the whole prefix.",
-            "Counts were checked against the scan before a timing was kept.",
-        ],
-        size=16,
-    )
-    chart_or_token(slide, "chart:e2_space", 6.9, 1.2, 6.0, 5.4)
     footer(slide, 10)
 
     slide = add_slide()
@@ -1206,7 +1207,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         12.2,
         5.4,
         [
-            "Week 16 writes the threats to validity against these numbers (Amakobe section 15.5 and section 15.7).",
+            "These results lead into Week 16, where I write the threats to validity against these numbers (Amakobe section 15.5 and section 15.7).",
             "Internal: the central processing unit (CPU) is not pinned, the file cache is warm, and KMP is a Python loop while str.find is C.",
             "External: one PC and one family of logs. A different machine means regenerating the comma-separated values (CSV) files.",
             "A Huffman shaped wavelet and suffix array induced sorting (SA-IS) are later options. They are not in this report.",
@@ -1222,7 +1223,7 @@ def build_slides(target: Path, metrics: dict[str, str], chart_dir: Path) -> None
         1.6,
         12,
         1.2,
-        "I can walk through backward search, the sample rate tradeoff, or the Week 14 table.",
+        "I can walk through backward search, the sample rate tradeoff, or the Week 15 results.",
         size=26,
         color=NAVY,
     )

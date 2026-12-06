@@ -72,11 +72,11 @@ def test_publish_only_fills_summary_pdf_and_slides(tmp_path: Path):
     assert "ppt/slides/slide1.xml" in names
     assert "ppt/slides/slide12.xml" in names
     assert "ppt/slides/slide13.xml" not in names
-    slide9 = deck.read("ppt/slides/slide9.xml").decode("utf-8")
-    assert "9.5" in slide9
-    assert "DC3 12" in slide9
+    slide10 = deck.read("ppt/slides/slide10.xml").decode("utf-8")
+    assert "9.5" in slide10
+    assert "DC3 in 12" in slide10
     assert "ppt/media/image1.png" in names
-    ElementTree.fromstring(slide9)
+    ElementTree.fromstring(slide10)
     ElementTree.fromstring(deck.read("[Content_Types].xml"))
 
     code = main(["--publish-only", "--output-root", str(tmp_path / "missing")])
