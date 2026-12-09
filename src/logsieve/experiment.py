@@ -90,10 +90,12 @@ def fmt_seconds(value: float) -> str:
 
 
 def fmt_int(value: float | int) -> str:
+    """Round to an integer and add thousands separators."""
     return "{:,}".format(int(round(float(value))))
 
 
 def fmt_ratio(value: float) -> str:
+    """Four decimal places, for ratios and bits per character."""
     return "%.4f" % value
 
 
@@ -1324,6 +1326,9 @@ def main(argv: list[str] | None = None) -> int:
         print("wrote %s" % published["summary_md"])
         print("wrote %s" % published["report_pdf"])
         print("wrote %s" % published["slides"])
+        for key in ("final_report_pdf", "final_slides"):
+            if key in published:
+                print("wrote %s" % published[key])
         return 0
     summary = run_week15(
         config_path=args.config,

@@ -30,7 +30,9 @@ matplotlib.rcParams.update(
 _COLORS = ("#1B3A4B", "#2F6F7E", "#B0862C", "#8C4A3A", "#4D6A4B", "#5C6B73")
 
 
-def _annotate(ax, seed: int, repeats: int) -> None:
+def _annotate(ax: "plt.Axes", seed: int, repeats: int) -> None:
+    """Write the seed and the trial count in the corner of a chart."""
+
     ax.text(
         0.01,
         0.02,
@@ -41,7 +43,9 @@ def _annotate(ax, seed: int, repeats: int) -> None:
     )
 
 
-def _save(fig, path: Path) -> str:
+def _save(fig: "plt.Figure", path: Path) -> str:
+    """Lay out, save at 140 dots per inch, and close one figure."""
+
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
@@ -415,5 +419,128 @@ def chart_blocks(path: Path, rows: list[dict], seed: int, repeats: int) -> str |
     handles2, labels2 = ax2.get_legend_handles_labels()
     ax.legend(handles + handles2, labels + labels2, loc="best")
     ax.set_title("Block FM-index build and query time")
+    _annotate(ax, seed, repeats)
+    return _save(fig, path)
+
+
+_METHOD_NAMES = {
+    "fm": "FM-index",
+    "sa": "suffix array",
+    "find": "str.find",
+    "naive": "naive scan",
+    "kmp": "KMP",
+}
+
+
+def chart_build_variance(
+    path: Path, rows: list[dict], seed: int, repeats: int
+) -> str | None:
+    """Coefficient of variation of each suffix array build, grouped by size.
+
+    The bar height is the sample standard deviation over the mean, as a
+    percent, so a reader can see how much the trials moved at each size.
+    """
+
+    if not rows:
+        return None
+    labels: list[str] = []
+    for row in sorted(rows, key=lambda row: row["text_bytes"]):
+        if row["label"] not in labels:
+            labels.append(row["label"])
+    algorithms: list[str] = []
+    for row in rows:
+        if row["algorithm"] not in algorithms:
+            algorithms.append(row["algorithm"])
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    xpos = np.arange(len(labels))
+    width = 0.8 / max(1, len(algorithms))
+    for index, (color, algorithm) in enumerate(zip(_COLORS, algorithms)):
+        lookup = {
+            row["label"]: row["cv_pct"] for row in rows if row["algorithm"] == algorithm
+        }
+        heights = [lookup.get(label, 0.0) for label in labels]
+        ax.bar(
+            xpos + (index - (len(algorithms) - 1) / 2) * width,
+            heights,
+            width,
+            label=algorithm,
+            color=color,
+        )
+    ax.set_xticks(xpos, [label.replace("mb", " MB") for label in labels])
+    ax.set_xlabel("prefix size target")
+    ax.set_ylabel("coefficient of variation (percent of the mean)")
+    ax.set_title("Run to run spread of the suffix array build")
+    ax.legend(title="builder", loc="upper right")
+    _annotate(ax, seed, repeats)
+    return _save(fig, path)
+
+
+def chart_count_methods(
+    path: Path, rows: list[dict], seed: int, repeats: int
+) -> str | None:
+    """Every count method at one prefix, on a log scale, with error bars."""
+
+    if not rows:
+        return None
+    order = ["sa", "fm", "find", "naive", "kmp"]
+    rows = sorted(
+        rows,
+        key=lambda row: order.index(row["method"]) if row["method"] in order else 99,
+    )
+    names = [_METHOD_NAMES.get(row["method"], row["method"]) for row in rows]
+    medians = [row["median_seconds"] * 1000.0 for row in rows]
+    stds = [row["std_seconds"] * 1000.0 for row in rows]
+    workload = [row["workload_median_seconds"] * 1000.0 for row in rows]
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    xpos = np.arange(len(names))
+    ax.bar(
+        xpos - 0.2,
+        medians,
+        0.4,
+        yerr=_yerr(medians, stds),
+        capsize=4,
+        color=_COLORS[1],
+        label="focus pattern median (error bar is the standard deviation)",
+    )
+    ax.bar(xpos + 0.2, workload, 0.4, color=_COLORS[2], label="workload median")
+    ax.set_yscale("log")
+    ax.set_xticks(xpos, names)
+    ax.set_ylabel("count time (milliseconds, log scale)")
+    ax.set_title("Count time by method at the 5 MB prefix")
+    ax.legend(loc="upper left", fontsize=9)
+    _annotate(ax, seed, repeats)
+    return _save(fig, path)
+
+
+def chart_breakeven(
+    path: Path, rows: list[dict], seed: int, repeats: int
+) -> str | None:
+    """Queries needed before the FM-index build pays for itself, by size."""
+
+    if not rows:
+        return None
+    fig, ax = plt.subplots(figsize=(8, 5))
+    baselines: list[str] = []
+    for row in rows:
+        if row["baseline"] not in baselines:
+            baselines.append(row["baseline"])
+    for color, baseline in zip(_COLORS, baselines):
+        subset = sorted(
+            (row for row in rows if row["baseline"] == baseline),
+            key=lambda row: row["text_bytes"],
+        )
+        ax.plot(
+            [row["text_bytes"] for row in subset],
+            [row["queries"] for row in subset],
+            marker="o",
+            color=color,
+            label="against %s" % _METHOD_NAMES.get(baseline, baseline),
+        )
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel("text bytes (log scale)")
+    ax.set_ylabel("count queries to repay the build (log scale)")
+    ax.set_title("Break even point of the FM-index build")
+    ax.legend(loc="upper left")
     _annotate(ax, seed, repeats)
     return _save(fig, path)

@@ -63,7 +63,7 @@ class BlockFMIndex:
         overlap: int = 256,
         sample_rate: int = 16,
         sa_algorithm: str = "doubling",
-    ):
+    ) -> None:
         if not isinstance(text, (bytes, bytearray)):
             raise TypeError("block index text must be bytes")
         if isinstance(block_bytes, bool) or not isinstance(block_bytes, int):

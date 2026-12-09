@@ -32,7 +32,7 @@ class RankBitVector:
     words. select1 is O(log n) rank calls.
     """
 
-    def __init__(self, bits: np.ndarray):
+    def __init__(self, bits: np.ndarray) -> None:
         raw = np.ascontiguousarray(bits, dtype=np.uint8)
         if raw.ndim != 1:
             raise ValueError("bit vector must be one-dimensional")
@@ -70,6 +70,7 @@ class RankBitVector:
         return int(self.words.nbytes + self.samples.nbytes)
 
     def rank1(self, i: int) -> int:
+        """Number of 1 bits in positions 0 up to but not including ``i``."""
         if i <= 0 or self.n == 0:
             return 0
         if i > self.n:
@@ -88,6 +89,7 @@ class RankBitVector:
         return total
 
     def access(self, i: int) -> int:
+        """Bit at position ``i``."""
         if i < 0 or i >= self.n:
             raise IndexError("bit index %d out of range" % i)
         return (int(self.words[i >> 6]) >> (i & 63)) & 1
@@ -108,6 +110,7 @@ class RankBitVector:
         return lo - 1
 
     def rank0(self, i: int) -> int:
+        """Number of 0 bits in positions 0 up to but not including ``i``."""
         if i <= 0:
             return 0
         if i > self.n:
@@ -134,7 +137,7 @@ class WaveletTree:
     Ranges that contain only one distinct symbol collapse to a leaf.
     """
 
-    def __init__(self, data: bytes | np.ndarray):
+    def __init__(self, data: bytes | np.ndarray) -> None:
         if isinstance(data, (bytes, bytearray)):
             array = np.frombuffer(bytes(data), dtype=np.uint8).copy()
         else:
@@ -166,6 +169,7 @@ class WaveletTree:
 
     @property
     def node_count(self) -> int:
+        """Number of internal nodes that store a bit vector."""
         return self._node_count
 
     def nbytes(self) -> int:
@@ -174,6 +178,10 @@ class WaveletTree:
         return self._packed_bytes + self._directory_bytes
 
     def rank(self, symbol: int, i: int) -> int:
+        """Occurrences of byte ``symbol`` in positions 0 up to but not including ``i``.
+
+        The walk visits one node per level, so the cost is O(log sigma).
+        """
         if self.n == 0 or i <= 0:
             return 0
         if not 0 <= symbol <= 255:
@@ -193,6 +201,7 @@ class WaveletTree:
         return i
 
     def access(self, i: int) -> int:
+        """Byte value at position ``i``, read by walking the tree."""
         if i < 0 or i >= self.n:
             raise IndexError("wavelet index %d out of range" % i)
         node = self.root

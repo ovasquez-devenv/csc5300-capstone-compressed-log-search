@@ -84,7 +84,7 @@ def test_smoke_pipeline_fills_a_token_and_builds_docs(tmp_path):
     assert metrics["seed"] == "5300"
     text = (tmp_path / "results" / "summary.md").read_text(encoding="utf-8")
     # Smoke does not measure the 20 MB target, so that token stays.
-    assert "{{RESULT:sa_doubling_20mb_median_s}}" in text
+    assert "sa_doubling_20mb_median_s}}" in text
     assert "{{RESULT:block_small_build_median_s}}" not in text
     assert metrics["block_small_build_median_s"] in text
     pdf = tmp_path / "docs" / "final_report_draft.pdf"

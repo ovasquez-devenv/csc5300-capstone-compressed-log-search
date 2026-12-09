@@ -49,7 +49,7 @@ class CountMinSketch:
         track_candidates: bool = False,
         max_candidates: int = 0,
         phi: float = 0.0,
-    ):
+    ) -> None:
         """Create a sketch.
 
         Args:
@@ -195,6 +195,7 @@ def ipv4_addresses(line: bytes) -> list[bytes]:
     saw_dot = False
 
     def flush() -> None:
+        """Keep the bytes collected so far if they look like a dotted address."""
         nonlocal groups, digits, saw_dot
         if groups == 3 and digits > 0 and saw_dot:
             found.append(bytes(current))

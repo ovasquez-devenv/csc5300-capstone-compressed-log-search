@@ -62,4 +62,16 @@ Count on the block index locates every hit so an overlap copy is dropped. One bl
 
 {{RESULT:chart:e8_blocks}}
 
-The CSV files and the Markdown tables with every row are in `analysis/tables/` and `results/processed/`. Raw trials are in `results/raw/trials.csv`.
+## Spread between trials and break even
+
+The five trials did not land on the same second. Dividing each suffix array build's sample standard deviation by its mean gives a coefficient of variation from {{RESULT:cv_min_pct}} percent to {{RESULT:cv_max_pct}} percent. The spread was widest on the short 1 MB builds and smaller on the larger prefixes, with doubling at {{RESULT:cv_doubling_20mb_pct}} percent on the 20 MB target. The order of the three builders never changed at any size.
+
+{{RESULT:chart:e9_build_variance}}
+
+Counting the build changes the story a little. Dividing the median FM-index build by the time it saves on each query, the index repays its build against `str.find` after {{RESULT:breakeven_find_1mb_queries}} queries at 1 MB and {{RESULT:breakeven_find_20mb_queries}} queries at 20 MB, and against the naive scan after {{RESULT:breakeven_naive_5mb_queries}} queries at 5 MB. That is arithmetic on the medians above, not a new measurement. The index pays off for a log that will be searched thousands of times, not for one question.
+
+{{RESULT:chart:e11_breakeven}}
+
+{{RESULT:chart:e10_count_methods}}
+
+All twelve plots are also copied to `results/plots/`. The CSV files and the Markdown tables with every row are in `analysis/tables/` and `results/processed/`. Raw trials are in `results/raw/trials.csv`.
