@@ -15,9 +15,9 @@ dist/
 *.pkl
 .DS_Store
 
-# Week 15 measurement output. The summary, the report, and the slides are
-# kept. Raw rows, processed CSV files, and chart PNGs are large and are
-# rewritten by scripts/run_week15.py.
+# Week 15 measurement output. The final submission keeps the raw rows,
+# the processed tables, and the chart PNGs from the run. Anything else the
+# run writes under these folders is rewritten by scripts/run_week15.py.
 results/raw/*
 !results/raw/.gitkeep
 !results/raw/environment.json
@@ -25,5 +25,8 @@ results/raw/*
 !results/raw/trials.csv
 results/processed/*
 !results/processed/.gitkeep
+!results/processed/*.csv
+!results/processed/*.md
 analysis/charts/*
 !analysis/charts/.gitkeep
+!analysis/charts/*.png

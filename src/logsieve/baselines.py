@@ -203,7 +203,7 @@ class AhoCorasick:
     comparison this class is for.
     """
 
-    def __init__(self, patterns: list[bytes]):
+    def __init__(self, patterns: list[bytes]) -> None:
         if not patterns:
             raise ValueError("Aho-Corasick needs at least one pattern")
         self.patterns: list[bytes] = []

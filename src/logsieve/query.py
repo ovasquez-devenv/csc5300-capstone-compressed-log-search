@@ -37,7 +37,7 @@ class LogSieve:
         sample_rate: int = 16,
         fm: FMIndex | None = None,
         sa_algorithm: str = "doubling",
-    ):
+    ) -> None:
         self.log = log
         self.sample_rate = sample_rate
         self.sa_algorithm = sa_algorithm
@@ -87,6 +87,7 @@ class LogSieve:
         source: str = "<memory>",
         sa_algorithm: str = "doubling",
     ) -> "LogSieve":
+        """Build an index from lines already in memory, for tests and demos."""
         return cls(
             log_from_lines(list(lines), source=source),
             sample_rate=sample_rate,
@@ -131,6 +132,11 @@ class LogSieve:
 
     @classmethod
     def load(cls, path: str | Path) -> "LogSieve":
+        """Load an index that ``save`` pickled earlier.
+
+        Args:
+            path: The pickle file under ``.logsieve/``.
+        """
         path = Path(path)
         with path.open("rb") as handle:
             obj = pickle.load(handle)

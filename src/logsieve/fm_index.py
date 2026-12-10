@@ -44,7 +44,7 @@ class FMIndex:
         text: bytes,
         sample_rate: int = 16,
         sa_algorithm: str = "doubling",
-    ):
+    ) -> None:
         if not isinstance(text, (bytes, bytearray)):
             raise TypeError("FM-index text must be bytes")
         if isinstance(sample_rate, bool) or not isinstance(sample_rate, int):

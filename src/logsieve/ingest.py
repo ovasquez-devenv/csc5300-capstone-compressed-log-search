@@ -47,6 +47,7 @@ class LogText:
 
     @property
     def line_count(self) -> int:
+        """Number of lines in the ingested log."""
         return len(self.lines)
 
     @property

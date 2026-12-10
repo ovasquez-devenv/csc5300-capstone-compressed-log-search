@@ -19,6 +19,14 @@ DEFAULT_INDEX = Path(".logsieve") / "index.pkl"
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the ``logsieve`` command line.
+
+    Args:
+        argv: Arguments without the program name. ``None`` reads ``sys.argv``.
+
+    Returns:
+        The process exit code, 0 on success.
+    """
     parser = argparse.ArgumentParser(prog="logsieve")
     parser.add_argument(
         "--verbose",

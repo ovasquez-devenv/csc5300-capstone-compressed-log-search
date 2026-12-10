@@ -161,7 +161,12 @@ def format_metric(key: str, value: str) -> str:
         return "data/raw/SSH.log, relative to the repository root"
     if key == "hostname":
         return ""
-    if key.startswith("prose_") or key in _PLAIN_KEYS or key.endswith("_status"):
+    if (
+        key.startswith("prose_")
+        or key in _PLAIN_KEYS
+        or key.endswith("_status")
+        or key.endswith("_pct")
+    ):
         return str(value)
     if "recall" in key:
         number = _parse_number(value)
@@ -521,6 +526,22 @@ def publish(
     _refresh_watch_chart(output_root, metrics)
     _refresh_sketch_chart(output_root, metrics)
     _refresh_sample_chart(output_root, metrics)
+
+    # Derived numbers and the three extra charts only re-plot saved tables.
+    from logsieve.final import derived_metrics, draw_extra_charts, write_derived_tables
+
+    tables_dir = output_root / "analysis" / "tables"
+    if tables_dir.is_dir():
+        write_derived_tables(tables_dir)
+        seed_text = str(metrics.get("seed", "5300")).replace(",", "")
+        repeat_text = str(metrics.get("repeats", "5")).replace(",", "")
+        try:
+            draw_extra_charts(
+                output_root, int(float(seed_text)), int(float(repeat_text))
+            )
+        except ValueError:
+            draw_extra_charts(output_root, 5300, 5)
+        metrics.update(derived_metrics(tables_dir))
     summary_template = (repo / "analysis" / "templates" / "summary.md").read_text(
         encoding="utf-8"
     )
@@ -550,11 +571,17 @@ def publish(
 
     slides_path = output_root / "slides" / "draft_presentation.pptx"
     build_slides(slides_path, metrics, chart_dir)
-    return {
+    written = {
         "summary_md": str(summary_path),
         "report_pdf": str(pdf_path),
         "slides": str(slides_path),
     }
+
+    # The final submission files are built from the same saved numbers.
+    from logsieve.final import publish_final
+
+    written.update(publish_final(repo, output_root, metrics, chart_dir))
+    return written
 
 
 def _text_width_in(text: str, size: float, fontname: str, weight: str) -> float:
@@ -667,6 +694,12 @@ def _plain_html(text: str) -> str:
         alt = alt_match.group(1) if alt_match else "figure"
         return "\n![%s](%s)\n" % (alt, src)
 
+    text = re.sub(
+        r'<div class="pagebreak">\s*</div>',
+        "\n@@PAGEBREAK@@\n",
+        text,
+        flags=re.IGNORECASE,
+    )
     text = _HTML_IMG.sub(image, text)
     text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
     text = re.sub(r"<h1[^>]*>", "\n# ", text, flags=re.IGNORECASE)
@@ -690,6 +723,10 @@ def _blocks(markdown_text: str) -> list[dict]:
     while index < len(lines):
         line = lines[index].strip()
         if not line:
+            index += 1
+            continue
+        if line == "@@PAGEBREAK@@":
+            blocks.append({"kind": "pagebreak"})
             index += 1
             continue
         image = _IMG.search(line)
@@ -734,8 +771,18 @@ def _blocks(markdown_text: str) -> list[dict]:
     return blocks
 
 
-def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
+def build_pdf(
+    markdown_text: str,
+    target: Path,
+    base_url: Path,
+    title: str = TITLE,
+    image_scale: float = 1.0,
+) -> None:
     """Render the filled report Markdown to a PDF with matplotlib.
+
+    A line ``<div class="pagebreak"></div>`` starts a new page. ``title`` is
+    written into the PDF metadata. ``image_scale`` is the share of the text
+    width a figure may use, so a longer report can keep its charts smaller.
 
     matplotlib is the same library that draws the charts, so this step does
     not load another native library. Missing images are named in the text
@@ -843,7 +890,7 @@ def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
                 return
             image = mpimg.imread(path)
             aspect = image.shape[0] / max(1, image.shape[1])
-            draw_w = width
+            draw_w = width * image_scale
             draw_h = draw_w * aspect
             max_h = page_h - top - bottom - 0.3
             if draw_h > max_h:
@@ -944,12 +991,15 @@ def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     with PdfPages(str(target)) as pdf:
         info = pdf.infodict()
-        info["Title"] = TITLE
+        info["Title"] = title
         info["Author"] = AUTHOR
         info["Creator"] = AUTHOR
         pages.start(pdf)
         for block in _blocks(markdown_text):
             kind = block["kind"]
+            if kind == "pagebreak":
+                pages._new()
+                continue
             if kind == "heading":
                 size = {1: 16, 2: 13.5}.get(block["level"], 12)
                 pages.write(block["text"], size, weight="bold", gap=0.1)
@@ -966,10 +1016,10 @@ def build_pdf(markdown_text: str, target: Path, base_url: Path) -> None:
                 else:
                     pages.write(text, 11, gap=0.1)
         pages.finish()
-    _stamp_pdf(target)
+    _stamp_pdf(target, title)
 
 
-def _stamp_pdf(path: Path) -> None:
+def _stamp_pdf(path: Path, title: str = TITLE) -> None:
     """Set the PDF author with pypdf when that pure-Python package is installed."""
 
     try:
@@ -981,7 +1031,7 @@ def _stamp_pdf(path: Path) -> None:
     writer.append(reader)
     writer.add_metadata(
         {
-            "/Title": TITLE,
+            "/Title": title,
             "/Author": AUTHOR,
             "/Creator": AUTHOR,
             "/Producer": AUTHOR,
